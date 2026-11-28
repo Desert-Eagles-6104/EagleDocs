@@ -5,7 +5,6 @@ description: "מממשים IO לחיישן שבירת קרן, מחברים לר�
 ---
 
 import ExerciseHelp from '@site/src/components/ExerciseHelp';
-import SimulationScreenshot from '@site/src/components/SimulationScreenshot';
 import HardwareMenu from './assets/sim-hardware-menu.png';
 import DIOItem from './assets/sim-dio-menu-item.png';
 import DIOChannel from './assets/sim-dio-channel-0.png';
@@ -126,15 +125,21 @@ public class TrainingRoller extends MotorSubsystemTalon {
 
 1. פתחו את התפריט **Hardware**.
 
-   <SimulationScreenshot src={HardwareMenu} width={925} alt="חץ מצביע על Hardware בשורת התפריטים" target={{x: 150, y: 42, from: 'below'}} />
+   <a href={HardwareMenu} target="_blank" rel="noopener noreferrer">
+     <img src={HardwareMenu} alt="חץ מצביע על Hardware בשורת התפריטים" width={680} height={295} loading="lazy" />
+   </a>
 
 2. בחרו **DIO** בתפריט.
 
-   <SimulationScreenshot src={DIOItem} width={963} alt="חץ מצביע על DIO בתפריט Hardware הפתוח" target={{x: 148, y: 112}} />
+   <a href={DIOItem} target="_blank" rel="noopener noreferrer">
+     <img src={DIOItem} alt="חץ מצביע על DIO בתפריט Hardware הפתוח" width={680} height={295} loading="lazy" />
+   </a>
 
 3. בשורה `In[0]` פתחו את הבורר והחליפו בין `0 (low)` ל־`1 (high)`.
 
-   <SimulationScreenshot src={DIOChannel} width={895} alt="חץ מצביע על הבורר לשינוי רמת האות בערוץ In[0]" target={{x: 571, y: 92, from: 'below'}} />
+   <a href={DIOChannel} target="_blank" rel="noopener noreferrer">
+     <img src={DIOChannel} alt="חץ מצביע על הבורר לשינוי רמת האות בערוץ In[0]" width={680} height={295} loading="lazy" />
+   </a>
 
 פתחו את **AdvantageScope**, הכלי שבו צפינו בגרפים של המנוע, וחברו אותו שוב לסימולטור. [תזכורת לפתיחה ולחיבור](../01-getting-started/03-first-simulation.mdx#advantagescope)
 
