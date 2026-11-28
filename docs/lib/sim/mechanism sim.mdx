@@ -51,11 +51,7 @@ import DocHeader from "@site/src/components/DocHeader";
 
 ## תזמון הסימולציה {/* #timing-model */}
 
-`Notifier` מפעיל את הסימולציה במחזוריות:
-
-- זמן המחזור הוא `config.simPeriodSec`, בדרך כלל `0.005` שניות עבור תדר של 200 Hz.
-
-כך משתפרת יציבות הבקרה בחוג סגור בסימולציה, במחיר של שימוש רב יותר ב־CPU.
+הבנאי רושם את המודל ב־`SimulatedArena`. בתבנית הרובוט, `Robot.simulationPeriodic()` קוראת ל־`SimulatedArena.simulationPeriodic()`, והזירה קוראת ל־`simulationSubTick(int subTick)` של המודל בצעדי הסימולציה שלה. המודל משתמש ב־`TimestampDeltaCalculator` כדי לחשב את הזמן שחלף בין עדכונים.
 
 ---
 
@@ -64,10 +60,10 @@ import DocHeader from "@site/src/components/DocHeader";
 זו הלוגיקה המרכזית, לאחר צמצום לחלקים החשובים:
 
 ```java
-protected void updateSimState() {
+public void simulationSubTick(int subTick) {
     var simState = this.masterIO.getSimState();
 
-    double busVolts = RobotController.getBatteryVoltage();
+    double busVolts = SimulatedBattery.getBatteryVoltage().in(Units.Volts);
     simState.setSupplyVoltage(busVolts);
 
     double simVoltage = this.addFriction(simState.getMotorVoltage(), this.frictionVoltage);
@@ -77,8 +73,10 @@ protected void updateSimState() {
     double dt = this.timestampDeltaCalculator.update();
     sim.update(dt);
 
-    this.manualRotorPositionOverride.get()
-        .ifPresent(pos -> this.setSimulatedRotorPositionRotations(pos));
+    this.manualRotorPositionOverride.getAndSet(Optional.empty())
+        .ifPresent(this::setSimulatedRotorPositionRotations);
+    this.manualRotorVelocityOverride.getAndSet(Optional.empty())
+        .ifPresent(this::setSimulatedRotorVelocityRPS);
 
     double rotorPosition = this.getSimulatedRotorPositionRotations();
     double rotorVel = this.getSimulatedRotorVelocityRPS();
@@ -169,6 +167,6 @@ mechanismSim.setFrictionVoltage(0.4); // volts
 
 דגשים ודברים שכדאי לשים לב אליהם
 
-- **Threads**: `Notifier` פועל ב־thread נפרד. אל תבצעו פעולות חוסמות בתוך `updateSimState()`.
+- **זמן ריצה**: הימנעו מפעולות חוסמות ב־`simulationSubTick()` כדי לא לעכב את צעדי הסימולציה של הזירה.
 - **יציבות `dt`**: אם `dt` הוא $\approx$ 0, התאוצה המחושבת עלולה לגדול מאוד. `TimestampDeltaCalculator` צריך למנוע מצב כזה, או שצריך להגביל את `dt` לערך מינימלי.
 - **Followers**: מנועי ה־followers מקבלים את אותם אותות חיישן מדומים כמו מנוע ה־master, כמקובל ב־FRC.

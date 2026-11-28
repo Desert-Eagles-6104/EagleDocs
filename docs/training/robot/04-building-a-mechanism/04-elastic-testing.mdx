@@ -149,7 +149,7 @@ TRAINING_ROLLER((RobotContainer container) -> new TrainingRollerBindings()),
 
 לשם הפקודה בחרו תצוגת טקסט, ולמדידות תצוגה מספרית. אפשר לשנות כותרת דרך לחיצה ימנית ו־**Edit Properties**, למשל ״מתח רולר [V]״. מדידות כאן מיועדות לצפייה; אין לשנות את ערכן דרך שדה עריכה. ההבדל בנתיבים נובע מכך ש־`Inputs` נרשמים ב־`Logger.processInputs`, ושם הפקודה נרשם ב־`Logger.recordOutput` תחת `RealOutputs`. [הוספה והתאמת כרטיסים](https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets) ו[סוגי הכרטיסים](https://frc-elastic.gitbook.io/docs/additional-features-and-references/widgets-list-and-properties-reference).
 
-אם מדידה חסרה, בדקו ש־Elastic מחוברת להרצה הנוכחית וש־`RobotContainer.logTelemetry()` קוראת ל־`this.trainingRoller.logTelemetry()`. אם כרטיסי הפקודות חסרים, בדקו ש־`TRAINING_ROLLER` נבחרה לפני ה־Enable במצב Test. המדידות מתפרסמות בכל ארבעה מחזורי רובוט, ופקודת העצירה יכולה להסתיים בין שתי דגימות.
+אם מדידה חסרה, בדקו ש־Elastic מחוברת להרצה הנוכחית וש־`RobotContainer.logTelemetry()` קוראת ל־`this.trainingRoller.logExtendedTelemetry()` בענף `EXTENDED`. אם כרטיסי הפקודות חסרים, בדקו ש־`TRAINING_ROLLER` נבחרה לפני ה־Enable במצב Test. המדידות מתפרסמות בכל ארבעה מחזורי רובוט, ופקודת העצירה יכולה להסתיים בין שתי דגימות.
 
 ## 5. ניסוי: בקשה, פקודה ומדידה
 

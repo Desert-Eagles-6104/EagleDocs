@@ -1,0 +1,405 @@
+---
+title: "מחברים חיישן שבירת קרן ובודקים את הרולר"
+sidebar_position: 2
+description: "מממשים IO לחיישן שבירת קרן, מחברים לרולר ובודקים עצירה בעזרת קלט מדומה."
+---
+
+import ExerciseHelp from '@site/src/components/ExerciseHelp';
+import SimulationScreenshot from '@site/src/components/SimulationScreenshot';
+import HardwareMenu from './assets/sim-hardware-menu.png';
+import DIOItem from './assets/sim-dio-menu-item.png';
+import DIOChannel from './assets/sim-dio-channel-0.png';
+
+בשיעור [למה צריך IO?](./02-sensor-io.mdx) הגדרנו את הקלט שהרולר צריך כדי לדעת שהקרן נחסמה. עכשיו נחבר את החיישן בשני מצבי ההרצה ונשתמש במדידה כדי לסיים איסוף. השלימו גם את [בדיקת הרולר ב־Elastic](../04-building-a-mechanism/04-elastic-testing.mdx), כדי שיהיה לכם כרטיס שממנו אפשר לתזמן ולבטל פקודות.
+
+## 1. מממשים את שני מקורות הקלט
+
+שני הקבצים נכנסים לצד הממשק ב־`src/main/java/frc/robot/subsystems/trainingRoller/io/`. מימוש החומרה משתמש ב־`DigitalInput`, מחלקה של WPILib שמייצגת כניסת DIO. יוצרים אותה עם מספר הערוץ וקוראים את רמת האות באמצעות `get()`. נהפוך את הערך בעזרת `!` כדי לקבל `true` כשהקרן חסומה. בחומרה משתמשים בערוץ ובקוטביות שהמנטור אימת בעמדה.
+
+```java title="TrainingRollerSensorsIOHardware.java"
+package frc.robot.subsystems.trainingRoller.io;
+
+import edu.wpi.first.wpilibj.DigitalInput;
+
+public class TrainingRollerSensorsIOHardware implements TrainingRollerSensorsIO {
+    private final DigitalInput digitalInput;
+
+    public TrainingRollerSensorsIOHardware(int channel) {
+        this.digitalInput = new DigitalInput(channel);
+    }
+
+    @Override
+    public void updateInputs(TrainingRollerSensorsIOInputs inputs) {
+        inputs.beamBroken = !this.digitalInput.get();
+    }
+}
+```
+
+בסימולציה `DIOSim` נותנת גישה לערך המדומה של הערוץ. בתרגיל ניצור גם `DigitalInput` כדי שחלון הסימולציה יציג את הערוץ ככניסה שאפשר לשנות. `setValue(true)` נותנת לו ערך התחלתי של קרן פתוחה. משם נשלוט בערוץ בחלון הסימולציה.
+
+בבנאי של מימוש הסימולציה נרשום את החיישן גם במודל הסוללה. `SimulatedBattery.addElectricalAppliances` מקבלת למבדה שמחזירה את הזרם שהחיישן צורך. נשתמש ב־`ProjectConstants.SIM_DIO_CURRENT` הקיים ב־DELib, שמייצג צריכה מדומה קבועה של 0.05 אמפר.
+
+```java title="TrainingRollerSensorsIOSim.java"
+package frc.robot.subsystems.trainingRoller.io;
+
+import edu.wpi.first.wpilibj.DigitalInput;
+import edu.wpi.first.wpilibj.simulation.DIOSim;
+import frc.DELib26.util.ProjectConstants;
+import org.ironmaple.simulation.motorsims.SimulatedBattery;
+
+public class TrainingRollerSensorsIOSim implements TrainingRollerSensorsIO {
+    private final DigitalInput digitalInput;
+    private final DIOSim digitalInputSim;
+
+    public TrainingRollerSensorsIOSim(int channel) {
+        this.digitalInput = new DigitalInput(channel);
+        this.digitalInputSim = new DIOSim(this.digitalInput);
+        this.digitalInputSim.setValue(true);
+        SimulatedBattery.addElectricalAppliances(() -> ProjectConstants.SIM_DIO_CURRENT);
+    }
+
+    @Override
+    public void updateInputs(TrainingRollerSensorsIOInputs inputs) {
+        inputs.beamBroken = !this.digitalInputSim.getValue();
+    }
+}
+```
+
+## 2. מחברים את המדידה לתת־המערכת
+
+ב־`src/main/java/frc/robot/constants/Constants.java`, בתוך `TrainingRollerConstants` לצד `CONFIG`, הוסיפו `public static final int BEAM_BREAK_CHANNEL = 0;`. בסימולציה השתמשו בערוץ 0 פנוי. הבנאי של הרולר קורא את אותו קבוע בשני מצבי ההרצה.
+
+החליפו את התוכן של `src/main/java/frc/robot/subsystems/trainingRoller/TrainingRoller.java` בקוד הבא. הבנאי קורא ל־`RunMode.isSim()` כדי לבחור את מימוש החיישן לפי מצב ההרצה.
+
+`super.periodic()` ממשיכה לעדכן את מדידות המנוע. לאחר מכן אנחנו מעדכנים את מצב הקרן. המדידה האחרונה זמינה לפקודות דרך `isBeamBroken()`, ו־`Logger.processInputs` מוסרת אותה ל־AdvantageKit לרישום בלוג.
+
+```java title="TrainingRoller.java"
+package frc.robot.subsystems.trainingRoller;
+
+import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemTalon;
+import frc.DELib26.util.RunMode;
+import frc.robot.constants.Constants.TrainingRollerConstants;
+import frc.robot.subsystems.trainingRoller.io.TrainingRollerSensorsIO;
+import frc.robot.subsystems.trainingRoller.io.TrainingRollerSensorsIOHardware;
+import frc.robot.subsystems.trainingRoller.io.TrainingRollerSensorsIOInputsAutoLogged;
+import frc.robot.subsystems.trainingRoller.io.TrainingRollerSensorsIOSim;
+import org.littletonrobotics.junction.Logger;
+
+public class TrainingRoller extends MotorSubsystemTalon {
+    private final TrainingRollerSensorsIO sensorsIO;
+    private final TrainingRollerSensorsIOInputsAutoLogged sensorsInputs =
+        new TrainingRollerSensorsIOInputsAutoLogged();
+
+    public TrainingRoller() {
+        super(TrainingRollerConstants.CONFIG);
+        int channel = TrainingRollerConstants.BEAM_BREAK_CHANNEL;
+        if (RunMode.isSim()) {
+            this.sensorsIO = new TrainingRollerSensorsIOSim(channel);
+        } else {
+            this.sensorsIO = new TrainingRollerSensorsIOHardware(channel);
+        }
+    }
+
+    @Override
+    public void periodic() {
+        super.periodic();
+        this.sensorsIO.updateInputs(this.sensorsInputs);
+    }
+
+    public boolean isBeamBroken() {
+        return this.sensorsInputs.beamBroken;
+    }
+
+    @Override
+    public void logExtendedTelemetry() {
+        super.logExtendedTelemetry();
+        Logger.processInputs(this.getKey() + "/SensorsInputs", this.sensorsInputs);
+    }
+}
+```
+
+שימו לב ש־`logExtendedTelemetry()` מחברת את מדידת הקרן לרישום המורחב שכבר הגדרתם בבניית הרולר.
+
+### בודקים את מצב הקרן ב־Disabled
+
+בנו והפעילו את [סימולציית הרובוט](../01-getting-started/03-first-simulation.mdx#run-simulation) והעבירו אותה ל־**Disabled**. בחלון **Robot Simulation**, פעלו לפי הצילומים. לחיצה על צילום פותחת אותו בגודל המקורי.
+
+1. פתחו את התפריט **Hardware**.
+
+   <SimulationScreenshot src={HardwareMenu} width={925} alt="חץ מצביע על Hardware בשורת התפריטים" target={{x: 150, y: 42, from: 'below'}} />
+
+2. בחרו **DIO** בתפריט.
+
+   <SimulationScreenshot src={DIOItem} width={963} alt="חץ מצביע על DIO בתפריט Hardware הפתוח" target={{x: 148, y: 112}} />
+
+3. בשורה `In[0]` פתחו את הבורר והחליפו בין `0 (low)` ל־`1 (high)`.
+
+   <SimulationScreenshot src={DIOChannel} width={895} alt="חץ מצביע על הבורר לשינוי רמת האות בערוץ In[0]" target={{x: 571, y: 92, from: 'below'}} />
+
+פתחו את **AdvantageScope**, הכלי שבו צפינו בגרפים של המנוע, וחברו אותו שוב לסימולטור. [תזכורת לפתיחה ולחיבור](../01-getting-started/03-first-simulation.mdx#advantagescope)
+
+בעץ המדידות חפשו `Subsystems/TrainingRoller/SensorsInputs/BeamBroken`. ב־`1 (high)` הקרן פתוחה והלוג צפוי להציג `false`. ב־`0 (low)` הקרן חסומה והלוג צפוי להציג `true`. [ממשק הסימולציה של WPILib](https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/simulation-gui.html)
+
+## 3. מסיימים איסוף לפי המדידה
+
+צרו את `src/main/java/frc/robot/subsystems/trainingRoller/commands/TrainingRollerCollectUntilDetected.java`. בכל מחזור המתזמן קורא ל־`execute()` לפני שהוא בודק את `isFinished()`. אם הקרן כבר חסומה, בלי ה־`if` הפקודה עדיין תשלח בקשת הנעה ואז תסתיים באותו מחזור. התנאי ב־`execute()` מונע את שליחת הבקשה. `isFinished()` מסיימת את הפקודה, ו־`end()` מבטלת פלט קודם גם בסיום וגם בביטול.
+
+```java title="TrainingRollerCollectUntilDetected.java"
+package frc.robot.subsystems.trainingRoller.commands;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.RobotContainer;
+import frc.robot.constants.Constants.TrainingRollerConstants;
+import frc.robot.subsystems.trainingRoller.TrainingRoller;
+
+public class TrainingRollerCollectUntilDetected extends Command {
+    private final TrainingRoller roller;
+
+    public TrainingRollerCollectUntilDetected() {
+        this.roller = RobotContainer.getInstance().trainingRoller;
+        addRequirements(this.roller);
+    }
+
+    @Override
+    public void execute() {
+        if (!this.roller.isBeamBroken()) {
+            this.roller.setPercentOutput(TrainingRollerConstants.TRAINING_OUTPUT, false);
+        }
+    }
+
+    @Override
+    public boolean isFinished() {
+        return this.roller.isBeamBroken();
+    }
+
+    @Override
+    public void end(boolean interrupted) {
+        this.roller.disableMotors();
+    }
+}
+```
+
+ב־`TrainingRollerBindings.java` הוסיפו import של הפקודה מהחבילה `frc.robot.subsystems.trainingRoller.commands`. הוסיפו את `COLLECT_UNTIL_DETECTED_KEY` לצד המפתחות הקיימים.
+
+```java
+private static final String COLLECT_UNTIL_DETECTED_KEY = COMMANDS_FOLDER + "Collect Until Detected";
+```
+
+בתוך `binding()` פרסמו את הפקודה עם המפתח.
+
+```java
+DashboardUtils.setData(COLLECT_UNTIL_DETECTED_KEY, new TrainingRollerCollectUntilDetected());
+```
+
+בנו, הפעילו מחדש ובחרו `TRAINING_ROLLER` בבורר של [בדיקת הרולר ב־Elastic](../04-building-a-mechanism/04-elastic-testing.mdx). הפעילו את מצב Test והוסיפו כרטיס **Command** ל־`/SmartDashboard/Training Roller/Commands/Collect Until Detected`. ב־AdvantageScope עקבו אחר `BeamBroken`, שם הפקודה ו־`Inputs/AppliedVoltage` של הרולר.
+
+1. הגדירו את DIO 0 לגבוה והתחילו איסוף. צפו ל־`false` בלוג, לפקודה פעילה ולמתח מנוע.
+2. העבירו את הערוץ לנמוך במהלך האיסוף. צפו ל־`true`, לסיום הפקודה ולביטול ההנעה. החזירו לגבוה. האיסוף מחכה לבקשה חדשה.
+3. העבירו לנמוך, ודאו שהלוג התעדכן והפעילו את הפקודה שוב. היא צפויה להסתיים מיד בלי לבקש הנעה. אחר כך החזירו לגבוה, התחילו איסוף ועברו ל־Disabled. הפקודה צפויה להתבטל גם כשהקרן פתוחה.
+
+החלפת הערך ב־DIO מייצגת חסימה ופתיחה של הקרן. כך בודקים את הקלט, העדכון והתגובה של הפקודה. תנועת החפץ וחסימת האור אינן חלק ממודל הסימולציה.
+
+### תרגיל איתור תקלה
+
+ב־`TrainingRollerSensorsIOSim.java`, בתוך `updateInputs`, הסירו זמנית את `!` מקריאת הערוץ. לפני הבנייה חזו מה יופיע ב־`BeamBroken` עבור כל ערך ב־DIO. בנו, הפעילו סימולציה ב־Disabled והשוו את התחזית ללוג ב־AdvantageScope. החזירו את `!`, הפעילו מחדש ובדקו שהלוג שוב מציג `true` רק ב־`0 (low)`. הסבירו באיזה שלב נוצרה התקלה.
+
+<ExerciseHelp
+  hints={["הערך בערוץ הוא רמת האות. בדקו איזה מהערכים אמור לתאר קרן חסומה."]}
+  solution="בלי !, הערך הגבוה נראה כמו חסימה והערך הנמוך נראה כמו קרן פנויה. הקריאה מהערוץ עדיין עובדת. התקלה היא בתרגום האות במימוש הסימולציה."
+  solutionLanguage="text"
+/>
+
+### תרגיל עצמאי על איסוף מוגבל בזמן
+
+ב־`TrainingRollerBindings.java`, הגדירו `COLLECT_WITH_LIMIT_KEY` לצד המפתחות הקיימים, ובתוך `binding()` הוסיפו כרטיס שמאפשר לאסוף עד שהקרן נחסמת או עד שחולפות שלוש שניות. השתמשו ב־[`withTimeout` משיעור שילוב פקודות](../04-building-a-mechanism/05-command-composition.mdx). בנו והפעילו מחדש ב־Test, ואז הוסיפו את הכרטיס החדש מתוך תיקיית `Commands`.
+
+השאירו פעם אחת את DIO 0 גבוה עד שהפעולה מסתיימת. בהרצה נוספת העבירו לנמוך בתוך שלוש שניות. בשני המקרים בדקו שההנעה מתבטלת והסבירו לפי המדידה והזמן איזה תנאי סיים את הפקודה.
+
+<ExerciseHelp
+  hints={[
+    "השתמשו בפקודה שכבר מסתיימת כשהקרן נחסמת.",
+    "צרו מופע חדש לפני הקריאה ל־withTimeout כדי שלכל כרטיס תהיה פקודה משלו.",
+  ]}
+  solution={`// לצד המפתחות הקיימים
+private static final String COLLECT_WITH_LIMIT_KEY = COMMANDS_FOLDER + "Collect With Limit";
+
+// בתוך binding()
+DashboardUtils.setData(COLLECT_WITH_LIMIT_KEY,
+    new TrainingRollerCollectUntilDetected().withTimeout(3.0));`}
+  solutionLanguage="java"
+/>
+
+## 4. תרגול עצמאי בגלגל התנופה
+
+בתרגיל הזה נוסיף חיישן שבירת קרן ל־`TrainingFlywheel` שכבר חיברתם. ברולר החיישן מזהה שהחפץ הגיע לנקודת האיסוף. בגלגל התנופה נרצה לדעת אם חפץ נמצא כרגע בפתח היציאה, למשל כדי לבדוק בלוג מתי הוא עבר שם. השתמשו באותו פרויקט רובוט שבו בניתם את הרולר. [שיעור חיבור גלגל התנופה](../03-first-subsystem/01-subsystems.mdx)
+
+### מתכננים את המדידה
+
+ציירו את גלגל התנופה ואת נתיב החפץ. סמנו איפה תמקמו את שני חלקי החיישן כדי לזהות חפץ בפתח היציאה. כתבו מה מודדים בכל מחזור ואילו פרטים שייכים להגדרות הרובוט, למימוש ה־IO ולתת־המערכת. בתרגיל החיישן הוא active-low. הרולר כבר משתמש ב־DIO 0, ולכן השתמשו ב־DIO 1 לחיישן היציאה בסימולציה.
+
+<ExerciseHelp
+  hints={[
+    "מקמו את שני חלקי החיישן זה מול זה במקום שתרצו לזהות.",
+    "חשבו מי צריך לדעת את מספר הערוץ ומי צריך לשאול רק אם הקרן חסומה.",
+  ]}
+  solution="מציבים את המשדר והמקלט משני צדי פתח היציאה, אחרי גלגל התנופה. הקבועים מחזיקים את מספר הערוץ. מימוש ה־IO קורא את האות ומתרגם אותו, ותת־המערכת שומרת את הערך שמציין אם הקרן חסומה ומפרסמת אותו ללוג."
+  solutionLanguage="text"
+/>
+
+### מממשים IO ומחברים אותו
+
+בתוך `src/main/java/frc/robot/subsystems/trainingFlywheel/io/` כתבו את `TrainingFlywheelSensorsIO.java`, את `TrainingFlywheelSensorsIOHardware.java` ואת `TrainingFlywheelSensorsIOSim.java`. החוזה כולל `updateInputs` ושדה בוליאני בשם `exitBeamBroken` שנרשם עם `@AutoLog`. שני המימושים צריכים לעדכן את השדה בכל דגימה. בסימולציה התחילו עם קרן פנויה ורשמו את צריכת הזרם המדומה כפי שעשיתם ברולר.
+
+בנו את הפרויקט לפני החיבור ובדקו שקובצי ה־IO מתקמפלים. במקרה של שגיאה, בדקו את שמות החבילה, הממשק ומחלקת המדידות. [דוגמת הרולר](#1-מממשים-את-שני-מקורות-הקלט)
+
+<ExerciseHelp
+  hints={[
+    "תת־המערכת תעביר לשני המימושים אובייקט מאותו טיפוס. הגדירו אותו בממשק.",
+    "בחומרה משתמשים ב־DigitalInput. בסימולציה רשמו את הערוץ באמצעות DigitalInput וקראו את הערך דרך DIOSim.",
+    "בכל מימוש אות נמוך צריך לעדכן את exitBeamBroken ל־true.",
+  ]}
+  solution={`**TrainingFlywheelSensorsIO.java**
+
+\`\`\`java
+package frc.robot.subsystems.trainingFlywheel.io;
+
+import org.littletonrobotics.junction.AutoLog;
+
+public interface TrainingFlywheelSensorsIO {
+    @AutoLog
+    public static class TrainingFlywheelSensorsIOInputs {
+        public boolean exitBeamBroken = false;
+    }
+
+    void updateInputs(TrainingFlywheelSensorsIOInputs inputs);
+}
+\`\`\`
+
+**TrainingFlywheelSensorsIOHardware.java**
+
+\`\`\`java
+package frc.robot.subsystems.trainingFlywheel.io;
+
+import edu.wpi.first.wpilibj.DigitalInput;
+
+public class TrainingFlywheelSensorsIOHardware implements TrainingFlywheelSensorsIO {
+    private final DigitalInput digitalInput;
+
+    public TrainingFlywheelSensorsIOHardware(int channel) {
+        this.digitalInput = new DigitalInput(channel);
+    }
+
+    @Override
+    public void updateInputs(TrainingFlywheelSensorsIOInputs inputs) {
+        inputs.exitBeamBroken = !this.digitalInput.get();
+    }
+}
+\`\`\`
+
+**TrainingFlywheelSensorsIOSim.java**
+
+\`\`\`java
+package frc.robot.subsystems.trainingFlywheel.io;
+
+import edu.wpi.first.wpilibj.DigitalInput;
+import edu.wpi.first.wpilibj.simulation.DIOSim;
+import frc.DELib26.util.ProjectConstants;
+import org.ironmaple.simulation.motorsims.SimulatedBattery;
+
+public class TrainingFlywheelSensorsIOSim implements TrainingFlywheelSensorsIO {
+    private final DigitalInput digitalInput;
+    private final DIOSim digitalInputSim;
+
+    public TrainingFlywheelSensorsIOSim(int channel) {
+        this.digitalInput = new DigitalInput(channel);
+        this.digitalInputSim = new DIOSim(this.digitalInput);
+        this.digitalInputSim.setValue(true);
+        SimulatedBattery.addElectricalAppliances(() -> ProjectConstants.SIM_DIO_CURRENT);
+    }
+
+    @Override
+    public void updateInputs(TrainingFlywheelSensorsIOInputs inputs) {
+        inputs.exitBeamBroken = !this.digitalInputSim.getValue();
+    }
+}
+\`\`\``}
+  solutionLanguage="text"
+/>
+
+ב־`src/main/java/frc/robot/constants/Constants.java` הוסיפו את `EXIT_BEAM_BREAK_CHANNEL` בתוך מחלקת הקבועים של גלגל התנופה. אם עוד אין `TrainingFlywheelConstants`, צרו אותה בתוך `Constants`. ב־`TrainingFlywheel.java` בחרו את המימוש בבנאי, עדכנו את אובייקט המדידות ב־`periodic()` והוסיפו `isExitBeamBroken()` לקריאת המדידה האחרונה. פרסמו אותה בלוג תחת `SensorsInputs`, וחברו את הרישום המורחב ב־`RobotContainer.logTelemetry()`. שמרו על תצורת המנוע ועל הקריאות למחלקת הבסיס.
+
+<ExerciseHelp
+  hints={[
+    "בבנאי בחרו מימוש בעזרת RunMode.isSim() והעבירו לו את מספר הערוץ מתוך Constants.",
+    "ב־periodic() עדכנו גם את מדידות המנוע בירושה וגם את אובייקט מדידות החיישן.",
+    "חפשו ברולר איפה משתמשים במחלקת AutoLogged ואיפה מעבירים אותה ל־Logger.",
+  ]}
+  solution={`ב־\`Constants.java\` מוסיפים בתוך \`Constants\`:
+
+\`\`\`java
+public static final class TrainingFlywheelConstants {
+    public static final int EXIT_BEAM_BREAK_CHANNEL = 1;
+}
+\`\`\`
+
+ב־\`TrainingFlywheel.java\` מוסיפים את ה־imports:
+
+\`\`\`java
+import frc.DELib26.util.RunMode;
+import frc.robot.constants.Constants.TrainingFlywheelConstants;
+import frc.robot.subsystems.trainingFlywheel.io.TrainingFlywheelSensorsIO;
+import frc.robot.subsystems.trainingFlywheel.io.TrainingFlywheelSensorsIOHardware;
+import frc.robot.subsystems.trainingFlywheel.io.TrainingFlywheelSensorsIOInputsAutoLogged;
+import frc.robot.subsystems.trainingFlywheel.io.TrainingFlywheelSensorsIOSim;
+import org.littletonrobotics.junction.Logger;
+\`\`\`
+
+בתוך המחלקה מוסיפים את השדות והמתודות הבאות. שומרים על \`createConfiguration()\` ועל הקבועים שכבר קיימים, ומחליפים את הבנאי הקיים:
+
+\`\`\`java
+private final TrainingFlywheelSensorsIO sensorsIO;
+private final TrainingFlywheelSensorsIOInputsAutoLogged sensorsInputs =
+    new TrainingFlywheelSensorsIOInputsAutoLogged();
+
+public TrainingFlywheel() {
+    super(createConfiguration());
+    int channel = TrainingFlywheelConstants.EXIT_BEAM_BREAK_CHANNEL;
+    if (RunMode.isSim()) {
+        this.sensorsIO = new TrainingFlywheelSensorsIOSim(channel);
+    } else {
+        this.sensorsIO = new TrainingFlywheelSensorsIOHardware(channel);
+    }
+}
+
+@Override
+public void periodic() {
+    super.periodic();
+    this.sensorsIO.updateInputs(this.sensorsInputs);
+}
+
+public boolean isExitBeamBroken() {
+    return this.sensorsInputs.exitBeamBroken;
+}
+
+@Override
+public void logExtendedTelemetry() {
+    super.logExtendedTelemetry();
+    Logger.processInputs(this.getKey() + "/SensorsInputs", this.sensorsInputs);
+}
+\`\`\`
+
+ב־\`RobotContainer.logTelemetry()\` מעבירים את קריאת הרישום הקיימת של גלגל התנופה לענף \`BASIC\`. בענף \`EXTENDED\` משתמשים ב־\`this.trainingFlywheel.logExtendedTelemetry();\`.`}
+  solutionLanguage="text"
+/>
+
+### בודקים שכל חיישן מגיב לערוץ שלו
+
+בנו והפעילו את סימולציית הרובוט במצב **Disabled**. פתחו **Hardware → DIO** והתחברו עם AdvantageScope. הציגו את שני הנתונים `Subsystems/TrainingFlywheel/SensorsInputs/ExitBeamBroken` ו־`Subsystems/TrainingRoller/SensorsInputs/BeamBroken`. כתבו תחזית לכל שלב ורק אז החליפו את האותות.
+
+1. התחילו כששני הערוצים גבוהים. שני הלוגים צריכים להציג קרן פנויה.
+2. שנו רק את DIO 1 לנמוך ואז החזירו אותו לגבוה. רק מדידת היציאה צריכה לעבור ל־`true` ואז לחזור ל־`false`.
+3. חזרו על הפעולה עם DIO 0. הפעם רק מדידת הרולר צריכה להשתנות.
+
+אם מדידה מגיבה לערוץ הלא נכון, בדקו את קבוע הערוץ ואת הערך שהבנאי מעביר. אם אין לוג כלל, בדקו אם ענף הרישום המורחב מפרסם את המדידות. הציגו את שתי העקבות והסבירו איך כל ערך הגיע מהערוץ שלו אל הלוג. [תזכורת לפתיחת DIO ולחיבור AdvantageScope](#בודקים-את-מצב-הקרן-בdisabled)
+
+המשיכו למדידות מהירות ומיקום שמתקבלות כשהמנוע מניע את המנגנון. [בקרת מנועים](../05-motor-control/index.mdx)

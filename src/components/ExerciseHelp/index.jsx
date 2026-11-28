@@ -1,10 +1,24 @@
-import React, {useState} from 'react';
+import React, {isValidElement, useState} from 'react';
 import CodeBlock from '@theme/CodeBlock';
 import styles from './styles.module.css';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+
+const markdownComponents = {
+  pre({children}) {
+    if (isValidElement(children) && children.type === 'code') {
+      const {className = '', children: code} = children.props;
+      const language = /(?:^|\s)language-([^\s]+)/.exec(className)?.[1];
+      if (language && typeof code === 'string') {
+        return <CodeBlock language={language}>{code.replace(/\n$/, '')}</CodeBlock>;
+      }
+    }
+
+    return <pre>{children}</pre>;
+  },
+};
 
 /**
  * hints: Array of strings or React elements.
@@ -117,6 +131,7 @@ export default function ExerciseHelp({
               solutionLanguage === 'text' ? (
                 <div className={styles.solutionBody}>
                   <ReactMarkdown
+                    components={markdownComponents}
                     remarkPlugins={[remarkBreaks, remarkMath]}
                     rehypePlugins={[rehypeKatex]}
                   >

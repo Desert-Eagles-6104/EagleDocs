@@ -216,7 +216,7 @@ output.NeutralMode = NeutralModeValue.Coast;
 בנו את הפרויקט ותקנו שגיאות לפני ההרצה. כעת חזרו לדרך החיבור של `TrainingFlywheel` בפרק הקודם ובצעו בעצמכם את אותם שלבים עבור הרולר:
 
 1. הוסיפו ב־`RobotContainer` את השדה `public final TrainingRoller trainingRoller;`. בבנאי צרו בו מופע אחד באמצעות `this.trainingRoller = new TrainingRoller();`. הוסיפו import של `frc.robot.subsystems.trainingRoller.TrainingRoller`.
-2. בתוך `logTelemetry()` של ה־container הוסיפו קריאה ל־`this.trainingRoller.logTelemetry()`.
+2. בתוך `RobotContainer.logTelemetry()` הוסיפו לענף `EXTENDED` קריאה ל־`this.trainingRoller.logExtendedTelemetry()` ולענף `BASIC` קריאה ל־`this.trainingRoller.logTelemetry()`. הסימולציה בתבנית משתמשת ב־`EXTENDED`, שכולל גם את מדידות המנוע.
 3. חברו פקודת `MotorSubsystemSetPercentage` מוכנה לכפתור פנוי באמצעות `whileTrue`. השתמשו ב־`TrainingRollerConstants.TRAINING_OUTPUT`. אם משתמשים בכפתור של הגלגל הקודם, הסירו ממנו את החיבור הישן.
 4. אל תוסיפו הפעלה מקבילה מתוך `teleopPeriodic()`.
 5. הפעילו מחדש סימולציה, מצאו `Subsystems/TrainingRoller/Inputs` ב־AdvantageScope והציגו מתח ומהירות, כל אחד בציר המתאים.

@@ -80,7 +80,7 @@ public class InterfaceDemo {
 
 ## בדיקת סיום
 
-צרו `RecordedDistanceSensor.java`. הבנאי יקבל מרחק וישמור אותו בשדה פרטי. ממשו `readDistanceCm()` כך שתחזיר את המרחק השמור. העבירו ל־`printDistance` אובייקט מהמחלקה החדשה עם המרחק `25.5` ובדקו מה יודפס.
+צרו `src/enrichment/RecordedDistanceSensor.java`. הבנאי יקבל מרחק וישמור אותו בשדה פרטי. ממשו `readDistanceCm()` כך שתחזיר את המרחק השמור. ב־`InterfaceDemo.main`, אחרי הקריאה הראשונה ל־`printDistance`, קראו לה שוב עם מופע מהמחלקה החדשה ועם המרחק `25.5`. הריצו שוב את `InterfaceDemo` ובדקו שהפלט מציג `42.0` ואז `25.5`. הסבירו איך אותו גוף של `printDistance` מקבל תוצאה שונה בכל קריאה.
 
 <ExerciseHelp
   hints={["המחלקה החדשה מממשת את אותו ממשק. printDistance כבר מקבלת את טיפוס הממשק."]}
@@ -105,3 +105,5 @@ public class RecordedDistanceSensor implements DistanceSensor {
 />
 
 בקוד הרובוט, `SwerveIO` מאפשר לעבוד מול אותן פעולות של מערכת הנהיגה עם מימושים שונים. בשיעור Lambda כבר השתמשנו בממשק `Supplier<T>` כדי להעביר פעולה שמחזירה ערך. [חוזרים לביטויי למבדה](../09-lambdas/index.mdx)
+
+בהכשרת הרובוט [נשתמש באותו רעיון כדי להחליף בין חיישן אמיתי למקור מדידה בסימולציה](../../robot/04-sensors-and-io/02-sensor-io.mdx).

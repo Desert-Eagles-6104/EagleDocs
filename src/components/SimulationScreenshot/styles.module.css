@@ -1,0 +1,51 @@
+.frame {
+  position: relative;
+  display: block;
+  max-width: 660px;
+  overflow: hidden;
+  margin-block: 0.65rem 1rem;
+  border-radius: 0.35rem;
+  background: var(--ifm-color-emphasis-200);
+}
+
+/* rtl:begin:ignore */
+a.frame > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+
+.arrow {
+  position: absolute;
+  width: clamp(24px, 8%, 52px);
+  aspect-ratio: 2;
+  filter: drop-shadow(0 1px 2px #111);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.arrow::before {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  clip-path: polygon(0 50%, 35% 0, 35% 26%, 100% 26%, 100% 74%, 35% 74%, 35% 100%);
+  content: '';
+}
+
+.arrow::after {
+  position: absolute;
+  inset: 2px;
+  background: #d82738;
+  clip-path: polygon(0 50%, 35% 0, 35% 26%, 100% 26%, 100% 74%, 35% 74%, 35% 100%);
+  content: '';
+}
+
+.arrow[data-from='below'] {
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: left center;
+}
+
+/* rtl:end:ignore */

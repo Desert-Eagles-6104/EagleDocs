@@ -1,0 +1,87 @@
+.demo {
+  margin: 1.5rem 0;
+  padding: clamp(0.8rem, 3vw, 1.35rem);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.source-choice,
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.source-choice {
+  justify-content: space-between;
+}
+
+.buttons button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 0.45rem;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.buttons button[aria-pressed='true'] {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-200);
+  font-weight: 700;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.7rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.65rem;
+  background: var(--ifm-background-color);
+}
+
+.flow li:not(:last-child)::after {
+  content: '←' / '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: -1.45rem;
+  color: var(--ifm-color-primary);
+  font-size: 1.2rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.flow .source {
+  border-color: var(--ifm-color-primary);
+  box-shadow: inset 0 3px var(--ifm-color-primary);
+}
+
+@media (width <= 680px) {
+  .flow {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .flow li:not(:last-child)::after {
+    content: '↓' / '';
+    inset-block: auto -1.25rem;
+    inset-inline: 50% auto;
+    transform: none;
+  }
+}
