@@ -167,7 +167,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `כל הזכויות שמורות © ${new Date().getFullYear()} Desert Eagles 6104. נבנה באמצעות Docusaurus.`,
+      copyright: 'EagleDocs · Desert Eagles 6104',
     },
     prism: {
       theme: prismThemes.github,
