@@ -2,69 +2,105 @@
 title: "ביטויי למבדה (Lambda)"
 sidebar_position: 9
 slug: /java/enrichment/lambdas
-description: "כותבים פעולה קצרה שאפשר להעביר לקוד אחר ולהפעיל בזמן המתאים."
+description: "מעבירים פעולה למתודה ובוחרים מתי להפעיל אותה ומתי לקרוא את התוצאה."
 ---
 
 import ExerciseHelp from '@site/src/components/ExerciseHelp';
 import LessonVideos from '@site/src/components/LessonVideos';
+import lambdaAnatomy from './assets/lambda-anatomy.png';
+import readingTimeline from './assets/value-and-action-timeline.png';
 
 <LessonVideos
   english={{href: "https://www.youtube.com/watch?v=tj5sLSFjVj4", channel: "Coding with John"}}
 />
 
-## 1. מפעילים מתודה עכשיו או שומרים פעולה להמשך
+## 1. למה להעביר פעולה?
 
-באותו פרויקט Java, צרו את התיקייה `src/lambdas` ואת הקובץ `LambdaDemo.java` בתוכה. כאן `printStatus()` היא מתודה רגילה שמדפיסה הודעה, כמו המתודות שכבר כתבנו.
+`readStatus()` קוראת את מצב הניסוי ומחזירה טקסט, למשל `"Ready"`. המתודה `report` מקבלת החלטה אם להדפיס דוח. `true` מפעיל את הדיווח ו־`false` מכבה אותו.
 
-לפני שתלחצו על Run מעל `main`, כתבו כמה פעמים תופיע ההודעה `Robot ready` והיכן תופיע `Before run`.
+נעקוב קודם אחרי הקריאה `report(true, readStatus())`.
+
+1. לפני הכניסה ל־`report`, Java צריכה להכין את מה שהיא תעביר לה. היא מפעילה את `readStatus()` ומקבלת `"Ready"`.
+2. `report` מקבלת `true` ואת הטקסט שכבר מוכן. היא בודקת את `true` ומדפיסה את הדוח.
+
+כדי לתת ל־`report` להחליט גם **אם לקרוא את המצב**, נצטרך גרסה של המתודה שמקבלת פעולה. את הפעולה כותבים באמצעות **ביטוי למבדה**, `() -> readStatus()`. הקוד שמימין לחץ ירוץ רק אם `report` תפעיל את הפעולה שקיבלה.
+
+### תרגיל 1: מתי כדאי להשתמש בלמבדה?
+
+בשתי השאלות הראשונות הדיווח כבוי. בדקו קודם מה Java שולחת ל־`report` ואחר כך מה המתודה עושה עם מה שקיבלה. ענו במילים.
+
+1. `report(false, readStatus())` — מה `report` מקבלת כארגומנט השני? האם `readStatus()` כבר רצה כשהדוח בודק את `false`?
+2. `report(false, () -> readStatus())` — מה `report` מקבלת עכשיו? האם היא צריכה להפעיל את מה שקיבלה?
+3. נניח שכבר שמרתם את `"Ready"` במשתנה `savedStatus`, וזה בדיוק הטקסט שצריך להדפיס. מה הייתם מעבירים ל־`report` כדי להדפיס אותו? למה?
+
+<ExerciseHelp
+  hints={[
+    "בסעיף 1, איזה ערך Java צריכה להשיג עוד לפני הכניסה ל־report?",
+    "בסעיף 2, שימו לב לחץ. הדוח מקבל משהו שהוא יכול להפעיל רק אם יצטרך טקסט.",
+  ]}
+  solution={`
+1. הדוח מקבל טקסט. Java כבר הפעילה את readStatus() כדי להכין אותו, ולכן false יכול למנוע רק את ההדפסה.
+2. הדוח מקבל פעולה. בגלל false הוא יכול לסיים בלי להפעיל אותה, ולכן גם המצב לא נקרא. כאן הלמבדה מועילה כי הדוח קובע אם הקריאה בכלל נחוצה.
+3. אפשר להעביר את savedStatus ישירות, בקריאה report(true, savedStatus). הטקסט כבר מוכן, ולכן אין קריאה לדחות.
+`}
+  solutionLanguage="text"
+/>
+
+## 2. כותבים פעולה ומפעילים אותה
+
+נתחיל בפעולה שמדפיסה הודעה. `Runnable` הוא **ממשק פונקציונלי**: טיפוס שמגדיר מתודה אחת שצריך לספק לה מימוש. המתודה של `Runnable` נקראת `run()`, והיא מקבלת אפס פרמטרים ומחזירה `void`.
+
+ב־`Runnable printLater = () -> printStatus();` הטיפוס `Runnable` אומר ל־Java לאיזו מתודה הלמבדה צריכה להתאים. הסוגריים משמאל לחץ מציינים אפס פרמטרים. מימין לחץ נמצא **גוף הלמבדה**, שמגדיר מה יתבצע כשנקרא ל־`printLater.run()`.
+
+<figure>
+  <a href={lambdaAnatomy} target="_blank" rel="noopener">
+    <img src={lambdaAnatomy} width="1000" height="340" alt="פירוק Runnable printLater שווה סוגריים ריקים, חץ וקריאה ל־printStatus. Runnable הוא טיפוס הפעולה, הסוגריים מציינים אפס פרמטרים והקריאה היא גוף הלמבדה." />
+  </a>
+</figure>
+
+בפרויקט Java של ההכשרה צרו את התיקייה `src/lambdas` ואת הקובץ `LambdaDemo.java` בתוכה. לפני שתלחצו על Run מעל `main`, חזו מה יודפס ומתי.
 
 ```java
 package lambdas;
 
 public class LambdaDemo {
     public static void main(String[] args) {
-        printStatus();
-
         Runnable printLater = () -> printStatus();
         System.out.println("Before run");
         printLater.run();
     }
 
     static void printStatus() {
-        System.out.println("Robot ready");
+        System.out.println("Ready");
     }
 }
 ```
 
 ```text
-Robot ready
 Before run
-Robot ready
+Ready
 ```
 
-הקריאה הראשונה ל־`printStatus()` מדפיסה מיד. השורה שמגדירה את `printLater` שומרת פעולה שאפשר להפעיל בהמשך. אחרי `Before run`, הקריאה ל־`printLater.run()` מפעילה את הפעולה ומדפיסה שוב.
+בשורה הראשונה של `main` נוצרה פעולה ונשמרה ב־`printLater`. הביצוע הגיע ל־`printStatus()` רק מתוך `printLater.run()`. כל קריאה נוספת ל־`run()` תפעיל שוב את אותו גוף.
 
-`() -> printStatus()` הוא **ביטוי למבדה**. הסוגריים `()` מציינים שאין לפעולה פרמטרים, והקוד שאחרי `->` הוא הגוף שירוץ בכל קריאה ל־`run()`. `Runnable` הוא **ממשק פונקציונלי**. בדוגמה הזאת Java מצפה שביטוי הלמבדה יספק את גוף המתודה `run()`, שאינה מקבלת פרמטרים וטיפוס ההחזרה שלה הוא `void`.
+### תרגיל 2: עקבו אחרי סדר הביצוע
 
-### תרגיל 1: מזיזים את הקריאה
-
-בתוך `main` העבירו את `printLater.run()` לשורה שמיד מעל ההדפסה של `Before run`. נחשו מה ישתנה בפלט, הריצו והסבירו איזו שורה גרמה להדפסה השנייה של `Robot ready`. אחר כך החזירו את הקריאה למקום המקורי.
+בתוך `LambdaDemo.main` הוסיפו עוד קריאה ל־`printLater.run()` מיד **לפני** ההדפסה של `Before run`. חזו את סדר שלוש ההדפסות ולחצו על Run מעל `main`. אחר כך הסירו את שתי הקריאות ל־`run()` והריצו שוב. הסבירו בכל הרצה איזו שורה הפעילה את גוף הלמבדה, והחזירו את `main` לדוגמה המקורית.
 
 <ExerciseHelp
-  hints={["עקבו אחרי שתי השורות שמפעילות את printStatus(), ישירות או דרך run()."]}
-  solution={`Robot ready
-Robot ready
-Before run
-
-ההדפסה השנייה מופיעה כשמגיעים ל־printLater.run(), שעכשיו נמצאת לפני ההדפסה של Before run.`}
+  hints={[
+    "עקבו מהשורה הראשונה של main. אילו שורות מפעילות את הפעולה השמורה?",
+    "השמה ל־printLater שומרת פעולה. חפשו קריאות ל־run() לפני ואחרי ההדפסה.",
+  ]}
+  solution={"בהרצה הראשונה יודפסו Ready, אחריו Before run ואז Ready שוב. כל קריאה ל־run() מפעילה את printStatus() פעם אחת. בהרצה השנייה, אחרי הסרת שתי הקריאות ל־run(), יודפס רק Before run."}
   solutionLanguage="text"
 />
 
-## 2. מפעילים פעולה שמחזירה טקסט
+## 3. מעבירים לדוח פעולה שמחזירה טקסט
 
-במתודה כמו `readStatus()`, טיפוס ההחזרה `String` אומר שהתוצאה היא טקסט. כששומרים פעולה ב־`Supplier<String>`, קוראים ל־`get()` כדי להפעיל אותה ולקבל את התוצאה. כמו ב[שיעור Generics](../08-generics/index.mdx), הבחירה ב־`<String>` קובעת את הטיפוס שנקבל בחזרה. גוף הלמבדה כאן הוא ביטוי אחד, ולכן התוצאה של `readStatus()` היא גם התוצאה של `get()`.
+`Supplier<String>` הוא טיפוס של פעולה ללא פרמטרים שמחזירה טקסט. כמו ב־`Reading<String>` מ[שיעור Generics](../08-generics/index.mdx), `<String>` קובע את טיפוס הערך שנקבל. קוראים ל־`get()` כדי להפעיל את הפעולה. למשל, ב־`() -> readStatus()` התוצאה של הביטוי `readStatus()` היא הערך המוחזר, ולכן אפשר לכתוב את הגוף בלי `return`.
 
-צרו באותה תיקייה את `StatusDemo.java`. לפני ההרצה עקבו אחרי השדה `status`. איזה ערך תדפיס כל אחת משתי השורות?
+באותה תיקייה צרו את `StatusDemo.java`. שימו לב שיש שתי דרכים להשתמש ב־`readStatus()`: קריאה ישירה ששומרת את התוצאה, ולמבדה שנמסרת לדוח. בדקו איפה מתבצעת הקריאה בכל דרך.
 
 ```java
 package lambdas;
@@ -78,93 +114,165 @@ public class StatusDemo {
         String savedStatus = readStatus();
         Supplier<String> readLater = () -> readStatus();
 
-        status = "Driving";
-        System.out.println(savedStatus);
-        System.out.println(readLater.get());
+        status = "Running";
+        System.out.println("Saved: " + savedStatus);
+
+        report(false, readLater);
+        report(true, readLater);
+        report(true, () -> "Timer running");
     }
 
     static String readStatus() {
+        System.out.println("Reading status");
         return status;
+    }
+
+    static void report(boolean enabled, Supplier<String> readMessage) {
+        if (enabled) {
+            String message = readMessage.get();
+            System.out.println("Report: " + message);
+        }
+    }
+}
+```
+
+לחצו על Run מעל `StatusDemo.main` והשוו לפלט.
+
+```text
+Reading status
+Saved: Ready
+Reading status
+Report: Running
+Report: Timer running
+```
+
+1. בזמן ההשמה ל־`savedStatus` נקרא `readStatus()` והשדה עדיין מכיל `"Ready"`.
+2. ב־`report(false, readLater)` התנאי נכשל, ולכן הדוח מדלג על `get()` ואין קריאה למצב.
+3. ב־`report(true, readLater)` הדוח מפעיל `get()`. עכשיו הגוף קורא את השדה אחרי השינוי ומקבל `"Running"`.
+4. הקריאה האחרונה שולחת לדוח פעולה אחרת, ישירות בפרמטר. `get()` מפעילה את הגוף שנמסר באותה קריאה, ולכן מתקבל `"Timer running"` בלי קריאה ל־`readStatus()`.
+
+<figure>
+  <a href={readingTimeline} target="_blank" rel="noopener">
+    <img src={readingTimeline} width="1000" height="432" alt="ציר הזמן מתחיל במצב Ready וממשיך לשינוי ל־Running. הקריאה הישירה שומרת Ready לפני השינוי. הלמבדה נשמרת באותו שלב, ובקריאה ל־get אחרי השינוי היא קוראת Running." />
+  </a>
+</figure>
+
+### תרגיל 3: דוח שנראה עדכני
+
+בסוף `StatusDemo.main`, אחרי שלוש הקריאות ל־`report`, שנו את `status` ל־`"Paused"` והוסיפו את הקטע הבא. חזו את הפלט הנוסף ולחצו על Run מעל `main`.
+
+```java
+report(true, () -> savedStatus);
+report(true, readLater);
+```
+
+שתי הקריאות מוסרות פעולה לדוח. הסבירו מה כל גוף קורא ולמה השימוש בלמבדה לבדו אינו מבטיח ערך עדכני. תקנו את הקריאה הראשונה כך שגם היא תפיק את המצב העדכני. הריצו שוב וסמנו מתי נוספה ההדפסה `Reading status`.
+
+<ExerciseHelp
+  hints={[
+    "savedStatus קיבל ערך בתחילת main. מצאו אם יש שורה שמשנה אותו.",
+    "בדקו מה יש מימין לחץ. האם הגוף ניגש לערך שמור או קורא מחדש למתודה שמחזירה את מצב הניסוי?",
+  ]}
+  solution={`בהרצה הראשונה, הדוח עם הלמבדה הראשונה מדפיס Report: Ready כי savedStatus עדיין מכיל את הערך שנשמר. הדוח עם הפעולה השנייה מדפיס תחילה Reading status ואז Report: Paused, כי הוא קורא ל־readStatus() אחרי השינוי.
+
+החליפו את הלמבדה הראשונה ב־() -> readStatus(). עכשיו תופיע Reading status לפני כל אחת משתי השורות Report: Paused.`}
+  solutionLanguage="text"
+/>
+
+## 4. מעבירים לפעולה גם נתון
+
+עד עכשיו הפרמטרים של הלמבדה היו ריקים. לפעמים המתודה שמפעילה את הלמבדה מחזיקה בנתון וצריכה להעביר אותו אליה. למשל, אפשר למסור את הודעת הדוח לפעולה שתבחר איך להציג אותה.
+
+`Consumer<String>` הוא טיפוס של פעולה שמקבלת פרמטר אחד מסוג `String` ומחזירה `void`. כדי להפעיל אותה קוראים ל־`accept(...)` עם הטקסט. ב־`message -> System.out.println(message)`, `message` הוא פרמטר של הלמבדה. Java יודעת שהוא `String` לפי `Consumer<String>`. כשיש פרמטר יחיד ו־Java מסיקה את הטיפוס, אפשר לכתוב אותו בלי סוגריים.
+
+צרו את `ReportDemo.java` בתוך `src/lambdas` ולחצו על Run מעל `main`. עקבו אחרי הטקסט `"Ready"` מהקריאה ל־`deliver` ועד לפרמטר `message` בלמבדה.
+
+```java
+package lambdas;
+
+import java.util.function.Consumer;
+
+public class ReportDemo {
+    public static void main(String[] args) {
+        Consumer<String> printMessage = message -> System.out.println(message);
+        deliver("Ready", printMessage);
+    }
+
+    static void deliver(String text, Consumer<String> output) {
+        output.accept(text);
     }
 }
 ```
 
 ```text
 Ready
-Driving
 ```
 
-`savedStatus` מכיל את הטקסט שהתקבל בקריאה הראשונה ל־`readStatus()`. הקריאה ל־`readLater.get()` מפעילה את הלמבדה אחרי שהשדה השתנה, ולכן `readStatus()` קוראת את הערך החדש. הסבירו לפי סדר השורות מתי כל קריאה התבצעה.
+`deliver` מעבירה את `text` אל `accept(text)`. באותה הפעלה של הגוף, הפרמטר `message` מקבל את הטקסט `"Ready"`.
 
-### תרגיל 2: קוראים שוב
+### תרגיל 4: מתקנים חוסר התאמה
 
-בסוף `StatusDemo.main` שנו את `status` ל־`"Stopped"` והדפיסו שוב את `savedStatus` ואת התוצאה של `readLater.get()`. מה יופיע בשתי השורות החדשות? הריצו כדי לבדוק.
+ב־`ReportDemo.main` החליפו זמנית את ההגדרה של `printMessage` בקטע השגוי בכוונה.
+
+```java
+Consumer<String> printMessage = () -> System.out.println("Ready");
+```
+
+חזו למה הקומפיילר ידחה את הקוד ולחצו על Run מעל `main` כדי לקרוא את השגיאה. תקנו את הלמבדה כך שתדפיס את הטקסט שקיבלה עם התחילית `"Message: "`. אחרי הקריאה עם `"Ready"`, הוסיפו קריאה עם `"Paused"` והעבירו את אותה פעולה. הריצו ובדקו שבשני המקרים הודפס הטקסט שנמסר ל־`deliver`.
 
 <ExerciseHelp
-  hints={["איפה שוב קוראים ל־readStatus()? בדקו אם יש השמה חדשה ל־savedStatus."]}
-  solution={`status = "Stopped";
-System.out.println(savedStatus);      // Ready
-System.out.println(readLater.get()); // Stopped`}
+  hints={[
+    "Consumer<String> מצפה שהגוף יוכל לקבל טקסט אחד. בדקו כמה פרמטרים מופיעים משמאל לחץ.",
+    "חברו את התחילית לפרמטר של הלמבדה עם +, כפי שחיברנו טקסט בדוגמת הדוח.",
+  ]}
+  solution={`Consumer<String> printMessage = message -> System.out.println("Message: " + message);
+deliver("Ready", printMessage);
+deliver("Paused", printMessage);`}
   solutionLanguage="java"
 />
 
-## 3. מעבירים פעולה למתודה אחרת
+## בדיקת סיום: מעבירים לדוח גם את דרך התצוגה
 
-כמו שמעבירים מספר או טקסט בפרמטר, אפשר להעביר גם פעולה. בתוכנית הבאה `report` מקבלת `Supplier<String>` בפרמטר `readMessage`. עקבו אחרי הקריאה ל־`report` ומצאו את השורה שבה היא מפעילה את הלמבדה.
+פתחו שוב את `StatusDemo.java`. הוסיפו `import java.util.function.Consumer;` אחרי ההכרזה על החבילה. הוסיפו ל־`report` פרמטר שלישי בשם `output` מטיפוס `Consumer<String>`, והשתמשו בו בתוך התנאי כדי להעביר הלאה את הטקסט שקיבלתם מ־`readMessage`. בתוך `main` עדכנו את כל הקריאות לחתימה החדשה. העבירו לדוח פעם פעולה שמדפיסה עם התחילית `"Report: "` ופעם פעולה שמדפיסה עם התחילית `"Log: "`.
 
-צרו באותה תיקייה את `ReportDemo.java` והריצו אותו.
-
-```java
-package lambdas;
-
-import java.util.function.Supplier;
-
-public class ReportDemo {
-    public static void main(String[] args) {
-        Supplier<String> readMessage = () -> "Robot ready";
-        report(readMessage);
-    }
-
-    static void report(Supplier<String> readMessage) {
-        System.out.println("Reading status");
-        String message = readMessage.get();
-        System.out.println(message);
-    }
-}
-```
-
-```text
-Reading status
-Robot ready
-```
-
-בקריאה ל־`report(readMessage)`, הפרמטר מקבל את הפעולה. הגוף שלה רץ בתוך `report`, בשורה `String message = readMessage.get();`.
-
-## בדיקת סיום
-
-ב־`ReportDemo.main` כתבו למבדה חדשה שמדפיסה `Drive checked`, ושמרו אותה במשתנה מטיפוס `Runnable`. הוסיפו למחלקה מתודה `static void runCheck(Runnable check)` מחוץ ל־`main`. המתודה תדפיס `Starting check`, תפעיל את הפעולה שקיבלה, ואז תדפיס `Check finished`.
-
-בתוך `main`, אחרי הקריאה ל־`report`, העבירו את הפעולה החדשה ל־`runCheck`. חזו את שלוש שורות הפלט החדשות, הריצו והצביעו על השורה שבה גוף הלמבדה רץ.
+לחצו על Run מעל `main`. ודאו שמופיעות שתי שורות עם התחיליות השונות ושקריאה עם `false` לא גורמת לקריאה של המקור או להדפסת דוח. הסבירו מי בוחר את מקור הטקסט, מי בוחר את דרך ההצגה ומי מחליט אם להפעיל אותן.
 
 <ExerciseHelp
-  hints={["הדפיסו מתוך גוף הלמבדה בעזרת System.out.println.", "בדוגמה הקודמת report השתמשה ב־get(). כאן הפרמטר הוא Runnable ומפעילים אותו בעזרת run()."]}
-  solution={`// בסוף main
-Runnable driveCheck = () -> System.out.println("Drive checked");
-runCheck(driveCheck);
+  hints={[
+    "היעזרו בשורה שמפעילה את output בתוך deliver. בתוך report כבר יש לכם משתנה בשם message.",
+    "ב־main הגדירו שתי פעולות Consumer<String> והעבירו אחת מהן כארגומנט שלישי בכל קריאה ל־report.",
+  ]}
+  solution={`
+בפתרון שלהלן מחזירים את main למצב שלפני תרגיל 3 ומעדכנים את הקריאות הקיימות. אם השארתם קריאות נוספות, העבירו גם להן את הפרמטר השלישי.
 
-// מחוץ ל־main, בתוך ReportDemo
-static void runCheck(Runnable check) {
-    System.out.println("Starting check");
-    check.run(); // כאן גוף הלמבדה רץ
-    System.out.println("Check finished");
-}`}
-  solutionLanguage="java"
+~~~java
+// בתוך main, במקום שלוש הקריאות המקוריות ל־report
+Consumer<String> printReport = message -> System.out.println("Report: " + message);
+Consumer<String> printLog = message -> System.out.println("Log: " + message);
+report(false, readLater, printReport);
+report(true, readLater, printReport);
+report(true, () -> "Timer running", printLog);
+~~~
+
+~~~java
+// מחליפים את המתודה report בתוך StatusDemo, מחוץ ל־main
+static void report(boolean enabled, Supplier<String> readMessage, Consumer<String> output) {
+    if (enabled) {
+        String message = readMessage.get();
+        output.accept(message);
+    }
+}
+~~~
+
+בסוף הפלט יופיעו Report: Running ו־Log: Timer running. הקריאות ב־main קובעות את מקור הטקסט ואת דרך ההצגה. report בודקת את enabled ומפעילה את שתי הפעולות רק כשהוא true.
+`}
+  solutionLanguage="text"
 />
 
 ## להמשך: הפניה למתודה קיימת {/* #method-references */}
 
-כשהפעולה כולה היא קריאה למתודה קיימת, לפעמים אפשר לכתוב **הפניה למתודה** עם `::`. למשל, ב־`LambdaDemo` אפשר לכתוב `Runnable printLater = LambdaDemo::printStatus;` במקום הלמבדה. הקריאה ל־`printLater.run()` תפעיל את אותה מתודה.
+אם גוף הלמבדה רק קורא למתודה קיימת, לפעמים אפשר לקצר באמצעות **הפניה למתודה** עם `::`. ב־`LambdaDemo.main` אפשר לכתוב `Runnable printLater = LambdaDemo::printStatus;` במקום הלמבדה המקורית. `printLater.run()` עדיין מפעילה את `printStatus()` באותו מקום.
 
-בקוד הרובוט נפגוש גם למבדות שמקבלות פרמטר. למשל, ב־`target -> System.out.println(target)`, השם `target` מופיע משמאל לחץ ומשמש בגוף הפעולה. כשהפעולה מופעלת עם ערך עבור `target`, היא מדפיסה אותו.
+אפשר להמשיך ל[שיעור על ממשקים](../10-enrichment/03-interfaces.mdx) כדי לראות איך מגדירים ממשק וכיצד מחלקה מממשת אותו.
 
-בהכשרת הרובוט נשתמש באותו רעיון כדי לקרוא ערך מהשלט בזמן שצריך אותו.
+בהכשרת הרובוט נפגוש את אותה החלטה לגבי [קריאת ערך מהשלט](../../robot/03-first-subsystem/03-controller-input.mdx). חפשו איפה הפעולה נשמרת ואיפה מפעילים אותה כדי לקבל את הערך העדכני.
