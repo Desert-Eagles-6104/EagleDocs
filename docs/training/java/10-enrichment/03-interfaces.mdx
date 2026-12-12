@@ -1,109 +1,169 @@
 ---
 title: "ממשקים (interface)"
 sidebar_position: 3
-description: "משתמשים בכמה מימושים דרך אותן מתודות."
+description: "מגדירים פעולה משותפת ומחליפים את האובייקט שמבצע אותה."
 ---
 
 import ExerciseHelp from '@site/src/components/ExerciseHelp';
 import LessonVideos from '@site/src/components/LessonVideos';
-
-תוכנה שמחליטה אם הרובוט קרוב למכשול צריכה לקבל מרחק. לפעמים המרחק מגיע מחיישן, ולפעמים נרצה לתת לתוכנה ערך קבוע לצורך בדיקה. איך מאפשרים לשני מקורות המרחק לעבוד עם אותו קוד?
-
-**בסוף השיעור תוכלו להגדיר ממשק, לממש אותו במחלקה ולהשתמש באובייקט דרך טיפוס הממשק.**
+import greetingInterface from './assets/greeting-interface.png';
 
 <LessonVideos
   english={{href: "https://www.youtube.com/watch?v=c2sTQk9opO8", channel: "Bro Code"}}
   hebrew={{href: "https://www.youtube.com/watch?v=AicdMpS2Psw", channel: "הטכנולוג"}}
 />
 
+## למה צריך ממשק?
+
+נרצה לברך משתתפים לפי שמם. לפעמים נרצה להציג `Hi, Maya!` ולפעמים `Hello, Maya.`. המתודה `printGreeting` תדפיס את הברכה. מי שקורא לה יבחר את השם ואת סגנון הברכה.
+
+אם `printGreeting` מקבלת פרמטר מסוג `CasualGreeting`, היא יכולה לקבל את הברכה החברית. כשנוסיף מחלקה בשם `FormalGreeting`, נרצה שגם אובייקט ממנה יתאים לאותו פרמטר. לשם כך נגדיר **ממשק**, טיפוס משותף שקובע מה כל ברכה צריכה לדעת לעשות. במקרה שלנו כל ברכה תקבל שם ותחזיר טקסט.
+
 ## 1. מגדירים את הפעולה המשותפת
 
-**ממשק (`interface`)** מגדיר אילו פעולות יהיו זמינות לקוד שמשתמש בו. נתחיל מממשק עם פעולה אחת שמחזירה מרחק בסנטימטרים. בפרויקט Java שלכם צרו את התיקייה `src/enrichment` אם היא עדיין לא קיימת, ואת הקובץ `DistanceSensor.java` בתוכה.
+בפרויקט Java שלכם צרו את `src/enrichment` אם התיקייה עדיין אינה קיימת. צרו בה את `Greeting.java`.
 
 ```java
 package enrichment;
 
-public interface DistanceSensor {
-    double readDistanceCm();
+public interface Greeting {
+    String messageFor(String name);
 }
 ```
 
-ההכרזה קובעת את שם המתודה, את סוג ההחזרה ואת הפרמטרים שלה. כאן המתודה מסתיימת בנקודה־פסיק כי הממשק משאיר את המימוש למחלקה. הפעולה נחשבת `public`, גם כשהמילה אינה כתובה בהכרזה.
+`interface` מגדיר ממשק בשם `Greeting`. בשורה `String messageFor(String name);` כתוב מה צריך לספק כל מימוש. המתודה `messageFor` מקבלת שם מסוג `String` ומחזירה ברכה מסוג `String`. השורה מסתיימת בנקודה־פסיק כי כל מחלקה תכתוב את גוף המתודה שלה.
 
 ## 2. מממשים את הממשק במחלקה
 
-באותה תיקייה צרו את `PracticeDistanceSensor.java`. המילה `implements` אומרת שהמחלקה מספקת את הפעולות שהממשק דורש.
+באותה תיקייה צרו את `CasualGreeting.java`.
 
 ```java
 package enrichment;
 
-public class PracticeDistanceSensor implements DistanceSensor {
+public class CasualGreeting implements Greeting {
     @Override
-    public double readDistanceCm() {
-        return 42.0;
+    public String messageFor(String name) {
+        return "Hi, " + name + "!";
     }
 }
 ```
 
-`@Override` מאפשרת ל־Java לבדוק שהמתודה אכן מתאימה להכרזה בממשק. המתודה במחלקה היא `public` כדי שקוד שמשתמש בממשק יוכל לקרוא לה.
+`implements Greeting` מציין שהמחלקה מתחייבת לספק את המתודה שהממשק דורש. `@Override` מאפשר לקומפיילר לבדוק שההכרזה תואמת למתודה בממשק. `messageFor` נחשבת `public` בממשק, ובמחלקה כותבים את `public` במפורש.
 
-### תרגיל 1: איזו מתודה מתאימה?
+צרו גם את `FormalGreeting.java`. שימו לב מה נכתב באותה דרך בשתי המחלקות ומה משתנה בגוף המתודה.
 
-האם מחלקה שמגדירה `public double readDistanceCm(int offset)` מממשת את המתודה של `DistanceSensor`? הסבירו לפי הפרמטרים של שתי המתודות.
+```java
+package enrichment;
 
-<ExerciseHelp
-  hints={["השוו את הסוגריים של שתי ההכרזות."]}
-  solution="הממשק דורש readDistanceCm ללא פרמטרים. המתודה שמקבלת offset היא מתודה אחרת. המחלקה עדיין צריכה לממש את readDistanceCm ללא פרמטרים."
-  solutionLanguage="text"
-/>
+public class FormalGreeting implements Greeting {
+    @Override
+    public String messageFor(String name) {
+        return "Hello, " + name + ".";
+    }
+}
+```
 
 ## 3. משתמשים בטיפוס הממשק
 
-צרו את `InterfaceDemo.java` והריצו אותו.
+צרו את `InterfaceDemo.java` באותה תיקייה.
 
 ```java
 package enrichment;
 
 public class InterfaceDemo {
     public static void main(String[] args) {
-        DistanceSensor sensor = new PracticeDistanceSensor();
-        printDistance(sensor);
+        Greeting casual = new CasualGreeting();
+        Greeting formal = new FormalGreeting();
+
+        printGreeting(casual, "Maya");
+        printGreeting(formal, "Maya");
     }
 
-    static void printDistance(DistanceSensor sensor) {
-        System.out.println(sensor.readDistanceCm());
+    static void printGreeting(Greeting greeting, String name) {
+        System.out.println(greeting.messageFor(name));
     }
 }
 ```
 
-`printDistance` יכולה לקבל אובייקט מכל מחלקה שמממשת `DistanceSensor`. הטיפוס `DistanceSensor` קובע איזו מתודה זמינה בקוד. בזמן הריצה Java מפעילה את המימוש של האובייקט שקיבלה בפועל, ולכן כאן יודפס `42.0`.
+לחצו על Run מעל `main` והשוו לפלט.
+
+```text
+Hi, Maya!
+Hello, Maya.
+```
+
+עקבו אחרי הקריאה `printGreeting(formal, "Maya")`. הפרמטר `greeting` מקבל את האובייקט שיצרנו בעזרת `new FormalGreeting()`. בתוך `printGreeting` אפשר לכתוב `greeting.messageFor(name)` כי המתודה מוגדרת בממשק `Greeting`. בזמן הריצה Java מפעילה את הגוף של `FormalGreeting`, שמחזיר `Hello, Maya.`.
+
+אותו כלל ראינו ב[שיעור פולימורפיזם](../07-inheritance-and-polymorphism/polymorphism.mdx). טיפוס הפרמטר קובע לאילו מתודות אפשר לקרוא דרכו, והאובייקט שהועבר קובע איזה מימוש ירוץ.
+
+<figure>
+  <a href={greetingInterface} target="_blank" rel="noopener noreferrer">
+    <img src={greetingInterface} width="1000" height="440" alt="המתודה printGreeting קוראת ל־messageFor עם השם Maya. אובייקט מסוג CasualGreeting מחזיר Hi, Maya! ואובייקט מסוג FormalGreeting מחזיר Hello, Maya." />
+  </a>
+</figure>
+
+### תרגיל 1 — מחליפים ברכה
+
+ב־`InterfaceDemo.main` שנו רק את הקריאה השנייה ל־`printGreeting(casual, "Maya")`. לפני שתלחצו על Run מעל `main`, חזו את השורה השנייה בפלט. איזה אובייקט יקבל הפרמטר `greeting` בקריאה הזאת? איזה גוף של `messageFor` ירוץ? הריצו כדי לבדוק, ואז החזירו את `formal` לקריאה השנייה.
+
+<ExerciseHelp
+  hints={[
+    "עקבו אחרי הארגומנט הראשון בקריאה השנייה, עד לשורה שבה נוצר האובייקט.",
+  ]}
+  solution="עכשיו שתי השורות יהיו Hi, Maya! בשתי הקריאות הפרמטר מקבל את האובייקט שנוצר באמצעות new CasualGreeting(), ולכן אותו גוף של messageFor רץ פעמיים."
+  solutionLanguage="text"
+/>
+
+### תרגיל 2 — מתקנים מימוש
+
+ב־`CasualGreeting.java` החליפו זמנית את ראש המתודה בקטע השגוי בכוונה.
+
+```java
+public String messageFor(int name) {
+```
+
+השוו את הפרמטר להכרזה ב־`Greeting.java`, וחזו למה Java תדחה את המימוש. נסו להריץ דרך Run מעל `InterfaceDemo.main` כדי לראות את שגיאת הקומפילציה. תקנו את `CasualGreeting.java` והריצו שוב כדי לבדוק שחזרתם לפלט המקורי.
+
+<ExerciseHelp
+  hints={[
+    "בדקו מה הטיפוס שכתוב לפני name בממשק ובמחלקה.",
+  ]}
+  solution="מחליפים את int ב־String. הממשק דורש מתודה שמקבלת טקסט. מתודה שמקבלת מספר שלם אינה מממשת את ההכרזה הזו."
+  solutionLanguage="text"
+/>
 
 ## בדיקת סיום
 
-צרו `src/enrichment/RecordedDistanceSensor.java`. הבנאי יקבל מרחק וישמור אותו בשדה פרטי. ממשו `readDistanceCm()` כך שתחזיר את המרחק השמור. ב־`InterfaceDemo.main`, אחרי הקריאה הראשונה ל־`printDistance`, קראו לה שוב עם מופע מהמחלקה החדשה ועם המרחק `25.5`. הריצו שוב את `InterfaceDemo` ובדקו שהפלט מציג `42.0` ואז `25.5`. הסבירו איך אותו גוף של `printDistance` מקבל תוצאה שונה בכל קריאה.
+ב־`src/enrichment` צרו את `WelcomeGreeting.java`. ממשו בה את `Greeting` כך שעבור `"Noa"` יתקבל הטקסט `Welcome, Noa!`. בסוף `InterfaceDemo.main` הוסיפו קריאה ל־`printGreeting` עם אובייקט מהמחלקה החדשה ועם השם `"Noa"`. הריצו ובדקו שהברכה החדשה מתווספת כשורה שלישית. הסבירו מה מאפשר להשתמש בגוף הקיים של `printGreeting` גם עם הברכה הזאת.
 
 <ExerciseHelp
-  hints={["המחלקה החדשה מממשת את אותו ממשק. printDistance כבר מקבלת את טיפוס הממשק."]}
-  solution={`package enrichment;
+  hints={[
+    "היעזרו בהכרזה על CasualGreeting. גם המחלקה החדשה צריכה לספק את messageFor לפי ההכרזה ב־Greeting.",
+    "בגוף המתודה חברו את טקסט הפתיחה לשם שהמתודה קיבלה ולסימן הקריאה.",
+  ]}
+  solution={`
+~~~java
+package enrichment;
 
-public class RecordedDistanceSensor implements DistanceSensor {
-    private final double distanceCm;
-
-    public RecordedDistanceSensor(double distanceCm) {
-        this.distanceCm = distanceCm;
-    }
-
+public class WelcomeGreeting implements Greeting {
     @Override
-    public double readDistanceCm() {
-        return distanceCm;
+    public String messageFor(String name) {
+        return "Welcome, " + name + "!";
     }
 }
+~~~
 
-// בתוך InterfaceDemo.main:
-// printDistance(new RecordedDistanceSensor(25.5));`}
-  solutionLanguage="java"
+בסוף InterfaceDemo.main מוסיפים את הקריאה הבאה.
+
+~~~java
+printGreeting(new WelcomeGreeting(), "Noa");
+~~~
+
+הפרמטר של printGreeting הוא מטיפוס Greeting. WelcomeGreeting מממשת את הממשק, ולכן היא מתאימה לפרמטר ומספקת את הגוף שירוץ בקריאה ל־messageFor.
+`}
+  solutionLanguage="text"
 />
 
-בקוד הרובוט, `SwerveIO` מאפשר לעבוד מול אותן פעולות של מערכת הנהיגה עם מימושים שונים. בשיעור Lambda כבר השתמשנו בממשק `Supplier<T>` כדי להעביר פעולה שמחזירה ערך. [חוזרים לביטויי למבדה](../09-lambdas/index.mdx)
+בשיעור [Lambda](../09-lambdas/index.mdx) השתמשנו בעיקרון דומה. הממשק הגדיר איזו מתודה דרושה, והלמבדה סיפקה את גוף המתודה. כאן כל מחלקה סיפקה את גוף המתודה שלה.
 
 בהכשרת הרובוט [נשתמש באותו רעיון כדי להחליף בין חיישן אמיתי למקור מדידה בסימולציה](../../robot/04-sensors-and-io/02-sensor-io.mdx).
