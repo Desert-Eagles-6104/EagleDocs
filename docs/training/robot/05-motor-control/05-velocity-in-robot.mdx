@@ -1,0 +1,205 @@
+---
+title: "מממשים בקרת מהירות בגלגל התנופה"
+sidebar_position: 3
+---
+
+import ExerciseHelp from "@site/src/components/ExerciseHelp";
+import AdvantageScopeAxes from "../03-first-subsystem/assets/advantagescope-line-graph-example.png";
+
+לגלגל תנופה שצריך לשמור על קצב נותנים **יעד מהירות** בסיבובי מנגנון לשנייה. לשער שצריך להגיע לזווית ולהישאר בה נותנים **יעד מיקום** בסיבובי מנגנון מנקודת האפס. כשהמדידה מתייצבת בטווח המותר סביב היעד, המנגנון מוכן. פקודת הבקרה יכולה להמשיך להחזיק את היעד עד שמבטלים או מחליפים אותה.
+
+כשמבקשים אחוז פלט קבוע, המהירות יכולה להשתנות עם המתח והעומס. נבקש עכשיו מהירות ונשאיר את הגלגל פעיל עד ביטול הבדיקה. נשמור את פקודות האחוזים, חיבורי הרולר וחיישני ה־IO מהפרקים הקודמים. הם יאפשרו לנו גם למדוד נקודת התחלה לכיול.
+
+בתבנית גלגל התנופה מחובר ישירות לציר המנוע ביחס 1:1. בכל סיבוב של המנוע גם הגלגל משלים סיבוב, ולכן המהירות שהחיישן מודד בציר המנוע היא מהירות הגלגל.
+
+## 1. מגדירים את הבקר
+
+### איך הבקר בוחר מקדמים?
+
+**Slot הוא קבוצה של מקדמים ששמורה בבקר המנוע.** ל־Talon FX יש שלוש קבוצות, 0, 1 ו־2. בתצורת המנוע ממלאים כל קבוצה בנפרד, למשל באמצעות `withSlot0(new Slot0Configs()...)`. כששולחים בקשת `VelocityVoltage`, שולחים בה יעד מהירות ומספר Slot. הבקר מחשב את המתח לפי המקדמים של אותה קבוצה. אפשר להשתמש באותו יעד עם שתי קבוצות כדי להשוות כוונונים, או לשמור כוונון אחד למצב רגיל ואחר למנגנון עם עומס שונה. [בחירת Slot בבקשת VelocityVoltage של CTRE](https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/controls/VelocityVoltage.html#Slot)
+
+ב־DELib מתחילים ב־Slot 0. הקריאה `setPIDSlot(1)` משנה את המספר ששכבת ה־IO תצרף לבקשת הבקרה הבאה. היא משאירה את היעד ואת הערכים ששמורים בקבוצות כפי שהוגדרו. לכן הוספה של `Slot1Configs` לבדה משאירה את `Speed High` עם המקדמים של Slot 0.
+
+| מקדם | מה הוא משנה בבקשת המהירות | איפה לחפש את ההשפעה |
+| --- | --- | --- |
+| `kP` | מוסיף מתח לפי ההפרש בין מהירות היעד למהירות הנמדדת. | בהתחלה ובהפרעה, כשהשגיאה גדולה. |
+| `kS` | מוסיף מתח בסיס בכיוון היעד כדי לעזור להתגבר על חיכוך. | בתחילת תנועה וביעדים נמוכים. |
+| `kV` | מוסיף מתח לפי מהירות היעד. יעד מהיר יותר מקבל תוספת גדולה יותר. | אחרי התייצבות, בהשוואה בין שני יעדים. |
+
+למשל, ביעד של 15 סיבובים לשנייה ומדידה של 5, השגיאה היא 10. עם `kP = 0.35` תיקון המשוב הוא 3.5 וולט. אותו יעד ואותה מדידה עם `kP = 0.10` נותנים תיקון של וולט אחד.
+
+באותו Slot אפשר להגדיר גם `kI` לתיקון לפי שגיאה שהצטברה, `kD` לתיקון לפי קצב השינוי של השגיאה, `kA` להזנה מראש לפי תאוצת היעד, ו־`kG` לפיצוי על כוח הכבידה. בתרגיל הזה מתחילים עם P בלבד, ואז בודקים את השפעת `kS` ו־`kV` בשיעור הכיול. [משוב](./01-feedback.mdx) · [הזנה מראש](./02-feedforward.mdx)
+
+### בונים את תצורת גלגל התנופה
+
+פתחו את `createConfiguration()` שב־`TrainingFlywheel.java`. זהו בסיס התצורה שתעבירו לשדה `CONFIG` במחלקה `TrainingFlywheelConstants` בתוך `src/main/java/frc/robot/constants/Constants.java`. שמרו את ערוץ חיישן היציאה אם הוספתם אותו. השתמשו ב־imports של תצורת הרולר וייבאו גם `com.ctre.phoenix6.configs.Slot0Configs`.
+
+כאן אנחנו משנים את אופן הבקרה על גלגל התנופה שכבר חיברנו. שמירת פרטי המנוע ומודל הסימולציה מאפשרת להשוות לתוצאות הקודמות על אותו מנגנון. הסבילות משמשת את קוד הרובוט כדי לדווח על מוכנות. מקדמי ה־Slot משמשים את בקר המנוע כדי לחשב מתח. [בניית CONFIG לתת־מערכת](../04-building-a-mechanism/02-configure-motor-and-subsystem.mdx)
+
+1. שמרו את שם המנגנון, המנוע הראשי, הכיוון ומודל הסימולציה מהתבנית.
+2. הוסיפו סבילות של 1 סיבוב לשנייה ל־`MotorSubsystemConfiguration`. היכן שומרים את הסבילות, והיכן שומרים את המקדמים?
+3. בתוך תצורת ה־Talon בנו `Slot0Configs` עם `kP = 0.35`, `kS = 0` ו־`kV = 0`. הגדירו שני יעדים לכרטיסי הבדיקה באמצעות `LOW_SPEED_RPS` ו־`HIGH_SPEED_RPS` עם הערכים 15 ו־30.
+
+<ExerciseHelp
+  hints={["השתמשו ב־withAllowableError על MotorSubsystemConfiguration.","העבירו את Slot0Configs ל־withSlot0 של TalonFXConfiguration."]}
+  solution={`
+public static final double LOW_SPEED_RPS = 15.0;
+public static final double HIGH_SPEED_RPS = 30.0;
+public static final MotorSubsystemConfiguration CONFIG = new MotorSubsystemConfiguration()
+        .withName("TrainingFlywheel")
+        .withMechanismType(MotorSubsystemConfiguration.MechanismType.ANGULAR)
+        .withAllowableError(1.0)
+        .withMechanismSimConfig(new DCMotorMechanismSimConfig(0.002, 0.1))
+        .withMaster(new MasterMotorConstants(
+                50, "rio", true,
+                new TalonFXConfiguration()
+                        .withSlot0(new Slot0Configs()
+                                .withKP(0.35)
+                                .withKS(0.0)
+                                .withKV(0.0))));
+`}
+/>
+
+ב־`TrainingFlywheel.java` ייבאו את `frc.robot.constants.Constants.TrainingFlywheelConstants` והחליפו בבנאי את `super(createConfiguration());` ב־`super(TrainingFlywheelConstants.CONFIG);`. הסירו את `createConfiguration()` ואת ה־imports ששימשו רק אותה. אם התקנתם את חיישן היציאה, שמרו את שאר הבנאי ואת `periodic()`, כולל הקריאה ל־`super.periodic()`.
+
+הקריאה ל־`super(...)` מעבירה את התצורה למחלקת הבסיס, שמאתחלת את בקר המנוע ואת שכבת ה־IO. בגרסה עם חיישן היציאה, `super.periodic()` ממשיכה לעדכן גם את מדידות המנוע בזמן שהמחלקה שלכם מעדכנת את חיישן היציאה. כך פקודת המהירות רואה מדידה עדכנית והחיישן נשאר זמין. [בנאים ו־super](../../java/07-inheritance-and-polymorphism/inheritance.mdx) · [חיבור מדידות לתת־מערכת](../04-sensors-and-io/04-test-sensor-logic.mdx)
+
+מתחילים עם P בלבד כדי לקבל מדידת בסיס. עבור `VelocityVoltage`, השגיאה היא בסיבובי מנגנון לשנייה והפלט בוולט, ולכן `kP` נמדד בוולט לכל סיבוב לשנייה של שגיאה. `kS` בוולט ו־`kV` בוולט לכל סיבוב לשנייה של היעד. נבחר אותם מהמדידות בשיעור הבא.
+
+## 2. שולחים יעד ושומרים אותו בלוג
+
+המחלקה מהספרייה `MotorSubsystemSetVelocity` מקבלת את תת־המערכת ו־`DoubleSupplier`, כמו פקודת האחוזים. בכל `execute()` היא קוראת ל־`setVelocity()`. DELib שומרת את היעד ומשגרת דרך שכבת ה־IO בקשת `VelocityVoltage`. ה־Talon FX מחשב בבקר המנוע את המשוב ואת ה־Feedforward מה־slot. בסימולציה Phoenix מחשבת את אותו סוג בקשה והמודל מקבל את המתח שנבחר ומחזיר מדידת מנוע. הקוד שנכתוב לא צריך לחשב PID בעצמו.
+
+ב־`src/main/java/frc/robot/subsystems/trainingFlywheel/commands/TrainingFlywheelSetVelocity.java` בנו פקודה שמוסיפה רישום לוג לפקודת המהירות המוכנה.
+
+הערך שהבנאי מקבל מאפשר להשתמש באותה מחלקה לכמה יעדים. הלמבדה מוסרת לספרייה דרך לקרוא את היעד בכל מחזור. כשדורסים את `execute()`, הקריאה ל־`super.execute()` משאירה את שליחת הבקשה בידי פקודת הבסיס. הקוד שאתם מוסיפים מתעד מה נשלח ומה נמדד. [התמחות בפקודה קיימת ו־DoubleSupplier](../04-building-a-mechanism/03-building-commands.mdx) · [ביטויי למבדה](../../java/09-lambdas/index.mdx)
+
+1. התמחו ב־`MotorSubsystemSetVelocity<TrainingFlywheel>`. קבלו יעד בבנאי והעבירו למחלקת הבסיס את גלגל התנופה מ־`RobotContainer` ולמבדה שמחזירה את היעד.
+2. ב־`execute()` השתמשו קודם במימוש של מחלקת הבסיס כדי לשלוח את הבקשה. אחר כך רשמו תחת `Subsystems/TrainingFlywheel/VelocityTest/` את `TargetRps`, את `Active` ואת `InTolerance`. הקריאה `isAtVelocitySetpoint()` בודקת אם השגיאה המוחלטת קטנה מהסבילות שב־`CONFIG`.
+3. ב־`end(...)` שמרו על פעולת הנטרול של מחלקת הבסיס וסמנו בלוג שהפקודה הסתיימה ושהיא כבר לא מסמנת מוכנות. בנו את הפרויקט לפני חיבור הכרטיסים.
+
+<ExerciseHelp
+  hints={["בדקו איך פקודת האחוזים של הרולר מעבירה ערך דרך DoubleSupplier.","valueSupplier מחזירה את היעד ו־motorSubsystem מספקת את בדיקת הסבילות. שניהם מגיעים בירושה."]}
+  solution={`
+package frc.robot.subsystems.trainingFlywheel.commands;
+
+import frc.DELib26.subsystems.motorSubsystems.commands.MotorSubsystemSetVelocity;
+import frc.robot.RobotContainer;
+import frc.robot.subsystems.trainingFlywheel.TrainingFlywheel;
+import org.littletonrobotics.junction.Logger;
+
+public final class TrainingFlywheelSetVelocity extends MotorSubsystemSetVelocity<TrainingFlywheel> {
+    private static final String LOG = "Subsystems/TrainingFlywheel/VelocityTest/";
+
+    public TrainingFlywheelSetVelocity(double targetRps) {
+        super(RobotContainer.getInstance().trainingFlywheel, () -> targetRps);
+    }
+
+    @Override
+    public void execute() {
+        super.execute();
+        Logger.recordOutput(LOG + "TargetRps", valueSupplier.getAsDouble());
+        Logger.recordOutput(LOG + "InTolerance",
+                motorSubsystem.isAtVelocitySetpoint());
+        Logger.recordOutput(LOG + "Active", true);
+    }
+
+    @Override
+    public void end(boolean interrupted) {
+        super.end(interrupted);
+        Logger.recordOutput(LOG + "InTolerance", false);
+        Logger.recordOutput(LOG + "Active", false);
+    }
+}
+`}
+/>
+
+הפקודה מהספרייה דורשת בעלות על גלגל התנופה, רצה עד ביטול ומנטרלת ב־`end()`. בגרף, `TargetRps` הוא היעד האחרון שפורסם. קראו אותו יחד עם `Active` כדי לזהות את הקטע שבו הייתה בקשת מהירות פעילה.
+
+## 3. מפעילים ב־Test
+
+בנו `TrainingFlywheelBindings.java` בתיקיית `src/main/java/frc/robot/subsystems/trainingFlywheel/` לפי המבנה של `TrainingRollerBindings`. בתוך `binding()` בדקו באמצעות `RobotBase.isSimulation()` שהריצה היא בסימולציה לפני פרסום הכרטיסים. פרסמו תחת `Training Flywheel/Commands/` שני כרטיסי מהירות (`Speed Low` ו־`Speed High`) לפי היעדים שהגדרתם ושני כרטיסי אחוזים (`Open Loop Low` ב־0.20 ו־`Open Loop High` ב־0.35) לשיעור הכיול. השתמשו ב־`MotorSubsystemSetPercentage` לכרטיסי האחוזים וב־`false` כארגומנט השלישי כדי לשמור את מגבלות התוכנה.
+
+כרטיסי המהירות בודקים אם הבקר משיג את היעד. כרטיסי האחוזים יתנו לנו אחר כך דרך למדוד כמה מתח דרוש לשמירת מהירות לפני שנכוון את ההזנה מראש. רישום ב־`TestModeBindings` מוסיף את קבוצת הבדיקות לבורר, ו־`DashboardUtils.setData` מפרסמת כל פקודה בשם שהדשבורד יכול למצוא. [חיבור ותפעול בדיקות ב־Elastic](../04-building-a-mechanism/04-elastic-testing.mdx)
+
+<ExerciseHelp
+  hints={["מה כבר עושה DashboardUtils.setData בתרגיל הרולר?","כל כרטיס מקבל מופע פקודה עם יעד משלו. קחו את המנגנון הקיים מ־RobotContainer."]}
+  solution={`
+package frc.robot.subsystems.trainingFlywheel;
+
+import edu.wpi.first.wpilibj.RobotBase;
+import frc.DELib26.bindings.Bindings;
+import frc.DELib26.subsystems.motorSubsystems.commands.MotorSubsystemSetPercentage;
+import frc.DELib26.util.dashboard.DashboardUtils;
+import frc.robot.RobotContainer;
+import frc.robot.constants.Constants.TrainingFlywheelConstants;
+import frc.robot.subsystems.trainingFlywheel.commands.TrainingFlywheelSetVelocity;
+
+public final class TrainingFlywheelBindings extends Bindings {
+    @Override
+    protected void binding() {
+        if (!RobotBase.isSimulation()) {
+            return;
+        }
+        TrainingFlywheel flywheel = RobotContainer.getInstance().trainingFlywheel;
+        String root = "Training Flywheel/Commands/";
+        DashboardUtils.setData(root + "Speed Low",
+                new TrainingFlywheelSetVelocity(TrainingFlywheelConstants.LOW_SPEED_RPS));
+        DashboardUtils.setData(root + "Speed High",
+                new TrainingFlywheelSetVelocity(TrainingFlywheelConstants.HIGH_SPEED_RPS));
+        DashboardUtils.setData(root + "Open Loop Low",
+                new MotorSubsystemSetPercentage<>(flywheel, () -> 0.20, false));
+        DashboardUtils.setData(root + "Open Loop High",
+                new MotorSubsystemSetPercentage<>(flywheel, () -> 0.35, false));
+    }
+}
+`}
+/>
+
+ב־`TestModeBindings.java` ייבאו את `frc.robot.subsystems.trainingFlywheel.TrainingFlywheelBindings` והוסיפו לפני `NONE` את הערך `TRAINING_FLYWHEEL((RobotContainer container) -> new TrainingFlywheelBindings()),`. ב־`RobotContainer` ממשיכים להשתמש בשדה `trainingFlywheel` שכבר חיברתם. בדקו שב־`logTelemetry()` בענף שרץ בסימולציה נרשמות מדידות המנוע. אם חיברתם גם את חיישן היציאה, המשיכו לקרוא ל־`logExtendedTelemetry()` כפי שעשיתם בשיעור החיישנים.
+
+בנו, הפעילו סימולציה ובחרו `TRAINING_FLYWHEEL` ב[בורר Test של Elastic](../04-building-a-mechanism/04-elastic-testing.mdx). הוסיפו את כרטיסי המהירות תחת `/SmartDashboard/Training Flywheel/Commands/`. ב־AdvantageScope חפשו תחת `Subsystems/TrainingFlywheel` את `VelocityTest/TargetRps`, `VelocityTest/Active`, `Inputs/MechanismVelocityRotPerSec` ו־`Inputs/AppliedVoltage`. הציגו יעד ומהירות על אותו ציר ומתח בציר נפרד מול אותו זמן.
+
+<figure>
+  <a href={AdvantageScopeAxes} target="_blank" rel="noopener noreferrer">
+    <img src={AdvantageScopeAxes} alt="גרף ב־AdvantageScope. חץ כחול מעביר את מהירות גלגל התנופה לציר השמאלי וחץ כתום מעביר את מתח המנוע לציר הימני." width={1219} height={667} loading="lazy" />
+  </a>
+  <figcaption>הוסיפו את <code>TargetRps</code> לציר השמאלי, לצד מדידת המהירות. המתח נשאר בציר הימני.</figcaption>
+</figure>
+
+### תרגיל — מגיעים, מחזיקים ומבטלים
+
+הפעילו את `Speed Low` ואז את `Speed High`. מדדו יעד, מהירות יציבה ומתח בכל ריצה. בטלו את `Speed High` והמשיכו להקליט. הסבירו מה השתנה ברגע הביטול ובמהלך ההאטה. קבעו מתוך הגרף אם הגלגל היה בתוך הסבילות במשך 0.25 שניות ברצף. שמרו את המדידות לכיול הבא.
+
+<ExerciseHelp
+  hints={[
+    "יישרו את הסמן בגרף לרגע ש־Active משתנה. האם המתח והמהירות חייבים לרדת באותו קצב?",
+    "עם P בלבד, איזה פער נדרש כדי שיישאר מתח שמסובב את הגלגל בקביעות?",
+  ]}
+  solution="בקשת המהירות מתחלפת כאשר הכרטיס השני לוקח בעלות על הגלגל. בביטול הפקודה Active הופך לשקר והבקר מנוטרל. הגלגל יכול להמשיך להסתובב בגלל ההתמדה. לפני הביטול צפויה שגיאה יציבה עם P בלבד, כי נדרש פער כדי לייצר מתח. קבעו את גודל הפער וזמן השהייה מהלוג שלכם."
+  solutionLanguage="text"
+/>
+
+### תרגיל — אותו יעד עם שני Slots
+
+ב־`Constants.java`, בתוך תצורת ה־Talon של `TrainingFlywheelConstants.CONFIG`, הוסיפו `Slot1Configs` עם `kP = 0.10` ועם אותם ערכי `kS` ו־`kV` של Slot 0. ייבאו את `com.ctre.phoenix6.configs.Slot1Configs`. תנו לקבוצה מספר 1 בעזרת `withSlot1(...)`.
+
+1. בנו מחדש והפעילו `Speed High` ממנוחה. רשמו את היעד, המתח בתחילת ההאצה והמהירות לאחר התייצבות. הסבירו איזו קבוצה פעלה ומדוע.
+2. ב־`TrainingFlywheelBindings.binding()`, אחרי שקיבלתם את מופע `flywheel` ובתוך הבדיקה לסימולציה, בחרו ב־Slot 1. בנו והריצו שוב את אותו כרטיס ממנוחה. השוו את מתח ההאצה ואת השגיאה שנשארה אחרי ההתייצבות. הסבירו אם גודל התיקון תואם למה שחישבתם.
+3. הסירו את הבחירה הזמנית ואת Slot 1 כדי לחזור לתצורת הבסיס לקראת שיעור הכיול.
+
+<ExerciseHelp
+  hints={["חפשו את שתי הפעולות הנפרדות. withSlot1 שומרת מקדמים, ו־setPIDSlot בוחרת איזו קבוצה תופיע בבקשה הבאה.", "כשבודקים את השפעת P, השאירו את יעד המהירות ואת מקדמי ההזנה מראש קבועים."]}
+  solution="להפעלה השנייה קוראים ל־flywheel.setPIDSlot(1) בתוך binding(). בהפעלה הראשונה התבנית עדיין בוחרת Slot 0. בהפעלה השנייה היעד נשאר 30, והבקר משתמש ב־P חלש יותר. באותה שגיאה מתקבל מתח תיקון קטן יותר, ולכן בתצורת הניסוי צפויה האצה איטית יותר ושגיאה יציבה גדולה יותר."
+  solutionLanguage="text"
+/>
+
+### תרגיל עצמאי — מוסיפים יעד ומוודאים שהפקודה משתמשת בו
+
+הוסיפו יעד של 22.5 סיבובים לשנייה ל־`TrainingFlywheelConstants` ב־`Constants.java`, וחברו לו כרטיס `Speed Mid` בתוך `TrainingFlywheelBindings.binding()`. התרגיל בודק שאותה פקודה יכולה לקבל יעד חדש דרך הבנאי. בנו והפעילו בסימולציה את `Speed Low`, אחריו את `Speed Mid` ולבסוף את `Speed High`. השוו ב־AdvantageScope את `TargetRps` ואת המהירות הנמדדת כשהפקודה פעילה. אם הכרטיס החדש מפרסם 15 במקום 22.5, איפה תחפשו את התקלה? אם הוא מפרסם 22.5 והגלגל מתייצב מתחתיו, מה תבדקו?
+
+<ExerciseHelp
+  hints={["עקבו אחרי הערך מרגע יצירת הכרטיס, דרך הבנאי ועד TargetRps.", "השוו את השגיאה למתח כאשר TargetRps כבר תואם לערך שביקשתם."]}
+  solution="הכרטיס משתמש במופע נוסף של TrainingFlywheelSetVelocity עם היעד החדש. אם TargetRps הוא 15, בודקים קודם שהכרטיס מעביר את הקבוע החדש לבנאי. אם היעד נכון, הפקודה מעבירה אותו. עם P בלבד נדרש פער כדי לשמור על מתח, ובודקים גם אם המתח הגיע לרוויה לפני שמשנים מקדם."
+  solutionLanguage="text"
+/>

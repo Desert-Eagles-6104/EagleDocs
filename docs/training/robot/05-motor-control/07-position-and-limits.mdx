@@ -1,0 +1,531 @@
+---
+title: "שולטים במיקום עם איפוס ומגבלות"
+sidebar_position: 7
+---
+
+import ExerciseHelp from "@site/src/components/ExerciseHelp";
+import SimDioMenu from "../04-sensors-and-io/assets/sim-dio-menu-item.png";
+
+הרולר וגלגל התנופה נועדו להסתובב ברצף. כדי לבדוק החזקה של מיקום, טווח תנועה ואיפוס, נוסיף לאותו פרויקט שער מסתובב בשם `TrainingGate`. דמיינו שער אופקי שמכוון חפצים לשני פתחים. **0 הוא הקצה הסגור, ופתיחה היא הכיוון החיובי.** השער אמור לנוע עד רבע סיבוב, ובבדיקות רגילות נבחר יעדים פנימיים: 0.05 ו־0.20 סיבוב. זו תוספת לאותו רובוט מדומה, עם אותו מודל סיבובי ששימש את הרולר. המודל אינו יוצר קיר או מפעיל את החיישן במפגש עם קצה.
+
+לשער יש יחס של 4:1, כך שסיבוב מנוע אחד פותח אותו ברבע סיבוב. נגדיר את היחס בבקר ונכתוב את היעדים והגבולות בסיבובים של השער. כדי שכל יעד יימדד מנקודת הסגירה, נאפס את המיקום בעזרת חיישן הקצה. [תמסורת, יחידות ונקודת אפס](./04-measurement.mdx)
+
+## 1. קובעים גבולות ובונים את התצורה
+
+כל שכבה פותרת בעיה אחרת:
+
+- **בדיקת יעד** דוחה בקשה מחוץ לטווח העבודה עוד לפני שליחתה לבקר.
+- **מגבלות תוכנה בבקר** מגבילות פלט בכיוון שיוצא מטווח המיקום הנמדד. הן מסתמכות על מדידת מיקום תקפה, ואין להן דרך לדעת איפה השער פיזית אם האפס שגוי. הן גם אינן מבטלות תנועה שכבר נצברה.
+- **חיישן קצה** מזהה נקודה מכנית. כאן החיישן מחובר ל־DIO של הרובוט, וקוד הרובוט משתמש בו לעצירה ולהגדרת האפס. הוא אינו מחובר לכניסת החומרה של הבקר. בחיבור ישיר לבקר אפשר להגדיר את פעולת הקצה ב־`HardwareLimitSwitch`, לפי החיווט. [תיעוד מגבלות התוכנה של CTRE](https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/configs/SoftwareLimitSwitchConfigs.html)
+- **מגבלת זרם** מצמצמת את המומנט שהשער יכול להפעיל, למשל בזמן ניסיון סגירה. זיהוי הזווית ונקודת האפס עדיין תלוי במדידות המיקום והקצה. [כיול מגבלות זרם במנוע וברובוט](./current-limits.mdx)
+
+ב־`src/main/java/frc/robot/constants/Constants.java` בנו בתוך `Constants` את מחלקת התצורה לפי השלבים הבאים. ייבאו את `TalonFXConfiguration`, `FeedbackConfigs`, `MotorOutputConfigs`, `Slot0Configs`, `SoftwareLimitSwitchConfigs` ו־`CurrentLimitsConfigs` מ־`com.ctre.phoenix6.configs`, ואת `NeutralModeValue` מ־`com.ctre.phoenix6.signals`. את סוגי התצורה של DELib ייבאו כמו בתצורת הרולר. כל קבוצת `Configs` מרכזת הגדרות לאותו חלק בבקר. כאן גבולות המיקום הם בסיבובי מנגנון אחרי התמסורת, וערך הזרם מיועד לתרגיל בסימולציה. [תצורת הרולר](../04-building-a-mechanism/02-configure-motor-and-subsystem.mdx)
+
+לפני פתיחת הפתרון, בנו את `TrainingGateConstants` באותו מבנה ששימש את גלגל התנופה. חלקו את העבודה לשלוש קבוצות:
+
+1. **נתוני מנגנון**. שם `TrainingGate`, תנועה סיבובית, אפס ב־0, סבילות של 0.01 סיבוב ומודל הרולר עם אותם 0.002 ו־0.1.
+2. **תצורת Talon**. השתמשו במזהה 52 על `rio`, עם כיוון חיובי נגד כיוון השעון, יחס 4:1, מצב Brake, מקדם P של 24 ב־Slot 0, ספי מיקום 0 ו־0.25, ומגבלת Stator של 25 A. זכרו להפעיל את שני ספי המיקום ואת מגבלת הזרם.
+3. **כללי הפקודות**. בחרו בשמות לקצה (DIO 2), לטווח יעדים 0.03–0.22 סיבוב ולמהירות עמידה של 0.05 סיבוב לשנייה. חיפוש האפס ינוע ב־6% בכיוון הסגירה ויימשך לכל היותר 1.5 שניות. לחיצה יציבה דורשת 0.10 שניות.
+
+<ExerciseHelp
+  hints={["השוו בין מה שצריך להישלח לבקר לבין הנתונים שתנאי הפקודה קוראים מהקוד.","ב־TalonFXConfiguration יש קבוצות נפרדות ליחס, למצב הנטרול, למקדמים, לספי המיקום ולזרם."]}
+  solution={`
+public static final class TrainingGateConstants {
+    public static final int HOME_DIO = 2;
+    public static final double MIN_TARGET = 0.03;
+    public static final double MAX_TARGET = 0.22;
+    public static final double STILL_RPS = 0.05;
+    public static final double HOME_OUTPUT = -0.06;
+    public static final double HOME_TIMEOUT_SECONDS = 1.5;
+    public static final double HOME_SETTLE_SECONDS = 0.10;
+
+    public static final MotorSubsystemConfiguration CONFIG = new MotorSubsystemConfiguration()
+            .withName("TrainingGate")
+            .withMechanismType(MotorSubsystemConfiguration.MechanismType.ANGULAR)
+            .withRotationsPerPositionUnit(1.0)
+            .withHomePosition(0.0)
+            .withAllowableError(0.01)
+            .withMechanismSimConfig(new DCMotorMechanismSimConfig(0.002, 0.1))
+            .withMaster(new MasterMotorConstants(
+                    52, "rio", true,
+                    new TalonFXConfiguration()
+                            .withFeedback(new FeedbackConfigs()
+                                    .withSensorToMechanismRatio(4.0))
+                            .withMotorOutput(new MotorOutputConfigs()
+                                    .withNeutralMode(NeutralModeValue.Brake))
+                            .withSlot0(new Slot0Configs().withKP(24.0))
+                            .withSoftwareLimitSwitch(new SoftwareLimitSwitchConfigs()
+                                    .withReverseSoftLimitEnable(true)
+                                    .withReverseSoftLimitThreshold(0.0)
+                                    .withForwardSoftLimitEnable(true)
+                                    .withForwardSoftLimitThreshold(0.25))
+                            .withCurrentLimits(new CurrentLimitsConfigs()
+                                    .withStatorCurrentLimitEnable(true)
+                                    .withStatorCurrentLimit(25.0))));
+}
+`}
+/>
+
+`PositionVoltage` משתמשת בשגיאה בסיבובי מנגנון. כאן `kP` הוא וולט לכל סיבוב שגיאה. התחלנו עם P במנגנון אופקי בלי פיצוי כבידה. מדדו לפני הוספת D. יעד מיקום קבוע אינו פרופיל תנועה, ולכן הקוד כאן אינו מגדיר מהירות או תאוצה רצויה בדרך ליעד.
+
+## 2. מחברים את החיישן דרך IO
+
+נבדוק קודם שהקוד קורא את המפסק נכון. אחרת פקודת האיפוס עלולה לפרש מפסק משוחרר כלחוץ. כמו עם חיישן שבירת הקרן, מחלקת המנגנון מקבלת קלט דרך ממשק ושומרת דגימה אחת בכל מחזור. פקודת האיפוס ובדיקת ההחזקה משתמשות באותה דגימה. [למה מפרידים את החיישן דרך IO](../04-sensors-and-io/02-sensor-io.mdx) · [בדיקת קלט דיגיטלי בסימולציה](../04-sensors-and-io/04-test-sensor-logic.mdx)
+
+### א. כותבים את חוזה החיישן
+
+בחבילת `src/main/java/frc/robot/subsystems/trainingGate/io/` צרו את `TrainingGateSensorsIO.java` עם ההכרזה שלהלן. נתחיל מהשאלה מה השער צריך לדעת על המפסק, גם לפני שבוחרים מאיפה נקרא את האות. [חוזה ה־IO של הרולר](../04-sensors-and-io/02-sensor-io.mdx)
+
+```java
+package frc.robot.subsystems.trainingGate.io;
+
+public interface TrainingGateSensorsIO {
+    // כאן נוסיף את המדידה ואת המתודה שמעדכנת אותה.
+}
+```
+
+**מגדירים את המדידה.** בתוך הממשק הוסיפו מחלקה פנימית בשם `TrainingGateSensorsIOInputs` עם שדה בוליאני `homePressed`. ייבאו `org.littletonrobotics.junction.AutoLog` וסמנו בו את מחלקת המדידות. בנו את הפרויקט ובדקו שנוצר הטיפוס `TrainingGateSensorsIOInputsAutoLogged`. מחלקת המדידות תתאר את מצב המפסק בכל סביבה.
+
+<ExerciseHelp
+  hints={["בשיעור הרולר, AutoLog מופיע מעל מחלקת המדידות. העניקו לשדה ערך התחלתי של מפסק משוחרר."]}
+  solution={`
+@AutoLog
+public static class TrainingGateSensorsIOInputs {
+    public boolean homePressed = false;
+}
+`}
+/>
+
+**מוסיפים פעולה לעדכון.** עדיין בתוך הממשק, הוסיפו חתימה של `updateInputs` שמקבלת את אובייקט המדידות. השער יקצה אותו פעם אחת, וכל מימוש יכתוב את המדידה החדשה לתוכו. בדקו שהממשק מתקמפל ושאתם יכולים להסביר איפה תישמר התוצאה של הקריאה.
+
+<ExerciseHelp
+  hints={["איזה ערך צריך להחזיר אם כותבים את התוצאה לפרמטר?"]}
+  solution={`void updateInputs(TrainingGateSensorsIOInputs inputs);`}
+/>
+
+### ב. קוראים את החיישן בחומרה
+
+באותה חבילת `io` צרו את `TrainingGateSensorsIOHardware.java` כמחלקה שמממשת את הממשק. ייבאו `edu.wpi.first.wpilibj.DigitalInput`. השלימו תחילה רק את השדה והבנאי, ואז את המתודה. [מימוש החומרה של חיישן הרולר](../04-sensors-and-io/04-test-sensor-logic.mdx)
+
+**פותחים את הערוץ פעם אחת.** הבנאי מקבל מספר ערוץ. שמרו ב־`homeInput` את `DigitalInput` עבור הערוץ הזה, כדי שקריאות חוזרות ישתמשו באותו קלט.
+
+<ExerciseHelp
+  hints={["העבירו ל־DigitalInput את הפרמטר שהבנאי קיבל."]}
+  solution={`
+private final DigitalInput homeInput;
+
+public TrainingGateSensorsIOHardware(int channel) {
+    this.homeInput = new DigitalInput(channel);
+}
+`}
+/>
+
+**מתרגמים מהאות למצב המפסק.** דרסו את `updateInputs(...)`. קראו את האות בעזרת `get()` וכתבו את התוצאה בשדה `homePressed` של האובייקט שהתקבל. החיישן בדוגמה פעיל בנמוך. לפני הבנייה, חזו מה יישמר עבור אות גבוה ועבור אות נמוך. המימוש מתקמפל בשלב הזה ויעמוד לרשותכם כשיחובר מפסק פיזי.
+
+<ExerciseHelp
+  hints={["מה צריך לכתוב ב־homePressed כשהאות שנקרא הוא false?"]}
+  solution={`
+@Override
+public void updateInputs(TrainingGateSensorsIOInputs inputs) {
+    inputs.homePressed = !this.homeInput.get();
+}
+`}
+/>
+
+### ג. מחברים מקור מדומה לאותו חוזה
+
+צרו `TrainingGateSensorsIOSim.java` באותה חבילה וממשו את אותו ממשק. ייבאו `DigitalInput` וגם `edu.wpi.first.wpilibj.simulation.DIOSim`. בשלב הזה בונים את מקור הקלט שנוכל לשנות מהחלון במחשב. [מימוש הסימולציה של חיישן הרולר](../04-sensors-and-io/04-test-sensor-logic.mdx)
+
+**פותחים ערוץ מדומה.** בבנאי, צרו `DigitalInput` למספר הערוץ כדי שהוא יופיע בחלון. חברו אליו `DIOSim` ושמרו אותו. המפסק מתחיל משוחרר. איזו רמת אות תכתבו עם `setValue(...)` כדי לייצג זאת?
+
+<ExerciseHelp
+  hints={["DIOSim מקבלת את מופע DigitalInput. בשלב החומרה תרגמתם אות גבוה למפסק משוחרר."]}
+  solution={`
+private final DigitalInput homeInput;
+private final DIOSim homeInputSim;
+
+public TrainingGateSensorsIOSim(int channel) {
+    this.homeInput = new DigitalInput(channel);
+    this.homeInputSim = new DIOSim(this.homeInput);
+    this.homeInputSim.setValue(true);
+}
+`}
+/>
+
+**קוראים את האות המדומה.** הוסיפו `updateInputs(...)` כמו במימוש החומרה. הפעם קראו את האות עם `DIOSim.getValue()`. בנו ואז השוו את שני המימושים. מה משתנה במקור הקריאה, ואיזו משמעות מקבל `homePressed` בשניהם?
+
+<ExerciseHelp
+  hints={["האובייקט שמקבל את התוצאה נשאר אותו טיפוס. החליפו רק את מקור האות."]}
+  solution={`
+@Override
+public void updateInputs(TrainingGateSensorsIOInputs inputs) {
+    inputs.homePressed = !this.homeInputSim.getValue();
+}
+`}
+/>
+
+### ד. גורמים לשער לשמור דגימה
+
+ב־`src/main/java/frc/robot/subsystems/trainingGate/TrainingGate.java` צרו מחלקה שיורשת מ־`MotorSubsystemTalon`. ייבאו את `TrainingGateConstants` ואת `TrainingGateSensorsIO` ו־`TrainingGateSensorsIOInputsAutoLogged` מחבילת ה־IO.
+
+**מחברים את הבנאי למדידה.** קבלו מקור מדידה מסוג `TrainingGateSensorsIO` בבנאי, שמרו אותו, והקצו אובייקט מדידות אחד. העבירו את `CONFIG` למחלקת הבסיס כדי שגם המנוע יקבל את התצורה שלו. בנו ובדקו שהבנאי מקבל את הממשק המשותף לשני המימושים. [בנאים ו־super](../../java/07-inheritance-and-polymorphism/inheritance.mdx)
+
+<ExerciseHelp
+  hints={["שמרו את המקור בשדה final. קראו לבנאי מחלקת הבסיס בתחילת הבנאי."]}
+  solution={`
+private final TrainingGateSensorsIO sensorsIO;
+private final TrainingGateSensorsIOInputsAutoLogged sensorsInputs =
+        new TrainingGateSensorsIOInputsAutoLogged();
+
+public TrainingGate(TrainingGateSensorsIO sensorsIO) {
+    super(TrainingGateConstants.CONFIG);
+    this.sensorsIO = sensorsIO;
+}
+`}
+/>
+
+**מרעננים פעם במחזור.** ב־`periodic()` הפעילו את העדכון של מחלקת הבסיס למדידות המנוע, ואז עדכנו את אובייקט המדידות הקיים של החיישן. הוסיפו `isHomePressed()` שמחזירה את הדגימה השמורה כדי שהפקודות יוכלו לקרוא אותה. האם קריאה נוספת למתודה הזאת צריכה לדגום את החיישן פעם נוספת? [דגימה מחזורית ברולר](../04-sensors-and-io/04-test-sensor-logic.mdx)
+
+<ExerciseHelp
+  hints={["דוגמים ב־periodic(). isHomePressed() יכולה להחזיר את השדה שכבר עודכן."]}
+  solution={`
+@Override
+public void periodic() {
+    super.periodic();
+    sensorsIO.updateInputs(sensorsInputs);
+}
+
+public boolean isHomePressed() {
+    return sensorsInputs.homePressed;
+}
+`}
+/>
+
+### ה. רואים את החיישן בלוג ב־Disabled
+
+**מפרסמים את אותה דגימה.** בתוך `TrainingGate.java` ייבאו `org.littletonrobotics.junction.Logger` ודרסו את `logExtendedTelemetry()`. שמרו את הרישום של מחלקת הבסיס והוסיפו את אובייקט המדידות תחת `/SensorsInputs`. בשלב הזה נרשום רק את מדידת המפסק. [רישום מדידות החיישן של הרולר](../04-sensors-and-io/04-test-sensor-logic.mdx)
+
+<ExerciseHelp
+  hints={["Logger.processInputs מקבלת נתיב ואת אובייקט המדידות. getKey() מחזירה את הנתיב של השער."]}
+  solution={`
+@Override
+public void logExtendedTelemetry() {
+    super.logExtendedTelemetry();
+    Logger.processInputs(getKey() + "/SensorsInputs", sensorsInputs);
+}
+`}
+/>
+
+**נותנים לשער מקור מדומה.** ב־`RobotContainer.java` הכריזו על שדה `public final TrainingGate trainingGate;`. ייבאו את `RobotBase` מ־WPILib ואת `TrainingGate`, `TrainingGateConstants` ו־`TrainingGateSensorsIOSim`. בבנאי צרו את השער עם מימוש הסימולציה וערוץ `HOME_DIO`. בחומרה אתחלו את השדה ל־`null`, מאחר שהשער הלימודי קיים רק בסימולציה. בתוך `RobotContainer.logTelemetry()` קראו לרישום המורחב של השער כשהמופע קיים.
+
+<ExerciseHelp
+  hints={["השתמשו ב־RobotBase.isSimulation() בבנאי. ברישום הלוג בדקו שהשדה מכיל מופע לפני שקוראים עליו למתודה."]}
+  solution={`
+// בתוך הבנאי של RobotContainer
+if (RobotBase.isSimulation()) {
+    this.trainingGate = new TrainingGate(
+            new TrainingGateSensorsIOSim(TrainingGateConstants.HOME_DIO));
+} else {
+    this.trainingGate = null;
+}
+
+// בתוך RobotContainer.logTelemetry()
+if (this.trainingGate != null) {
+    this.trainingGate.logExtendedTelemetry();
+}
+`}
+/>
+
+בנו והריצו סימולציה ב־Disabled. תחת Hardware → DIO שנו את ערוץ 2 ובדקו שב־AdvantageScope הערך `Subsystems/TrainingGate/SensorsInputs/HomePressed` הופך ל־`true` כשהאות נמוך וחוזר ל־`false` כשהוא גבוה. אם השדה מופיע והערך הפוך, השוו את קריאת ה־IO לתחזית משלב ב׳. אם השדה חסר, בדקו שה־`RobotContainer` קורא לרישום המורחב. [בדיקת חיישן הרולר ב־Disabled](../04-sensors-and-io/04-test-sensor-logic.mdx)
+
+### ו. מכינים את השער לפקודות איפוס והחזקה
+
+**שומרים אם נקודת הייחוס תקפה.** ב־`TrainingGate.java` הוסיפו דגל שמתחיל בערך שקר. הוסיפו מתודה לביטול הייחוס ומתודה לקביעתו לאחר איפוס בקר המנוע. הוסיפו את הדגל ללוג תחת `/Homed`. בבנייה הבאה, חזרו לסימולציה ובדקו שב־Disabled ‏`Homed` נשאר `false` גם כשהמפסק נלחץ. כרגע עוד אין פקודה שמאשרת ייחוס.
+
+<ExerciseHelp
+  hints={["סמנו את הייחוס כתקף אחרי הקריאה ל־resetToHomePosition(). הוסיפו את שורת הרישום למתודת הלוג שבניתם בשלב ה׳."]}
+  solution={`
+private boolean homed;
+
+public void clearHome() {
+    homed = false;
+}
+
+public void establishHome() {
+    resetToHomePosition();
+    homed = true;
+}
+
+// בתוך logExtendedTelemetry()
+Logger.recordOutput(getKey() + "/Homed", homed);
+`}
+/>
+
+**בודקים אם היעד מותר.** הוסיפו את `canHoldPosition(double target)`. אשרו יעד רק כשיש ייחוס תקף והיעד בטווח העבודה. כשהמפסק לחוץ, אשרו רק יעד שמרחיק את השער מהקצה הסגור. חזו מה יקרה כשמצב השער הוא 0.10 סיבוב, המפסק לחוץ ואחד היעדים הוא 0.05 והשני 0.20. בנו את הפרויקט. נבדוק את התנאי בפועל אחרי חיבור פקודת ההחזקה.
+
+<ExerciseHelp
+  hints={["פתחו עם בדיקת הייחוס והטווח. בזמן לחיצה, השער מתרחק מהקצה הסגור כשמיקום היעד גדול מהמיקום הנמדד."]}
+  solution={`
+public boolean canHoldPosition(double target) {
+    return homed
+            && target >= TrainingGateConstants.MIN_TARGET
+            && target <= TrainingGateConstants.MAX_TARGET
+            && (!isHomePressed() || target > getPosition());
+}
+`}
+/>
+
+
+
+## 3. מוצאים את נקודת הייחוס
+
+בפקודת הרולר השתמשנו בטיימר אחד כדי לסיים פעולה אחרי זמן קבוע. כאן צריך **שני שעונים**. הראשון מגביל את כל החיפוש, גם אם המפסק לעולם לא יילחץ. השני בודק כמה זמן המפסק נשאר לחוץ ברצף. אם המפסק השתחרר לרגע, רק שעון הלחיצה מתאפס. כך אות קצר יכול לעצור את התנועה לרגע, ועדיין רק לחיצה מאומתת תקבע את האפס. [טיימר ומחזור חיים של פקודה](../04-building-a-mechanism/03-building-commands.mdx)
+
+נרשה לנסוע לאט בכיוון הסגירה רק בזמן פקודת האיפוס. בתחילתה נדרוש קלט לא לחוץ, כדי שהבדיקה תוכל לזהות מעבר לחוץ במהלך החיפוש. כשהמפסק נלחץ נפסיק להניע. נאשר את האפס רק אם הוא נשאר לחוץ לפרק הזמן שהוגדר והמהירות נמוכה. אם הקלט נפתח בזמן ההמתנה, נאפס את זמן ההמתנה ונחפש שוב. אחרי פקיעת הזמן, כשל בהתחלה או ביטול השער נשאר ללא ייחוס.
+
+בזמן חיפוש האפס הקריאה עדיין אינה תקפה, ולכן הקטע הלימודי בסימולציה משתמש ב־`setPercentOutput(..., true)` כדי לעקוף את ספי המיקום בבקר. הבקשה מוגבלת לכיוון הסגירה, ערך פלט קבוע וזמן קצוב. הספרייה כוללת `MotorSubsystemHoming`, אבל בגרסה שבתבנית פקיעת הזמן מסיימת אותה כרגיל ו־`end(false)` מאפסת את המיקום. נכתוב פקודה עם תנאי מפורש להצלחה.
+
+צרו את הקובץ `src/main/java/frc/robot/subsystems/trainingGate/commands/TrainingGateFindHome.java`. כמו בפקודת הרולר לזמן קבוע, `Timer` מודד זמן מתחילת הפעולה. שעון שני מודד לחיצה רציפה על המפסק, ו־`isRunning()` בודקת אם הוא כבר התחיל לספור. `Logger.recordOutput` רושמת גם את סיבת הסיום.
+
+לפני הכתיבה, חלקו את ארבעת מצבי הסיום לתוצאה אחת מוצלחת ושלוש תוצאות כשל. אין לאשר ייחוס אם הפקודה הסתיימה כי הזמן עבר.
+
+1. באתחול, בטלו את הייחוס הישן והתחילו למדוד את זמן החיפוש. שמרו אם המפסק כבר לחוץ.
+2. בכל מחזור, בקשו תנועה אטית לסגירה אם החיפוש עדיין מותר והמפסק משוחרר. כשהוא נלחץ, נטרלו את המנוע והתחילו למדוד את משך הלחיצה. אם הלחיצה נפסקה, התחילו את הספירה מחדש בלחיצה הבאה.
+3. סמנו הצלחה אחרי משך הלחיצה הדרוש ורק כשהשער כמעט עומד. שלבו את שאר תנאי הסיום, נטרלו בכל יציאה, ואפסו רק בסיום מוצלח. רשמו את התוצאה כדי שנוכל להבדיל בין הכשלים בסימולציה.
+
+<ExerciseHelp
+  hints={["הטיימר של זמן החיפוש מתחיל ב־initialize(). הטיימר של הלחיצה מתחיל בפעם הראשונה שמגלים לחיצה.","isFinished() עונה אם להפסיק. דגל הצלחה נפרד אומר ל־end() אם מותר לקבוע אפס."]}
+  solution={`
+package frc.robot.subsystems.trainingGate.commands;
+
+import edu.wpi.first.wpilibj.Timer;
+import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.RobotContainer;
+import frc.robot.constants.Constants.TrainingGateConstants;
+import frc.robot.subsystems.trainingGate.TrainingGate;
+import org.littletonrobotics.junction.Logger;
+
+public final class TrainingGateFindHome extends Command {
+    private final TrainingGate gate = RobotContainer.getInstance().trainingGate;
+    private final Timer elapsed = new Timer();
+    private final Timer pressedTime = new Timer();
+    private boolean startedPressed;
+    private boolean success;
+
+    public TrainingGateFindHome() {
+        addRequirements(gate);
+    }
+
+    @Override
+    public void initialize() {
+        gate.clearHome();
+        gate.disableMotors();
+        startedPressed = gate.isHomePressed();
+        success = false;
+        pressedTime.stop();
+        pressedTime.reset();
+        elapsed.restart();
+        Logger.recordOutput(gate.getKey() + "/HomingResult", "Searching");
+    }
+
+    @Override
+    public void execute() {
+        if (startedPressed || elapsed.hasElapsed(TrainingGateConstants.HOME_TIMEOUT_SECONDS)) {
+            gate.disableMotors();
+            return;
+        }
+        if (gate.isHomePressed()) {
+            gate.disableMotors();
+            if (!pressedTime.isRunning()) {
+                pressedTime.restart();
+            }
+            success = pressedTime.hasElapsed(TrainingGateConstants.HOME_SETTLE_SECONDS)
+                    && Math.abs(gate.getVelocity()) < TrainingGateConstants.STILL_RPS;
+        } else {
+            pressedTime.stop();
+            pressedTime.reset();
+            gate.setPercentOutput(TrainingGateConstants.HOME_OUTPUT, true);
+        }
+    }
+
+    @Override
+    public boolean isFinished() {
+        return startedPressed || success
+                || elapsed.hasElapsed(TrainingGateConstants.HOME_TIMEOUT_SECONDS);
+    }
+
+    @Override
+    public void end(boolean interrupted) {
+        gate.disableMotors();
+        elapsed.stop();
+        pressedTime.stop();
+        String result;
+        if (interrupted) {
+            result = "Interrupted";
+        } else if (success) {
+            gate.establishHome();
+            result = "Homed";
+        } else if (startedPressed) {
+            result = "Already pressed";
+        } else {
+            result = "Timeout";
+        }
+        Logger.recordOutput(gate.getKey() + "/HomingResult", result);
+    }
+}
+`}
+/>
+
+## 4. מחזיקים יעד ובודקים קצה
+
+פקודת האיפוס ופקודת ההחזקה עשויות לבקש תנועות שונות באותו זמן. שתיהן מצהירות על אותו מופע של השער כדרישה, כך שהמתזמן נותן שליטה לפקודה אחת בכל רגע. בדיקת קבלה חוזרת בכל מחזור כי מצב המפסק יכול להשתנות תוך כדי החזקה. [בעלות על תת־מערכת והתנגשות בין פקודות](../04-building-a-mechanism/03-building-commands.mdx) · [איתור התנגשות ב־Elastic](../04-building-a-mechanism/04-elastic-testing.mdx)
+
+`setPosition()` שולחת דרך ה־IO בקשת `PositionVoltage` ל־Talon FX. `isAtPositionSetpoint()` בודקת סבילות מיקום. נוסיף בדיקת מהירות כדי לסמן שהשער כמעט עומד. פקודת ההחזקה נשארת בעלת המנגנון גם כשהשער בתוך הסבילות. לשם השוואה, `MotorSubsystemSetPosition` של DELib מסתיימת בכניסה לסבילות ומשאירה לבקר יעד חדש: המיקום האחרון שנמדד. בביטול בזמן שהפקודה עדיין רצה הספרייה מנטרלת את המנוע.
+
+צרו את הקובץ `src/main/java/frc/robot/subsystems/trainingGate/commands/TrainingGateHoldPosition.java`. אם המפסק לחוץ, בקשה שמתרחקת מהקצה הסגור יכולה להמשיך. בקשה בכיוון הקצה נדחית, והפקודה מסתיימת כדי שתידרש הפעלה חדשה גם אם המפסק משתחרר.
+
+בנו את הפקודה בשלושה חלקים. שמרו את היעד בבנאי, קחו את מופע השער מ־`RobotContainer` ודרשו עליו בעלות. בכל מחזור בדקו את כלל ההחזקה של השער לפני שליחת היעד. פרסמו `Settled` כאשר גם שגיאת המיקום וגם המהירות מספיק קטנות. סיימו אם הבקשה נדחתה, ונטרלו את המנוע גם בסיום וגם בביטול.
+
+<ExerciseHelp
+  hints={["אפשר להשתמש ב־canHoldPosition שכבר כתבתם כדי לשמור במקום אחד את בדיקות הייחוס, הטווח והקצה.","Settled הוא מידע ללוג. שאלו מה יפסיק להחזיק את השער אם isFinished תחזיר אותו."]}
+  solution={`
+package frc.robot.subsystems.trainingGate.commands;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.RobotContainer;
+import frc.robot.constants.Constants.TrainingGateConstants;
+import frc.robot.subsystems.trainingGate.TrainingGate;
+import org.littletonrobotics.junction.Logger;
+
+public final class TrainingGateHoldPosition extends Command {
+    private final TrainingGate gate = RobotContainer.getInstance().trainingGate;
+    private final double target;
+    private boolean rejected;
+
+    public TrainingGateHoldPosition(double target) {
+        this.target = target;
+        addRequirements(gate);
+    }
+
+    @Override
+    public void initialize() {
+        rejected = false;
+        Logger.recordOutput(gate.getKey() + "/RequestedPosition", target);
+    }
+
+    @Override
+    public void execute() {
+        rejected = !gate.canHoldPosition(target);
+        Logger.recordOutput(gate.getKey() + "/Rejected", rejected);
+        if (rejected) {
+            gate.disableMotors();
+            return;
+        }
+        gate.setPosition(target);
+        Logger.recordOutput(gate.getKey() + "/Settled",
+                gate.isAtPositionSetpoint()
+                        && Math.abs(gate.getVelocity()) < TrainingGateConstants.STILL_RPS);
+    }
+
+    @Override
+    public boolean isFinished() {
+        return rejected;
+    }
+
+    @Override
+    public void end(boolean interrupted) {
+        gate.disableMotors();
+        Logger.recordOutput(gate.getKey() + "/Settled", false);
+    }
+}
+`}
+/>
+
+צרו את הקובץ `src/main/java/frc/robot/subsystems/trainingGate/TrainingGateBindings.java`. לפני יצירת הפקודות נבדוק שהשער קיים.
+
+בנו את ה־Bindings לפי דוגמת גלגל התנופה. תחת `Training Gate/Commands/` פרסמו `Find Home` ושלושה כרטיסי החזקה. התנו את הפרסום בקיום השער, ובחרו לשני כרטיסים יעד מותר של 0.05 או 0.20 סיבוב ולכרטיס `Outside Range` יעד של 0.30.
+
+<ExerciseHelp
+  hints={["פרסמו את הפקודות ב־binding() כמו ב־TrainingFlywheelBindings.","גם Outside Range משתמשת בפקודת ההחזקה שבניתם. הפקודה עצמה תחליט אם לקבל את היעד."]}
+  solution={`
+package frc.robot.subsystems.trainingGate;
+
+import frc.DELib26.bindings.Bindings;
+import frc.DELib26.util.dashboard.DashboardUtils;
+import frc.robot.RobotContainer;
+import frc.robot.subsystems.trainingGate.commands.TrainingGateFindHome;
+import frc.robot.subsystems.trainingGate.commands.TrainingGateHoldPosition;
+
+public final class TrainingGateBindings extends Bindings {
+    @Override
+    protected void binding() {
+        if (RobotContainer.getInstance().trainingGate == null) {
+            return;
+        }
+        String root = "Training Gate/Commands/";
+        DashboardUtils.setData(root + "Find Home", new TrainingGateFindHome());
+        DashboardUtils.setData(root + "Hold Near", new TrainingGateHoldPosition(0.05));
+        DashboardUtils.setData(root + "Hold Open", new TrainingGateHoldPosition(0.20));
+        DashboardUtils.setData(root + "Outside Range", new TrainingGateHoldPosition(0.30));
+    }
+}
+`}
+/>
+
+ב־`TestModeBindings.java` ייבאו את `TrainingGateBindings` מהחבילה `frc.robot.subsystems.trainingGate` והוסיפו לפני `NONE` את `TRAINING_GATE((RobotContainer container) -> new TrainingGateBindings()),`. בנו והפעילו סימולציה, בחרו את הבדיקה ב־Elastic והוסיפו את הכרטיסים תחת `/SmartDashboard/Training Gate/Commands/`. ב־AdvantageScope, תחת `Subsystems/TrainingGate`, הציגו מיקום ומהירות, `Inputs/AppliedVoltage`, וגם `Homed`, `SensorsInputs/HomePressed`, `RequestedPosition`, `Settled`, `Rejected` ו־`HomingResult` לפי הבדיקה.
+
+## 5. מוכיחים מה קורה בכל מעבר
+
+ב־Hardware → DIO כוונו את ערוץ 2 לגבוה כשהמפסק משוחרר ולנמוך כשהוא לחוץ. בניסויים עם מפסק ידני, תכננו מראש מי לוחץ על כרטיס הפקודה ומי משנה את הערוץ. לפני כל הרצה כתבו מה אמור לקרות לפלט, לתקפות המיקום ולפקודה. עברו על השלבים לפי הסדר.
+
+<a href={SimDioMenu} target="_blank" rel="noopener noreferrer">
+  <img src={SimDioMenu} alt="תפריט Hardware פתוח בחלון Robot Simulation, וחץ מסמן את הפריט DIO." width={680} height={295} loading="lazy" />
+</a>
+
+| מצב לבדיקה ב־Test | פעולה ותוצאה נבדקת |
+| --- | --- |
+| מיקום לפני ייחוס | אחרי התחלה חדשה הפעילו `Hold Open`. חפשו דחייה והיעדר פלט. |
+| המפסק לא נלחץ | השאירו DIO גבוה והפעילו `Find Home`. אחרי 1.5 שניות חפשו `Timeout`, פלט מנוטרל ו־`Homed` שקרי. הכרטיס `Hold Open` עדיין נדחה. |
+| המפסק לחוץ כבר בתחילת האיפוס | שימו DIO נמוך לפני `Find Home`. חפשו `Already pressed` ובדקו שלא נוצרה תנועה. |
+| איפוס הצליח | שחררו את המפסק, הפעילו `Find Home` והעבירו את הערוץ לנמוך במהלך החיפוש. המתינו לפחות 0.10 שניות ועד שהגלגל נעצר. בדקו שנרשמו `Homed` ומיקום קרוב לאפס. |
+| יעד והחזקה | הפעילו `Hold Open` ושחררו את המפסק כשמדמים יציאה מהקצה. בדקו אם השער הגיע לסבילות של 0.01 סיבוב במהירות קטנה מ־0.05 RPS למשך 0.25 שניות. חזרו על המדידה עם `Hold Near` מכיוון הפתיחה. האם הכרטיס נשאר פעיל אחרי `Settled`? |
+| יעד מחוץ לטווח | הפעילו `Outside Range`. בדקו שהפקודה מסומנת כנדחית ושאין פלט שמנסה להגיע ל־0.30. |
+| חיישן קצה בזמן סגירה | פתחו קודם ל־0.20. הפעילו `Hold Near` ובאותו זמן דמו קצה עם DIO נמוך. ודאו שבזמן הדגימה היעד נמוך מהמיקום הנמדד, ושהפקודה מפסיקה ומנטרלת. החזירו DIO לגבוה וודאו שנדרשת הפעלה חדשה. |
+| ביטול ו־Disabled | בטלו פעם אחת `Find Home` בזמן חיפוש, ובדקו שאין איפוס. אחרי איפוס מוצלח, הפעילו `Hold Open`, עברו ל־Disabled ובדקו שהפקודה נפסקה והפלט נוטרל. חזרו ל־Test ובדקו אם נדרשת הפעלה חדשה לכרטיס. |
+
+<ExerciseHelp
+  hints={[
+    "השוו את מועד הפסקת הפלט למועד שבו Homed משתנה. איזו פעולה מאשרת את נקודת הייחוס?",
+    "בבדיקת הקצה, בדקו גם את כיוון השגיאה. מה יקרה אם תבקשו לפתוח כשהמפסק עדיין לחוץ?",
+  ]}
+  solution="נפילת המתח יכולה לקרות גם בביטול, בפקיעת זמן או ברגע הלחיצה הראשון. רק סיום אחרי לחיצה רציפה ומהירות קטנה מאפשר איפוס. קלט קצה עוצר בקשת סגירה ומאפשר התרחקות. יעד מחוץ לטווח נדחה לפני שליחת בקשת מיקום, לכן הניסוי הזה אינו מעיד לבדו על פעולת סף ה־Talon."
+  solutionLanguage="text"
+/>
+
+### תרגיל — האם מותר להכריז על אפס?
+
+בכל מקרה, עקבו אחרי `execute()` ו־`end(...)` ב־`TrainingGateFindHome.java`. רשמו מה צפוי לקרות למנוע, מה יירשם ב־`HomingResult`, והאם ניסיון ההחזקה הבא יוכל להתחיל. במקרים 1 ו־2 הניחו שהמפסק היה משוחרר בתחילת הפעולה.
+
+1. המפסק נלחץ ל־0.05 שניות ואז משתחרר. זמן החיפוש טרם נגמר.
+2. המפסק לחוץ יותר מ־0.10 שניות, אבל השער עדיין נע מעל סף המהירות.
+3. אתם מבטלים את פקודת האיפוס בזמן שהמתג לחוץ, לפני שנקבע אפס.
+
+בסימולציה ב־Test הפעילו את `Find Home`, הפעילו את המפסק דרך DIO ובטלו לפני שהלוג מציג `Homed`. אפשר לבצע את הביטול גם כשהמפסק משוחרר כדי לבדוק את מסלול הסיום המופרע בלי להסתמך על תזמון הלחיצה ביד. השוו את `HomingResult` ואת `Homed` לתחזית, ואז נסו להפעיל `Hold Near`. ספירת הלחיצה הקצרה בסעיף 1 נבדקת במעקב אחר הקוד.
+
+<ExerciseHelp
+  hints={["קבעו קודם מתי המנוע נע ומתי הוא מנוטרל. אחר כך בדקו בנפרד אם נקבע אפס.", "ב־end(...) בדקו באיזה תנאי נכנסים לענף שמאשר את הייחוס."]}
+  solution="בסעיף 1 המנוע נעצר בזמן הלחיצה. כשהמפסק משתחרר, מונה הלחיצה מתאפס והחיפוש נמשך, בלי לקבוע ייחוס. בסעיף 2 המנוע מנוטרל וממתינים למהירות נמוכה או לסיום הזמן. בסעיף 3 המנוע מנוטרל, נרשם Interrupted, ו־Homed נשאר false. פקודת ההחזקה תידחה כל עוד האיפוס לא הושלם."
+  solutionLanguage="text"
+/>
+
+### תרגיל כוונון למיקום
+
+ב־`Constants.java`, בתוך `TrainingGateConstants.CONFIG`, שנו רק את הערך ב־`Slot0Configs.withKP(...)` מ־24 ל־12. בנו והריצו שוב. אחרי איפוס, חזרו על מעבר ל־0.20 ועל חזרה ממנו ל־0.05. השוו לגרסת הבסיס את זמן ההתייצבות, השגיאה הסופית, החריגה ומתח השיא. החזירו את הערך המקורי אם הערך החדש לא עמד בסבילות ובזמן שקבעתם. נמקו איזה סימן בגרף הוביל להחלטה ואם התוצאה הייתה זהה בשני הכיוונים.
+
+<ExerciseHelp
+  hints={["השוו מתח בתחילת התנועה ובסופה. מה קורה לשגיאה שנדרשת כדי להתגבר על אותו חיכוך כש־P קטן?"]}
+  solution="עם P קטן יותר אותה שגיאה מייצרת פחות מתח. ייתכן שהשער יתקרב לאט יותר או ייעצר רחוק יותר מהיעד. אם בגרסת הבסיס הייתה חריגה, בדקו אם זו פחתה בהחלפה. יש להשוות גם את השגיאה בסוף התנועה ואת זמן השהייה בסבילות לפני שמקבלים את השינוי."
+  solutionLanguage="text"
+/>
+
+הבדיקות כאן בודקות את קוד הפקודות, נטרול, החזקה ותגובה לקלט DIO מדומה. המודל הסיבובי אינו מדמה קצה מכני, חיווט מפסק, עומס ממגע או הגנה תרמית. ספי ה־Talon ומגבלת הזרם נשלחים ל־Phoenix, אך בדיקות היישום בטבלה אינן מאמתות את ההגנות של בקר פיזי. עם מנטור מודדים את הקצה בפועל, מאמתים את הספים והזרם, בודקים שהגבלת התנועה עובדת בשני הכיוונים ומקדישים בדיקה נפרדת לחיישן קצה מנותק. אחרי אתחול, ניתוק חיישן מיקום או אובדן ייחוס יש לאמת מחדש את האפס לפני מתן בקשת מיקום.

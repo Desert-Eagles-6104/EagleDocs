@@ -1,0 +1,43 @@
+.demo {
+  margin-block: 1rem 1.5rem;
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.settings,
+.measurements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.slider,
+.measurements label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.slider bdi,
+.measurements bdi {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input {
+  inline-size: 100%;
+  margin: 0;
+  accent-color: var(--ifm-color-primary);
+}
+
+.measurements {
+  margin-block-start: 1rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.measurements meter {
+  inline-size: 100%;
+  block-size: 1rem;
+}
