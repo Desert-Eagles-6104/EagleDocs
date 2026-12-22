@@ -5,6 +5,16 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkCodeImport from "remark-code-import";
 
+const learningEnabled = process.env.EAGLEDOCS_LEARNING !== 'off';
+const firebaseOptions = {
+  apiKey: process.env.EAGLEDOCS_FIREBASE_API_KEY,
+  authDomain: process.env.EAGLEDOCS_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EAGLEDOCS_FIREBASE_PROJECT_ID,
+  appId: process.env.EAGLEDOCS_FIREBASE_APP_ID,
+};
+const firebase = learningEnabled && Object.values(firebaseOptions).every(Boolean)
+  ? { ...firebaseOptions, emulator: process.env.EAGLEDOCS_FIREBASE_EMULATOR === '1' }
+  : null;
 
 const config: Config = {
   title: 'EagleDocs',
@@ -46,6 +56,8 @@ const config: Config = {
   },
 
   customFields: {
+    firebase,
+    learningPreview: learningEnabled && process.env.EAGLEDOCS_LEARNING_PREVIEW === '1',
     github: {
       owner: "Desert-Eagles-6104",
       repo: "robot2026",
@@ -63,6 +75,7 @@ const config: Config = {
   ],
 
   plugins: [
+    ...(learningEnabled ? [require.resolve('./learning/plugin.cjs')] : []),
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
@@ -101,6 +114,7 @@ const config: Config = {
         },
 
         blog: false,
+        pages: learningEnabled ? {} : { exclude: ['learning/**', 'mentors/**'] },
 
         theme: {
           customCss: './src/css/custom.css',
@@ -138,11 +152,17 @@ const config: Config = {
           label: 'ספריית DELib',
           activeBaseRegex: '^/lib/',
         },
+        ...(learningEnabled ? [
+          { to: '/learning/', label: 'תרגול ולמידה', position: 'left' as const },
+        ] : []),
         {
           href: 'https://github.com/Desert-Eagles-6104/EagleDocs',
           label: 'GitHub',
           position: 'right',
         },
+        ...(learningEnabled ? [
+          { type: 'custom-learningAccount', position: 'right' as const },
+        ] : []),
       ],
     },
     footer: {

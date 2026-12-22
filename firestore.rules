@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function owner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function memberPath(uid) {
+      return /databases/$(database)/documents/teams/desert-eagles-6104/members/$(uid);
+    }
+    function consentPath(uid) {
+      return /databases/$(database)/documents/users/$(uid)/sharing/team;
+    }
+    function student(uid) {
+      return get(memberPath(uid)).data.role == 'student';
+    }
+    function mentor() {
+      return signedIn() && get(memberPath(request.auth.uid)).data.role == 'mentor';
+    }
+    function sharedWithMentor(uid) {
+      return mentor() && student(uid) && get(consentPath(uid)).data.enabled == true;
+    }
+    function fields(data, keys) {
+      return data.keys().hasAll(keys) && data.keys().hasOnly(keys);
+    }
+    function count(value, max) {
+      return value is int && value >= 0 && value <= max;
+    }
+    function label(value) {
+      return value is string && value.size() > 0 && value.size() <= 100;
+    }
+    function review(data) {
+      return fields(data, ['revision', 'correct', 'incorrect', 'streak', 'lastCorrect',
+        'lastReviewed', 'nextReview', 'intervalMinutes', 'checkpointPassed', 'everCorrect', 'recordedAt'])
+        && count(data.revision, 100000) && data.revision > 0
+        && count(data.correct, 1000000) && count(data.incorrect, 1000000)
+        && data.correct + data.incorrect > 0
+        && count(data.streak, data.correct)
+        && data.lastCorrect is bool && data.lastCorrect == (data.streak > 0)
+        && count(data.lastReviewed, request.time.toMillis() + 300000)
+        && count(data.intervalMinutes, 86400) && data.intervalMinutes > 0
+        && data.nextReview == data.lastReviewed + data.intervalMinutes * 60000
+        && count(data.checkpointPassed, 100000) && data.everCorrect is bool
+        && data.recordedAt == request.time;
+    }
+    match /users/{uid} {
+      allow get, delete: if owner(uid);
+      allow create, update: if owner(uid)
+        && fields(request.resource.data, ['displayName'])
+        && label(request.resource.data.displayName);
+
+      match /sharing/team {
+        allow get: if owner(uid) || (mentor() && student(uid));
+        allow create, update: if owner(uid) && student(uid)
+          && fields(request.resource.data, ['enabled'])
+          && request.resource.data.enabled == true;
+        allow delete: if owner(uid);
+      }
+      match /reviews/{question} {
+        allow read: if owner(uid) || sharedWithMentor(uid);
+        allow create, update: if owner(uid) && question.matches('[a-z0-9][a-z0-9._-]{0,119}')
+          && review(request.resource.data);
+        allow delete: if owner(uid);
+      }
+      match /sessions/{session} {
+        allow read: if owner(uid) || sharedWithMentor(uid);
+        allow create: if owner(uid) && session.matches('[a-zA-Z0-9]{20}')
+          && fields(request.resource.data, ['mode', 'answered', 'recordedAt'])
+          && request.resource.data.mode in ['lesson', 'practice', 'review']
+          && count(request.resource.data.answered, 10) && request.resource.data.answered > 0
+          && request.resource.data.recordedAt == request.time;
+        allow delete: if owner(uid);
+      }
+      match /preferences/pets {
+        allow get, delete: if owner(uid);
+        allow create, update: if owner(uid)
+          && fields(request.resource.data, ['pet'])
+          && request.resource.data.pet in ['hidden', 'companion', 'dinosaur', 'aquarium'];
+      }
+    }
+    match /teams/desert-eagles-6104/members/{uid} {
+      allow get: if owner(uid) || mentor();
+      allow list: if mentor();
+    }
+  }
+}

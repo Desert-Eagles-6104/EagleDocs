@@ -1,0 +1,56 @@
+{
+  "lessonId": "robot.roller-commands",
+  "questions": [
+    {
+      "id": "robot.roller-commands.stop",
+      "topicId": "robot.commands",
+      "topicTitle": "פקודות ברובוט",
+      "subtopicId": "lifecycle",
+      "subtopicTitle": "מחזור חיי פקודה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "פקודת איסוף הופסקה כששחררנו את הכפתור. איפה מבטלים את הפלט לרולר גם במקרה הזה?",
+      "options": [
+        { "id": "constructor", "text": "בבנאי" },
+        { "id": "initialize", "text": "ב־initialize()" },
+        { "id": "end", "text": "ב־end(boolean interrupted)" }
+      ],
+      "correctOption": "end",
+      "explanation": "המתזמן קורא ל־end גם בהשלמה וגם בביטול. ביטול הפלט שם מכסה את שני המצבים."
+    },
+    {
+      "id": "robot.roller-commands.requirement",
+      "topicId": "robot.commands",
+      "topicTitle": "פקודות ברובוט",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "פקודות האיסוף והפליטה דורשות את אותו מופע של TrainingRoller. לפי מה המתזמן מזהה התנגשות?",
+      "options": [
+        { "id": "name", "text": "שם הפקודה" },
+        {
+          "id": "shared",
+          "text": "מופע תת־המערכת ששתי הפקודות הצהירו עליו כדרישה"
+        },
+        { "id": "output", "text": "כיוון הסיבוב שהפקודות מבקשות" }
+      ],
+      "correctOption": "shared",
+      "explanation": "המתזמן משווה את מופעי תתי־המערכות שנרשמו כדרישות. כך הוא מתאם פקודות לפני ששתיהן שולטות ברולר."
+    },
+    {
+      "id": "robot.roller-commands.reschedule",
+      "topicId": "robot.commands",
+      "topicTitle": "פקודות ברובוט",
+      "subtopicId": "lifecycle",
+      "subtopicTitle": "מחזור חיי פקודה",
+      "revision": 1,
+      "prompt": "אותו מופע פקודה מתחיל לרוץ שוב אחרי שסיים. איזו מתודה נקראת פעם אחת בתחילת הריצה החדשה?",
+      "options": [
+        { "id": "constructor", "text": "הבנאי" },
+        { "id": "initialize", "text": "initialize()" },
+        { "id": "execute", "text": "execute()" }
+      ],
+      "correctOption": "initialize",
+      "explanation": "initialize נקראת בכל התחלה שאושרה. הבנאי כבר רץ ביצירת המופע, ו־execute עשויה לרוץ במחזורים רבים."
+    }
+  ]
+}

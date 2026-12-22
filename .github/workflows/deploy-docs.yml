@@ -44,6 +44,11 @@ jobs:
         run: npm run prefetch-javadoc
         
       - name: Build
+        env:
+          EAGLEDOCS_FIREBASE_API_KEY: ${{ vars.EAGLEDOCS_FIREBASE_API_KEY }}
+          EAGLEDOCS_FIREBASE_AUTH_DOMAIN: ${{ vars.EAGLEDOCS_FIREBASE_AUTH_DOMAIN }}
+          EAGLEDOCS_FIREBASE_PROJECT_ID: ${{ vars.EAGLEDOCS_FIREBASE_PROJECT_ID }}
+          EAGLEDOCS_FIREBASE_APP_ID: ${{ vars.EAGLEDOCS_FIREBASE_APP_ID }}
         run: npm run build
 
       - name: Deploy via rsync over SSH

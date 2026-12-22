@@ -1,0 +1,52 @@
+{
+  "lessonId": "java.variables",
+  "questions": [
+    {
+      "id": "java.variables.assignment",
+      "topicId": "java.variables",
+      "topicTitle": "משתנים ב־Java",
+      "subtopicId": "assignment",
+      "subtopicTitle": "השמה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה יהיה הערך של speed אחרי שתי השורות?",
+      "code": { "language": "java", "text": "int speed = 4;\nspeed = 7;" },
+      "options": [
+        { "id": "initial", "text": "4" },
+        { "id": "updated", "text": "7" },
+        { "id": "sum", "text": "11" }
+      ],
+      "correctOption": "updated",
+      "explanation": "השורה השנייה משייכת למשתנה הקיים את הערך 7 ומחליפה את הערך הקודם."
+    },
+    {
+      "id": "java.variables.boolean",
+      "topicId": "java.variables",
+      "topicTitle": "משתנים ב־Java",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "איזה טיפוס מתאים למשתנה שעונה על השאלה ״האם המשחק התחיל?״",
+      "options": [
+        { "id": "int", "text": "int" },
+        { "id": "double", "text": "double" },
+        { "id": "boolean", "text": "boolean" }
+      ],
+      "correctOption": "boolean",
+      "explanation": "ל־boolean יש שני ערכים, true ו־false, ולכן הוא מתאים לשאלה שהתשובה עליה היא כן או לא."
+    },
+    {
+      "id": "java.variables.whole-number",
+      "topicId": "java.variables",
+      "topicTitle": "משתנים ב־Java",
+      "revision": 1,
+      "prompt": "איזו הצהרה מתאימה לשמירת מספר המשתתפים כמספר שלם?",
+      "options": [
+        { "id": "text", "text": "String players = \"8\";" },
+        { "id": "integer", "text": "int players = 8;" },
+        { "id": "truth", "text": "boolean players = true;" }
+      ],
+      "correctOption": "integer",
+      "explanation": "int מייצג מספר שלם. הערך במרכאות הוא טקסט, ו־true הוא ערך בוליאני."
+    }
+  ]
+}

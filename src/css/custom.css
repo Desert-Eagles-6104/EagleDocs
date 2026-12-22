@@ -29,6 +29,21 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
+.button.button--secondary:not(.button--outline) {
+  --ifm-button-background-color: color-mix(in srgb, var(--ifm-color-primary) 10%, var(--ifm-color-emphasis-100));
+  --ifm-button-border-color: var(--ifm-color-emphasis-300);
+
+  color: var(--ifm-font-color-base);
+}
+
+.button.button--secondary:not(.button--outline):hover {
+  --ifm-button-background-color: color-mix(in srgb, var(--ifm-color-primary) 18%, var(--ifm-color-emphasis-100));
+}
+
+.button.button--secondary:not(.button--outline):is(:active, .button--active) {
+  --ifm-button-background-color: color-mix(in srgb, var(--ifm-color-primary) 25%, var(--ifm-color-emphasis-100));
+}
+
 /* Keep technical content readable within Hebrew documentation. */
 /* Documentation content */
 /* Normal documentation */

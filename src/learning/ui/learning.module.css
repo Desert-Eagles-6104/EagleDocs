@@ -1,0 +1,6 @@
+.panel {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  margin-block: 1rem;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+}

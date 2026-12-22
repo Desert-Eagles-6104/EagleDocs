@@ -1,6 +1,7 @@
 ---
 id: installation
 title: מתקינים את סביבת העבודה
+learning_kind: setup
 sidebar_position: -2
 slug: /java/installation
 ---

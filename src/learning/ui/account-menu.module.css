@@ -1,0 +1,91 @@
+.account {
+  flex: none;
+  margin-inline: 0.25rem;
+  position: relative;
+}
+
+.toggle {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  color: var(--ifm-navbar-link-color);
+  cursor: pointer;
+  display: flex;
+  inline-size: 2.65rem;
+  justify-content: center;
+  min-block-size: 2.65rem;
+  padding: 0;
+}
+
+.toggle:hover,
+.toggle[aria-expanded="true"] {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-navbar-link-hover-color);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.icon {
+  align-items: center;
+  block-size: 1.875rem;
+  display: inline-flex;
+  inline-size: 1.875rem;
+  justify-content: center;
+  position: relative;
+}
+
+.avatar {
+  block-size: 100%;
+  border-radius: 50%;
+  inline-size: 100%;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  position: absolute;
+}
+
+.avatar[data-ready="true"] {
+  opacity: 1;
+}
+
+.popup {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.9rem;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 20%);
+  color: var(--ifm-font-color-base);
+  inline-size: min(20rem, calc(100vw - 1.5rem));
+  inset-block-start: calc(100% + 0.45rem);
+  inset-inline-end: 0;
+  line-height: var(--ifm-line-height-base);
+  max-block-size: calc(100dvh - var(--ifm-navbar-height) - 1.5rem);
+  overflow: auto;
+  position: absolute;
+  z-index: 1;
+}
+
+.popup > p {
+  margin: 0;
+  padding: 0.8rem;
+}
+
+@media (width <= 996px) {
+  /* Keep mobile search in the navbar row so it does not cover the account button. */
+  .account ~ div:has([class~="navbar__search"]) {
+    position: static;
+  }
+
+  .account ~ div [class~="navbar__search-input"] {
+    max-inline-size: max(3rem, calc(100vw - 13rem));
+  }
+
+  .popup {
+    inset-block-start: calc(var(--ifm-navbar-height) + 0.35rem);
+    inset-inline: auto 0.75rem;
+    position: fixed;
+  }
+}
