@@ -19,6 +19,7 @@ interface Props {
   save?: (answers: Answer[]) => Promise<void>;
   onExit: () => void;
   exitLabel?: string;
+  cancelLabel?: string;
 }
 
 function correctText(question: Question) {
@@ -31,6 +32,7 @@ export default function Quiz({
   save,
   onExit,
   exitLabel = "חזרה לתרגול",
+  cancelLabel,
 }: Props) {
   const name = useId();
   const [order] = useState(() => arrangeQuestions(questions));
@@ -169,9 +171,20 @@ export default function Quiz({
   return (
     <section className={styles.panel} aria-labelledby={`${name}-position`}>
       <header className={styles.header}>
-        <h2 id={`${name}-position`} ref={position} tabIndex={-1}>
-          שאלה {index + 1} מתוך {order.length}
-        </h2>
+        <div className={styles.questionHeading}>
+          <h2 id={`${name}-position`} ref={position} tabIndex={-1}>
+            שאלה {index + 1} מתוך {order.length}
+          </h2>
+          {cancelLabel && (
+            <button
+              type="button"
+              className="button button--secondary button--sm"
+              onClick={onExit}
+            >
+              {cancelLabel}
+            </button>
+          )}
+        </div>
         <div className={styles.steps} aria-hidden="true">
           {order.map(({ id }, step) => (
             <span

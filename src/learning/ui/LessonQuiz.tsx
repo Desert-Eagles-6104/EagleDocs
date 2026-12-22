@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+/* global HTMLElement */
+import React, { useEffect, useRef, useState } from "react";
 import type { Lesson } from "../questions";
 import type { Pet } from "../rewards";
 import { usePetDisplay } from "../petDisplay";
@@ -15,14 +16,14 @@ function Checkpoint({
   showPet: boolean;
   session: SignedIn | null;
 }) {
-  const [quizReady, setQuizReady] = useState(false);
   const [active, setActive] = useState<{ id?: string } | null>(null);
+  const section = useRef<HTMLElement>(null);
   const [pet, setPet] = useState<Pet>("hidden");
   const display = usePetDisplay();
   const account = session?.account;
   const service = session?.service;
   const reading = showPet && display.lessons;
-  const loadPet = reading || (quizReady && display.quizzes);
+  const loadPet = reading || (Boolean(active) && display.quizzes);
 
   useEffect(() => {
     if (!account || !service || !loadPet) return;
@@ -53,13 +54,19 @@ function Checkpoint({
         <LessonPet pet={pet} roam={display.roam} />
       )}
       {questions.length > 0 && (
-        <section aria-label="שאלות לשיעור" className="margin-top--lg">
+        <section
+          aria-label="שאלות לשיעור"
+          className="margin-top--lg"
+          ref={section}
+          tabIndex={-1}
+        >
           <h2>שאלות לשיעור</h2>
           {active ? (
             <Quiz
               questions={questions}
               pet={pet}
               exitLabel="חזרה לשיעור"
+              cancelLabel="ביטול השאלון"
               save={
                 session && id
                   ? (answers) =>
@@ -71,27 +78,22 @@ function Checkpoint({
                       )
                   : undefined
               }
-              onExit={() => setActive(null)}
+              onExit={() => {
+                setActive(null);
+                section.current?.focus();
+              }}
             />
           ) : (
             <button
               type="button"
-              className={`button button--${quizReady ? "primary" : "secondary"}`}
-              onClick={() => {
-                if (quizReady) {
-                  setActive({
-                    id: session?.service.sessionId(session.account),
-                  });
-                } else {
-                  setQuizReady(true);
-                }
-              }}
+              className="button button--primary"
+              onClick={() =>
+                setActive({
+                  id: session?.service.sessionId(session.account),
+                })
+              }
             >
-              {quizReady
-                ? required.length
-                  ? "התחלת בדיקת הבנה"
-                  : "התחלת תרגול"
-                : "פתיחת שאלון"}
+              התחלת השאלון
             </button>
           )}
         </section>
