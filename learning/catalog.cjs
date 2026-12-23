@@ -186,6 +186,23 @@ function discover(siteDir, docs) {
     }
     sets.set(doc.source, set);
   }
+
+  function chapterFor(course, directory) {
+    const file = path.join(root, course, directory, "_category_.json");
+    if (fs.existsSync(file)) {
+      return {
+        id: directory,
+        title: JSON.parse(fs.readFileSync(file, "utf8")).label,
+      };
+    }
+    if (course === "java") {
+      return /^(08-generics|09-lambdas)$/.test(directory)
+        ? { id: "generics-and-lambdas", title: "Generics ולמבדה" }
+        : { id: "basics", title: "יסודות Java" };
+    }
+    return { id: "general", title: "נושאים כלליים" };
+  }
+
   const lessons = docs
     .filter(
       (doc) =>
@@ -193,17 +210,23 @@ function discover(siteDir, docs) {
         (kinds.get(doc.source) === "lesson" &&
           /^@site\/docs\/training\/(java|robot)\/.+\//.test(doc.source)),
     )
-    .map((doc) => ({
-      id: sets.get(doc.source)?.lessonId ?? doc.id,
-      title: doc.title,
-      url: doc.permalink,
-      course: doc.source.split("/")[3],
-      kind: kinds.get(doc.source),
-      questions: (sets.get(doc.source)?.questions ?? []).map((question) => ({
-        ...question,
-        lessonId: sets.get(doc.source).lessonId,
-      })),
-    }));
+    .map((doc) => {
+      const [, , , course, directory = ""] = doc.source.split("/");
+      const chapter = chapterFor(course, directory);
+      const set = sets.get(doc.source);
+      return {
+        id: set?.lessonId ?? doc.id,
+        title: doc.title,
+        url: doc.permalink,
+        course,
+        chapter,
+        kind: kinds.get(doc.source),
+        questions: (set?.questions ?? []).map((question) => ({
+          ...question,
+          lessonId: set.lessonId,
+        })),
+      };
+    });
   return { lessons };
 }
 

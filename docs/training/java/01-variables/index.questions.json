@@ -47,6 +47,79 @@
       ],
       "correctOption": "integer",
       "explanation": "int מייצג מספר שלם. הערך במרכאות הוא טקסט, ו־true הוא ערך בוליאני."
+    },
+    {
+      "id": "java.variables.boolean-state",
+      "topicId": "java.variables",
+      "topicTitle": "משתנים ב־Java",
+      "revision": 1,
+      "prompt": "איזו שורה מתאימה למשתנה שמייצג אם הרובוט מוכן כרגע?",
+      "explanation": "boolean שומר true או false. הערך במירכאות הוא מחרוזת.",
+      "options": [
+        {
+          "id": "a",
+          "text": "boolean ready = false;"
+        },
+        {
+          "id": "b",
+          "text": "int ready = false;"
+        },
+        {
+          "id": "c",
+          "text": "boolean ready = \"false\";"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.variables.decimal-type",
+      "topicId": "java.variables",
+      "topicTitle": "משתנים ב־Java",
+      "revision": 1,
+      "prompt": "איזו הגדרה מתאימה למרחק שצריך להכיל גם חלק עשרוני?",
+      "explanation": "double שומר ערך מספרי עשרוני ואפשר להשתמש בו בחישובים.",
+      "options": [
+        {
+          "id": "b",
+          "text": "int distance = 1.75;"
+        },
+        {
+          "id": "c",
+          "text": "String distance = 1.75;"
+        },
+        {
+          "id": "a",
+          "text": "double distance = 1.75;"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.variables.snapshot-value",
+      "topicId": "java.variables",
+      "topicTitle": "משתנים ב־Java",
+      "revision": 1,
+      "prompt": "מה יודפס אחרי ששינינו את speed?",
+      "explanation": "בעת ההשמה oldSpeed קיבל עותק של הערך 3. שינוי speed אחר כך אינו משנה אותו.",
+      "code": {
+        "language": "java",
+        "text": "int speed = 3;\nint oldSpeed = speed;\nspeed = 8;\nSystem.out.println(oldSpeed);"
+      },
+      "options": [
+        {
+          "id": "c",
+          "text": "11"
+        },
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        }
+      ],
+      "correctOption": "a"
     }
   ]
 }

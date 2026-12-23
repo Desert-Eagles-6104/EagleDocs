@@ -4,6 +4,7 @@ import type { PersonalData } from "../account";
 import { useCatalog } from "../catalog";
 import {
   practice,
+  practiceChapters,
   practiceGroups,
   type Mode,
   type Question,
@@ -22,7 +23,14 @@ function PracticeArea({ session }: { session: SignedIn | null }) {
   const { lessons } = useCatalog();
   const questions = lessons.flatMap((lesson) => lesson.questions);
   const practiceArea = useRef<HTMLElement>(null);
-  const groups = practiceGroups(lessons);
+  const courses = practiceChapters(lessons);
+  const [course, setCourse] = useState("");
+  const [chapterId, setChapterId] = useState("");
+  const chapters = courses.get(course);
+  const chapter = chapters?.get(chapterId);
+  const topics = chapter
+    ? practiceGroups(chapter.lessons).get(course)
+    : undefined;
   const [active, setActive] = useState<{
     id?: string;
     mode: Mode;
@@ -132,33 +140,87 @@ function PracticeArea({ session }: { session: SignedIn | null }) {
                 </span>
                 <h3>תרגול ממוקד</h3>
               </div>
-              <div className={dashboard["topic-groups"]}>
-                {[...groups].map(([course, topics]) => (
-                  <section key={course} aria-label={courseTitle(course)}>
-                    <h4>{courseTitle(course)}</h4>
-                    {[...topics].map(
-                      ([topicId, { title, questions: topicQuestions }]) => (
+              {courses.size > 0 ? (
+                <div className={dashboard["topic-groups"]}>
+                  <div className={dashboard["topic-filters"]}>
+                    <label>
+                      מסלול
+                      <select
+                        value={course}
+                        onChange={(event) => {
+                          setCourse(event.target.value);
+                          setChapterId("");
+                        }}
+                      >
+                        <option value="">בחירת מסלול</option>
+                        {[...courses.keys()].map((id) => (
+                          <option value={id} key={id}>
+                            {courseTitle(id)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      פרק
+                      <select
+                        value={chapterId}
+                        disabled={!chapters}
+                        onChange={(event) => setChapterId(event.target.value)}
+                      >
+                        <option value="">בחירת פרק</option>
+                        {[...(chapters ?? [])].map(([id, { title }]) => (
+                          <option value={id} key={id}>
+                            {title}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                  {topics && (
+                    <>
+                      {topics.size > 1 && (
                         <button
-                          key={topicId}
                           type="button"
-                          className={dashboard["topic-button"]}
+                          className="button button--secondary"
                           onClick={() =>
-                            start("practice", practice(topicQuestions))
+                            start(
+                              "practice",
+                              practice(
+                                [...topics.values()].flatMap(
+                                  (topic) => topic.questions,
+                                ),
+                              ),
+                            )
                           }
                         >
-                          <span>{title}</span>
-                          <LearningIcon name="arrow" />
+                          תרגול מכל הפרק
                         </button>
-                      ),
-                    )}
-                  </section>
-                ))}
-                {!groups.size && (
-                  <p className={dashboard.muted}>
-                    אין שאלות זמינות לתרגול לפי נושא.
-                  </p>
-                )}
-              </div>
+                      )}
+                      <div aria-label="נושאים לתרגול" role="group">
+                        {[...topics].map(
+                          ([topicId, { title, questions: topicQuestions }]) => (
+                            <button
+                              key={topicId}
+                              type="button"
+                              className={dashboard["topic-button"]}
+                              onClick={() =>
+                                start("practice", practice(topicQuestions))
+                              }
+                            >
+                              <span>{title}</span>
+                              <LearningIcon name="arrow" />
+                            </button>
+                          ),
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <p className={dashboard.muted}>
+                  אין שאלות זמינות לתרגול לפי נושא.
+                </p>
+              )}
             </article>
             {data && (
               <article className={dashboard.card}>

@@ -1,6 +1,6 @@
 /* global HTMLElement */
 import React, { useEffect, useRef, useState } from "react";
-import type { Lesson } from "../questions";
+import { lessonQuestions, type Lesson, type Question } from "../questions";
 import type { Pet } from "../rewards";
 import { usePetDisplay } from "../petDisplay";
 import { AccountScope, type SignedIn } from "./AccountScope";
@@ -16,7 +16,10 @@ function Checkpoint({
   showPet: boolean;
   session: SignedIn | null;
 }) {
-  const [active, setActive] = useState<{ id?: string } | null>(null);
+  const [active, setActive] = useState<{
+    id?: string;
+    questions: Question[];
+  } | null>(null);
   const section = useRef<HTMLElement>(null);
   const [pet, setPet] = useState<Pet>("hidden");
   const display = usePetDisplay();
@@ -42,10 +45,6 @@ function Checkpoint({
   }, [account, service, loadPet]);
 
   const available = lesson?.questions ?? [];
-  const required = available.filter(
-    ({ checkpointVersion }) => checkpointVersion !== undefined,
-  );
-  const questions = required.length ? required : available.slice(0, 10);
   const id = active?.id;
 
   return (
@@ -53,7 +52,7 @@ function Checkpoint({
       {reading && pet !== "hidden" && !active && (
         <LessonPet pet={pet} roam={display.roam} />
       )}
-      {questions.length > 0 && (
+      {available.length > 0 && (
         <section
           aria-label="שאלות לשיעור"
           className="margin-top--lg"
@@ -63,7 +62,7 @@ function Checkpoint({
           <h2>שאלות לשיעור</h2>
           {active ? (
             <Quiz
-              questions={questions}
+              questions={active.questions}
               pet={pet}
               exitLabel="חזרה לשיעור"
               cancelLabel="ביטול השאלון"
@@ -90,6 +89,7 @@ function Checkpoint({
               onClick={() =>
                 setActive({
                   id: session?.service.sessionId(session.account),
+                  questions: lessonQuestions(available),
                 })
               }
             >

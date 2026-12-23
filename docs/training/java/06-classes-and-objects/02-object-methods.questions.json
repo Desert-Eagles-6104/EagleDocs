@@ -1,0 +1,122 @@
+{
+  "lessonId": "java.object-methods",
+  "questions": [
+    {
+      "id": "java.object-methods.method-receiver",
+      "topicId": "java.object-methods",
+      "topicTitle": "מתודות של אובייקטים",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "לשני אובייקטים מאותה מחלקה יש שדה speed ומתודה stop שמאפסת אותו. מה יקרה בקריאה right.stop()?",
+      "explanation": "מתודת מופע פועלת על האובייקט שלפני הנקודה בקריאה. השדה במופע האחר אינו משתנה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "השדה speed של right יתאפס"
+        },
+        {
+          "id": "b",
+          "text": "השדה speed של שני האובייקטים יתאפס"
+        },
+        {
+          "id": "c",
+          "text": "התוצאה תלויה בסדר שבו נכתבה המחלקה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.object-methods.return-to-caller",
+      "topicId": "java.object-methods",
+      "topicTitle": "מתודות של אובייקטים",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "הקוד הקורא צריך להשוות מהירות ליעד. מה צריכה המתודה getSpeed לעשות?",
+      "explanation": "הקוד הקורא יכול להציב את הערך המוחזר בתוך ביטוי השוואה. הדפסה למסך אינה מחזירה את המידע לקוד.",
+      "options": [
+        {
+          "id": "b",
+          "text": "להדפיס את המהירות ולהחזיר void"
+        },
+        {
+          "id": "c",
+          "text": "לאפס את השדה לפני ההשוואה"
+        },
+        {
+          "id": "a",
+          "text": "להחזיר את המהירות באמצעות return"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.object-methods.dot-call",
+      "topicId": "java.object-methods",
+      "topicTitle": "מתודות של אובייקטים",
+      "revision": 1,
+      "prompt": "איזו שורה מפעילה את stop של המופע left?",
+      "explanation": "נקודה בוחרת את המופע וסוגריים מפעילים את המתודה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "left.stop;"
+        },
+        {
+          "id": "c",
+          "text": "stop(left);"
+        },
+        {
+          "id": "a",
+          "text": "left.stop();"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.object-methods.argument-role",
+      "topicId": "java.object-methods",
+      "topicTitle": "מתודות של אובייקטים",
+      "revision": 1,
+      "prompt": "מה קורה בקריאה left.setSpeed(4) אם המתודה מעדכנת את שדה המהירות שלה?",
+      "explanation": "הערך 4 נכנס כפרמטר והמתודה שומרת אותו בשדה של המופע שממנו נקראה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "השדה אינו משתנה כי הערך עבר כפרמטר"
+        },
+        {
+          "id": "a",
+          "text": "רק המהירות של left מתעדכנת ל־4"
+        },
+        {
+          "id": "b",
+          "text": "כל המופעים של המחלקה מתעדכנים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.object-methods.pure-read",
+      "topicId": "java.object-methods",
+      "topicTitle": "מתודות של אובייקטים",
+      "revision": 1,
+      "prompt": "יש מתודה getSpeed שמחזירה את השדה בלי לעדכן אותו. מה יקרה בשתי קריאות עוקבות בלי שינוי אחר?",
+      "explanation": "קריאה לערך אינה משנה אותו אם גוף המתודה רק קורא ומחזיר את השדה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "שתיהן יחזירו אותו ערך"
+        },
+        {
+          "id": "b",
+          "text": "הקריאה השנייה תאפס את השדה"
+        },
+        {
+          "id": "c",
+          "text": "כל קריאה תיצור אובייקט חדש"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

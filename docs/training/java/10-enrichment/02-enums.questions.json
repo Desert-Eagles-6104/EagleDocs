@@ -1,0 +1,120 @@
+{
+  "lessonId": "java.enums",
+  "questions": [
+    {
+      "id": "java.enums.fixed-options",
+      "topicId": "java.enums",
+      "topicTitle": "ערכים מוגדרים מראש",
+      "revision": 1,
+      "prompt": "מה היתרון של משתנה מטיפוס DriveMode לעומת String עבור מצב נסיעה?",
+      "explanation": "enum מגדיר קבוצת אפשרויות סגורה. טיפוס String אינו מונע שגיאת כתיב בשם המצב.",
+      "options": [
+        {
+          "id": "a",
+          "text": "הקומפיילר מגביל את הבחירה לערכים שהוגדרו ב־enum"
+        },
+        {
+          "id": "b",
+          "text": "מותר להוסיף ל־DriveMode טקסט חופשי בזמן הריצה"
+        },
+        {
+          "id": "c",
+          "text": "כל הערכים האפשריים הופכים אוטומטית למספרים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.enums.per-value-data",
+      "topicId": "java.enums",
+      "topicTitle": "ערכים מוגדרים מראש",
+      "revision": 1,
+      "prompt": "לכל DriveMode רוצים לשמור מהירות מרבית שונה. איפה אפשר להחזיק את הערך בדוגמה שבשיעור?",
+      "explanation": "לכל קבוע enum יכול להיות מופע עם ערך שדה משלו, שמועבר לבנאי בעת ההגדרה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "במשתנה יחיד שמשתנה כשקוראים את שם הקבוע"
+        },
+        {
+          "id": "c",
+          "text": "בשם הקבוע בלבד בלי נתון נפרד"
+        },
+        {
+          "id": "a",
+          "text": "בשדה של ה־enum שמאותחל בבנאי עבור כל קבוע"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.enums.choose-constant",
+      "topicId": "java.enums",
+      "topicTitle": "ערכים מוגדרים מראש",
+      "revision": 1,
+      "prompt": "ערך SLOW הוגדר ב־DriveMode. איך ניגשים אליו מקוד אחר?",
+      "explanation": "משתמשים בקבוע שהוגדר ובשם הטיפוס. מחרוזת בעלת אותו שם עדיין אינה מסוג DriveMode.",
+      "options": [
+        {
+          "id": "b",
+          "text": "new DriveMode(\"SLOW\")"
+        },
+        {
+          "id": "c",
+          "text": "\"SLOW\""
+        },
+        {
+          "id": "a",
+          "text": "DriveMode.SLOW"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.enums.same-mode",
+      "topicId": "java.enums",
+      "topicTitle": "ערכים מוגדרים מראש",
+      "revision": 1,
+      "prompt": "איך בודקים אם mode הוא בדיוק DriveMode.SLOW לפי השימוש בשיעור?",
+      "explanation": "אפשר להשוות לזהות של קבוע enum באמצעות ==. הסימן = מבצע השמה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "mode = DriveMode.SLOW"
+        },
+        {
+          "id": "a",
+          "text": "mode == DriveMode.SLOW"
+        },
+        {
+          "id": "b",
+          "text": "mode == \"SLOW\""
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.enums.next-setting",
+      "topicId": "java.enums",
+      "topicTitle": "ערכים מוגדרים מראש",
+      "revision": 1,
+      "prompt": "צריך להוסיף מצב נסיעה קבוע חדש ומגבלת מהירות שלו. מה המקום המתאים?",
+      "explanation": "ה־enum מרכז את המצבים המותרים ואת הנתון השייך לכל מצב.",
+      "options": [
+        {
+          "id": "a",
+          "text": "מוסיפים קבוע ב־DriveMode ומוסרים לו את נתון המהירות"
+        },
+        {
+          "id": "b",
+          "text": "כותבים מחרוזת חדשה בכל מקום שמשתמש במצב"
+        },
+        {
+          "id": "c",
+          "text": "משנים את השם של מצב קיים בכל פעם"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

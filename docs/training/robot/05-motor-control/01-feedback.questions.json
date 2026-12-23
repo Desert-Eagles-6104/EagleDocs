@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.feedback",
+  "questions": [
+    {
+      "id": "robot.feedback.p-output",
+      "topicId": "robot.feedback",
+      "topicTitle": "בקרה באמצעות משוב",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "היעד הוא 2 מטרים, המיקום 1.5 מטרים, ו־kP הוא 8 וולט למטר. מהו תיקון P לפני מגבלת פלט?",
+      "explanation": "השגיאה היא יעד פחות מדידה, כלומר 0.5 מטר. מכפילים ב־8 וולט למטר ומקבלים 4 וולט.",
+      "options": [
+        {
+          "id": "b",
+          "text": "4 וולט בכיוון השלילי"
+        },
+        {
+          "id": "c",
+          "text": "16 וולט בכיוון החיובי"
+        },
+        {
+          "id": "a",
+          "text": "4 וולט בכיוון החיובי"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.feedback.d-near-target",
+      "topicId": "robot.feedback",
+      "topicTitle": "בקרה באמצעות משוב",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "היעד קבוע והקופסה מתקרבת אליו במהירות מהצד הנמוך. מה תרומת D יכולה לעשות עוד לפני שהקופסה הגיעה?",
+      "explanation": "D מגיב לקצב השינוי של השגיאה. כשהשגיאה החיובית יורדת במהירות, התרומה של D פועלת נגד ההתקרבות המהירה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "להמתין עם כל תיקון עד שהשגיאה תגיע לאפס"
+        },
+        {
+          "id": "a",
+          "text": "להפחית מהפלט קדימה כי השגיאה הולכת וקטנה"
+        },
+        {
+          "id": "b",
+          "text": "להגדיל תמיד את הפלט קדימה כי הקופסה בתנועה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.feedback.sign-over-target",
+      "topicId": "robot.feedback",
+      "topicTitle": "בקרה באמצעות משוב",
+      "revision": 1,
+      "prompt": "יעד המיקום הוא 2 מטרים, המיקום הנמדד 2.3 מטרים, ו־kP חיובי. מה סימן תרומת P?",
+      "explanation": "המדידה גדולה מהיעד, ולכן יעד פחות מדידה שלילי.",
+      "options": [
+        {
+          "id": "b",
+          "text": "חיובי"
+        },
+        {
+          "id": "c",
+          "text": "אפס"
+        },
+        {
+          "id": "a",
+          "text": "שלילי"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.feedback.same-error",
+      "topicId": "robot.feedback",
+      "topicTitle": "בקרה באמצעות משוב",
+      "revision": 1,
+      "prompt": "לשני בקרים אותו יעד ואותה מדידה, אבל באחד kP כפול. מה נכון לגבי תיקון P לפני רוויה?",
+      "explanation": "מקדם P מכפיל את אותה שגיאה. הוא לא משנה את המדידה שממנה חישבנו אותה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "לשני הבקרים תמיד אותו פלט כי היעד זהה"
+        },
+        {
+          "id": "a",
+          "text": "גודל התיקון כפול באותו רגע"
+        },
+        {
+          "id": "b",
+          "text": "השגיאה הנמדדת עצמה כפולה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.feedback.constant-error-d",
+      "topicId": "robot.feedback",
+      "topicTitle": "בקרה באמצעות משוב",
+      "revision": 1,
+      "prompt": "הקופסה עומדת רחוק מהיעד והשגיאה אינה משתנה. מה תרומת D באותו רגע?",
+      "explanation": "D תלוי בקצב השינוי של השגיאה. שגיאה קבועה עדיין יכולה לתת תיקון P, אבל אינה נותנת D.",
+      "options": [
+        {
+          "id": "a",
+          "text": "אפס"
+        },
+        {
+          "id": "b",
+          "text": "חיובית כמו P"
+        },
+        {
+          "id": "c",
+          "text": "שלילית כי עדיין לא הגענו ליעד"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

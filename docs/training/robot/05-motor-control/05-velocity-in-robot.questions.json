@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.flywheel-velocity",
+  "questions": [
+    {
+      "id": "robot.flywheel-velocity.velocity-request",
+      "topicId": "robot.flywheel-velocity",
+      "topicTitle": "בקרת מהירות בגלגל תנופה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה פקודת מהירות של גלגל התנופה שולחת דרך DELib?",
+      "explanation": "פקודת מהירות שולחת יעד בסיבובי מנגנון לשנייה. בקר המנוע משתמש בתצורת הבקרה ובמדידה כדי לחשב את הפלט.",
+      "options": [
+        {
+          "id": "b",
+          "text": "מתח קבוע שאינו מגיב למדידת המהירות"
+        },
+        {
+          "id": "c",
+          "text": "מיקום יעד עבור ציר גלגל התנופה"
+        },
+        {
+          "id": "a",
+          "text": "מהירות יעד, ובקר המנוע מתאים את המתח לפי המדידה והתצורה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.flywheel-velocity.same-target-gains",
+      "topicId": "robot.flywheel-velocity",
+      "topicTitle": "בקרת מהירות בגלגל תנופה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "בחרתם אותו יעד בשני ניסויים והחלפתם רק Slot. מה יכול להשתנות?",
+      "explanation": "מקדמים שונים יכולים לשנות את ההאצה, החריגה וההתייצבות. יעד המהירות ויחידות המדידה יכולים להישאר זהים.",
+      "options": [
+        {
+          "id": "c",
+          "text": "מזהה ה־CAN של בקר המנוע"
+        },
+        {
+          "id": "a",
+          "text": "תגובה ליעד, כי ה־Slot בוחר את מקדמי הבקרה"
+        },
+        {
+          "id": "b",
+          "text": "יחידות הגרף, כי כל Slot בוחר יחידת מדידה אחרת"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.flywheel-velocity.measurement-target",
+      "topicId": "robot.flywheel-velocity",
+      "topicTitle": "בקרת מהירות בגלגל תנופה",
+      "revision": 1,
+      "prompt": "מה משווים בגרף כדי לדעת אם הגלגל הגיע למהירות המבוקשת?",
+      "explanation": "השוואת יעד ומהירות נמדדת באותן יחידות מראה את השגיאה בפועל.",
+      "options": [
+        {
+          "id": "b",
+          "text": "את המתח מול מספר הסיבובים המצטבר"
+        },
+        {
+          "id": "c",
+          "text": "את ה־Slot מול מזהה ה־CAN"
+        },
+        {
+          "id": "a",
+          "text": "את המדידה מול היעד באותן יחידות"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.flywheel-velocity.hold-current-speed",
+      "topicId": "robot.flywheel-velocity",
+      "topicTitle": "בקרת מהירות בגלגל תנופה",
+      "revision": 1,
+      "prompt": "הגלגל מתייצב בטווח המותר מהיעד בעוד פקודת המהירות ממשיכה לרוץ. למה היא ממשיכה לשלוח יעד?",
+      "explanation": "הגעה ליעד ושמירה עליו הן שתי דרישות שונות. הבקר ממשיך להתאים את הפלט כל עוד הבקשה פעילה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "כי התייצבות מחליפה את יעד המהירות ביעד מיקום"
+        },
+        {
+          "id": "a",
+          "text": "כדי לשמור על המהירות אם יש חיכוך או הפרעה"
+        },
+        {
+          "id": "b",
+          "text": "כי קו מהירות יציב מוכיח שהחיישן נעצר"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.flywheel-velocity.overridden-update",
+      "topicId": "robot.flywheel-velocity",
+      "topicTitle": "בקרת מהירות בגלגל תנופה",
+      "revision": 1,
+      "prompt": "מה נותנת הקריאה super.periodic() כאשר גלגל התנופה גם דוגם חיישן יציאה?",
+      "explanation": "קריאת super שומרת את עבודת העדכון של מחלקת הבסיס. הקוד המקומי מוסיף את דגימת החיישן שלו.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ממשיכה לעדכן את מדידות בסיס המנוע לצד החיישן הנוסף"
+        },
+        {
+          "id": "b",
+          "text": "מבטלת את קריאות החיישן הנוסף"
+        },
+        {
+          "id": "c",
+          "text": "בוחרת אוטומטית Slot אחר לכל חיישן"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "lessonId": "java.interfaces",
+  "questions": [
+    {
+      "id": "java.interfaces.same-contract",
+      "topicId": "java.interfaces",
+      "topicTitle": "ממשקים ב־Java",
+      "revision": 1,
+      "prompt": "CasualGreeting ו־FormalGreeting מממשות Greeting. מה יכול קוד שמקבל Greeting לעשות מול שתיהן?",
+      "explanation": "החוזה המשותף קובע את חתימת הפעולה. כל מחלקה בוחרת איך לממש אותה ומה להחזיר.",
+      "options": [
+        {
+          "id": "c",
+          "text": "להניח ששתי המחלקות מחזירות תמיד אותו טקסט"
+        },
+        {
+          "id": "a",
+          "text": "לקרוא ל־messageFor באותה צורה ולקבל ברכה מכל מימוש"
+        },
+        {
+          "id": "b",
+          "text": "לקרוא לכל מתודה פרטית בשתי המחלקות"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.interfaces.implementation-signature",
+      "topicId": "java.interfaces",
+      "topicTitle": "ממשקים ב־Java",
+      "revision": 1,
+      "prompt": "בממשק כתוב String messageFor(String name). איזו הכרזה יכולה לממש אותו במחלקה?",
+      "explanation": "המימוש חייב להתאים בשם, בפרמטרים ובטיפוס ההחזרה, ולשמור על גישה ציבורית.",
+      "options": [
+        {
+          "id": "a",
+          "text": "public String messageFor(String name)"
+        },
+        {
+          "id": "b",
+          "text": "public void messageFor(String name)"
+        },
+        {
+          "id": "c",
+          "text": "public String messageFor()"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.interfaces.new-implementation",
+      "topicId": "java.interfaces",
+      "topicTitle": "ממשקים ב־Java",
+      "revision": 1,
+      "prompt": "נוסף FriendlyGreeting שמממש את Greeting. מה צריך לשנות במתודה שכבר מקבלת Greeting כדי שתוכל לקבל אותו?",
+      "explanation": "חתימה שמקבלת את טיפוס הממשק מקבלת גם מימושים חדשים שלו.",
+      "options": [
+        {
+          "id": "a",
+          "text": "אין צורך לשנות את החתימה"
+        },
+        {
+          "id": "b",
+          "text": "צריך להחליף Greeting ב־FriendlyGreeting"
+        },
+        {
+          "id": "c",
+          "text": "צריך להעתיק את כל הדוח למחלקה החדשה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.interfaces.interface-declaration",
+      "topicId": "java.interfaces",
+      "topicTitle": "ממשקים ב־Java",
+      "revision": 1,
+      "prompt": "למה ההכרזה String messageFor(String name); בממשק מסתיימת בנקודה־פסיק?",
+      "explanation": "השורה מגדירה איזו פעולה המימוש חייב לספק.",
+      "options": [
+        {
+          "id": "b",
+          "text": "המתודה לא יכולה להחזיר ערך"
+        },
+        {
+          "id": "c",
+          "text": "Java תייצר תמיד אותו גוף עבור כל המחלקות"
+        },
+        {
+          "id": "a",
+          "text": "הממשק מגדיר את החתימה, והמחלקות מספקות את גוף המתודה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.interfaces.override-check",
+      "topicId": "java.interfaces",
+      "topicTitle": "ממשקים ב־Java",
+      "revision": 1,
+      "prompt": "מה @Override עוזר לזהות כשמממשים את messageFor?",
+      "explanation": "הקומפיילר בודק שהמתודה מתאימה להכרזה שעליה היא אמורה לגבור או שאותה היא מממשת.",
+      "options": [
+        {
+          "id": "c",
+          "text": "אם הברכה רשמית או ידידותית"
+        },
+        {
+          "id": "a",
+          "text": "חתימה שגויה שלא תואמת לפעולה שמוגדרת בממשק"
+        },
+        {
+          "id": "b",
+          "text": "שגיאת כתיב בטקסט הברכה המוחזר"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

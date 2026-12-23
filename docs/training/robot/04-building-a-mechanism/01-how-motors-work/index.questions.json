@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.motor-chain",
+  "questions": [
+    {
+      "id": "robot.motor-chain.power-path",
+      "topicId": "robot.motor-chain",
+      "topicTitle": "מהקוד לתנועת המנוע",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "קוד הרובוט שלח בקשה למנוע דרך CAN. מאיפה מגיעה האנרגיה שמניעה את המנוע?",
+      "explanation": "CAN מעביר הודעות. המתח והזרם שמאפשרים להניע את המנוע מגיעים ממערכת ההספק.",
+      "options": [
+        {
+          "id": "b",
+          "text": "מכבל CAN, שנושא גם את זרם המנוע"
+        },
+        {
+          "id": "c",
+          "text": "מהתוכנה ב־roboRIO"
+        },
+        {
+          "id": "a",
+          "text": "מהסוללה דרך מערכת ההספק ובקר המנוע"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.motor-chain.addressed-request",
+      "topicId": "robot.motor-chain",
+      "topicTitle": "מהקוד לתנועת המנוע",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "יש כמה בקרי מנוע על רשת CAN. איזה פרט בתצורה מזהה את הבקר שאליו מיועדת הבקשה?",
+      "explanation": "מזהה ה־CAN משייך את הקריאות לבקר הנכון. אחוז הפלט הוא תוכן הבקשה, לא כתובת הבקר.",
+      "options": [
+        {
+          "id": "c",
+          "text": "אחוז הפלט שנבחר לפקודה"
+        },
+        {
+          "id": "a",
+          "text": "מזהה ה־CAN של הבקר"
+        },
+        {
+          "id": "b",
+          "text": "השם של המתודה ששולחת את הבקשה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.motor-chain.controller-role",
+      "topicId": "robot.motor-chain",
+      "topicTitle": "מהקוד לתנועת המנוע",
+      "revision": 1,
+      "prompt": "איזה רכיב מקבל את הבקשה מהרשת ומווסת את הפלט למנוע?",
+      "explanation": "בקר המנוע מממש את הבקשה במערכת ההספק של המנוע.",
+      "options": [
+        {
+          "id": "a",
+          "text": "בקר המנוע"
+        },
+        {
+          "id": "b",
+          "text": "ציר המנגנון"
+        },
+        {
+          "id": "c",
+          "text": "הכבל שמחבר את כפתור השלט"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.motor-chain.power-and-message",
+      "topicId": "robot.motor-chain",
+      "topicTitle": "מהקוד לתנועת המנוע",
+      "revision": 1,
+      "prompt": "איזו בדיקה מבדילה בין בקשת קוד שהגיעה לבקר לבין תנועה בפועל?",
+      "explanation": "מדידה מראה אם הבקשה גרמה למנגנון להגיב. קבלת בקשה לבדה לא מוכיחה שהציר הסתובב.",
+      "options": [
+        {
+          "id": "b",
+          "text": "קוראים רק את מזהה ה־CAN"
+        },
+        {
+          "id": "c",
+          "text": "סופרים כמה חיבורים יש ברשת"
+        },
+        {
+          "id": "a",
+          "text": "משווים מצב או פלט מבוקש של הבקר למדידת תנועה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.motor-chain.direction-request",
+      "topicId": "robot.motor-chain",
+      "topicTitle": "מהקוד לתנועת המנוע",
+      "revision": 1,
+      "prompt": "מה קורה אם הקוד שולח בקשת הפעלה בכיוון הפוך לאותו מנוע?",
+      "explanation": "המזהה בוחר את הבקר, והערך הנשלח קובע איזו פעולה מבקשים ממנו.",
+      "options": [
+        {
+          "id": "c",
+          "text": "CAN הופך לערוץ מדידה בלבד"
+        },
+        {
+          "id": "a",
+          "text": "מזהה הבקר נשאר זהה והבקשה משנה את כיוון ההנעה המבוקש"
+        },
+        {
+          "id": "b",
+          "text": "הבקשה חייבת לעבור למזהה CAN חדש"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

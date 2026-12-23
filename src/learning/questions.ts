@@ -20,6 +20,7 @@ export interface Lesson {
   title: string;
   url: string;
   course: string;
+  chapter: { id: string; title: string };
   questions: Question[];
 }
 
@@ -46,6 +47,19 @@ export function practice(
     questions.filter((question) => !topic || question.topicId === topic),
     random,
   ).slice(0, 8);
+}
+
+export function lessonQuestions(questions: Question[], random = Math.random) {
+  const checkpoint = questions.filter(
+    ({ checkpointVersion }) => checkpointVersion !== undefined,
+  );
+  const extra = questions.filter(
+    ({ checkpointVersion }) => checkpointVersion === undefined,
+  );
+  return [
+    ...checkpoint,
+    ...shuffled(extra, random).slice(0, 10 - checkpoint.length),
+  ];
 }
 
 function shuffled<T>(items: readonly T[], random: () => number): T[] {
@@ -86,4 +100,20 @@ export function practiceGroups(lessons: Lesson[]) {
     }
   }
   return groups;
+}
+
+export function practiceChapters(lessons: Lesson[]) {
+  const courses = new Map<
+    string,
+    Map<string, { title: string; lessons: Lesson[] }>
+  >();
+  for (const lesson of lessons) {
+    if (!lesson.questions.length) continue;
+    if (!courses.has(lesson.course)) courses.set(lesson.course, new Map());
+    const chapters = courses.get(lesson.course)!;
+    const { id, title } = lesson.chapter;
+    if (!chapters.has(id)) chapters.set(id, { title, lessons: [] });
+    chapters.get(id)!.lessons.push(lesson);
+  }
+  return courses;
 }

@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.elastic-testing",
+  "questions": [
+    {
+      "id": "robot.elastic-testing.button-vs-command",
+      "topicId": "robot.elastic-testing",
+      "topicTitle": "בדיקת הרולר ב־Elastic",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "לחצתם פעם אחת על הפעלה בכרטיס Command ב־Elastic. איך מבטלים פקודת איסוף רגילה שעדיין רצה?",
+      "explanation": "כרטיס Command שולח פקודות הפעלה וביטול. הוא אינו תלוי במשך הלחיצה, בניגוד לחיבור whileTrue של כפתור שלט.",
+      "options": [
+        {
+          "id": "c",
+          "text": "מחליפים את האחוז המוצג בגרף"
+        },
+        {
+          "id": "a",
+          "text": "שולחים בקשת ביטול בכרטיס הפקודה"
+        },
+        {
+          "id": "b",
+          "text": "משחררים את העכבר כדי ש־whileTrue יבטל אותה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.elastic-testing.request-vs-measurement",
+      "topicId": "robot.elastic-testing",
+      "topicTitle": "בדיקת הרולר ב־Elastic",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "בכרטיס הפקודה מופיע שהיא רצה. איזה נתון בודקים כדי לדעת אם הרולר באמת הסתובב?",
+      "explanation": "מצב הפקודה מתאר מה הקוד עושה. מהירות נמדדת מתארת את תגובת המנגנון בפועל.",
+      "options": [
+        {
+          "id": "a",
+          "text": "מדידת מהירות הרולר"
+        },
+        {
+          "id": "b",
+          "text": "הבקשה ששלח כרטיס Command"
+        },
+        {
+          "id": "c",
+          "text": "שם הפקודה הפעילה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.elastic-testing.register-bindings",
+      "topicId": "robot.elastic-testing",
+      "topicTitle": "בדיקת הרולר ב־Elastic",
+      "revision": 1,
+      "prompt": "כתבתם TrainingRollerBindings, אבל הבדיקה אינה מופיעה בין בדיקות ה־Test. מה בודקים?",
+      "explanation": "הרישום מקשר את מחלקת ה־Bindings לבחירת הבדיקות של התבנית.",
+      "options": [
+        {
+          "id": "a",
+          "text": "שהבדיקה נרשמה ב־TestModeBindings"
+        },
+        {
+          "id": "b",
+          "text": "שמהירות הרולר כבר גבוהה לפני הכניסה ל־Test"
+        },
+        {
+          "id": "c",
+          "text": "ש־Elastic שמרה קובץ לוג לפני ההרצה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.elastic-testing.right-session",
+      "topicId": "robot.elastic-testing",
+      "topicTitle": "בדיקת הרולר ב־Elastic",
+      "revision": 1,
+      "prompt": "Elastic מחוברת אבל השינוי החדש לא מופיע. מה בודקים לפני שינוי הקוד?",
+      "explanation": "תצוגה יכולה להיות מחוברת להרצה או לבדיקה לא נכונה. בדקו את המקור ואת הבדיקה תחילה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "שמגבלת הזרם הוגדרה קרוב לאפס"
+        },
+        {
+          "id": "c",
+          "text": "שהפקודה הראשונה מופיעה בסדר אקראי"
+        },
+        {
+          "id": "a",
+          "text": "שהתצוגה מחוברת להרצה הנוכחית ושנבחרה בדיקת הרולר"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.elastic-testing.telemetry-wording",
+      "topicId": "robot.elastic-testing",
+      "topicTitle": "בדיקת הרולר ב־Elastic",
+      "revision": 1,
+      "prompt": "למה מציגים ב־Elastic גם את הפקודה הפעילה וגם את המהירות?",
+      "explanation": "שתי התצפיות משלימות זו את זו בזמן איתור תקלה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "כדי שלא יהיה צורך לבדוק את מנגנון הקוד"
+        },
+        {
+          "id": "a",
+          "text": "כדי להשוות מה התוכנה ביקשה למה שהמנגנון עשה"
+        },
+        {
+          "id": "b",
+          "text": "כדי שהמהירות תכריע איזו פקודה נשלחה"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

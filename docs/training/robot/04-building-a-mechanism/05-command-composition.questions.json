@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.command-composition",
+  "questions": [
+    {
+      "id": "robot.command-composition.sequence-completion",
+      "topicId": "robot.command-composition",
+      "topicTitle": "שילוב פקודות",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "בתחילת sequence יש פקודת איסוף רגילה שאין לה סיום עצמי. איך מאפשרים לרצף לעבור לשלב הבא אחרי שנייה?",
+      "explanation": "sequence ממתינה לסיום השלב הפעיל. עם withTimeout השלב יכול להסתיים בזמן והרצף יכול להתקדם.",
+      "options": [
+        {
+          "id": "a",
+          "text": "עוטפים את פקודת האיסוף ב־withTimeout של שנייה"
+        },
+        {
+          "id": "b",
+          "text": "מוסיפים המתנה של שנייה אחרי פקודת האיסוף בלי לשנות אותה"
+        },
+        {
+          "id": "c",
+          "text": "מחליפים את שם פקודת האיסוף"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.command-composition.deadline",
+      "topicId": "robot.command-composition",
+      "topicTitle": "שילוב פקודות",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "רוצים להפעיל את גלגל התנופה לצד פעולת רולר שמגדירה את רגע הסיום. איזה שילוב מתאים?",
+      "explanation": "ב־deadline, כשהפקודה הראשית מסיימת, יתר הפעולות הפעילות בשילוב מסתיימות איתה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "parallel שמסתיים רק לאחר שכל הפקודות הסתיימו"
+        },
+        {
+          "id": "c",
+          "text": "sequence שמתחיל את גלגל התנופה רק בסיום פעולת הרולר"
+        },
+        {
+          "id": "a",
+          "text": "deadline שבו פקודת הרולר היא הקובעת"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.command-composition.parallel-all",
+      "topicId": "robot.command-composition",
+      "topicTitle": "שילוב פקודות",
+      "revision": 1,
+      "prompt": "שתי פקודות משולבות ב־parallel. הראשונה הסתיימה והשנייה עדיין עובדת. מה קורה לשילוב?",
+      "explanation": "parallel ממתין לכל הפקודות. race או deadline משתמשים בכלל סיום אחר.",
+      "options": [
+        {
+          "id": "b",
+          "text": "הוא מסתיים מיד כשהראשונה מסיימת"
+        },
+        {
+          "id": "c",
+          "text": "הפקודה השנייה מופעלת רק עכשיו"
+        },
+        {
+          "id": "a",
+          "text": "הוא נשאר פעיל עד שגם השנייה תסיים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.command-composition.race-first",
+      "topicId": "robot.command-composition",
+      "topicTitle": "שילוב פקודות",
+      "revision": 1,
+      "prompt": "איזה שילוב מתאים לשתי פעולות שאמורות להסתיים כשהראשונה מביניהן מסיימת?",
+      "explanation": "race מסתיים כשאחת הפקודות מסיימת ומבטל את שאר הפקודות שעדיין פעילות.",
+      "options": [
+        {
+          "id": "c",
+          "text": "parallel"
+        },
+        {
+          "id": "a",
+          "text": "race"
+        },
+        {
+          "id": "b",
+          "text": "sequence"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.command-composition.resource-conflict",
+      "topicId": "robot.command-composition",
+      "topicTitle": "שילוב פקודות",
+      "revision": 1,
+      "prompt": "לשתי פעולות במקביל יש אותה תת־מערכת בדרישות. מה צריך לבדוק לפני שילובן?",
+      "explanation": "דרישות הפקודות מגדירות בעלות על משאבים. אותו מנגנון לא מקבל שני בעלי שליטה מקבילים.",
+      "options": [
+        {
+          "id": "a",
+          "text": "שהן אינן מנסות להחזיק אותה תת־מערכת במקביל"
+        },
+        {
+          "id": "b",
+          "text": "ששתיהן משתמשות בשמות כפתורים קצרים"
+        },
+        {
+          "id": "c",
+          "text": "שערכי הזמן בשתי הפעולות זהים"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

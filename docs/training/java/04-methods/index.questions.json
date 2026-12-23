@@ -1,0 +1,134 @@
+{
+  "lessonId": "java.methods",
+  "questions": [
+    {
+      "id": "java.methods.returned-value",
+      "topicId": "java.methods",
+      "topicTitle": "פונקציות",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה יודפס אם נוסיף את השורה הזו בתוך main?",
+      "explanation": "doubleValue מחזירה את 6 לקריאה שלה. הביטוי מוסיף 2 לערך שהוחזר ומעביר 8 ל־println.",
+      "code": {
+        "language": "java",
+        "text": "static int doubleValue(int value) {\n    return value * 2;\n}\n\n// בתוך main:\nSystem.out.println(doubleValue(3) + 2);"
+      },
+      "options": [
+        {
+          "id": "c",
+          "text": "שום דבר"
+        },
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.methods.boolean-result",
+      "topicId": "java.methods",
+      "topicTitle": "פונקציות",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מתודה מחזירה boolean ומקבלת int. מה מאפשר להשתמש בה ישירות בתנאי if?",
+      "explanation": "if צריך ערך מסוג boolean. פרמטר מספרי או טקסט שמודפס למסך אינם הערך המוחזר.",
+      "options": [
+        {
+          "id": "a",
+          "text": "הערך true או false שהיא מחזירה"
+        },
+        {
+          "id": "b",
+          "text": "העובדה שהיא מקבלת int"
+        },
+        {
+          "id": "c",
+          "text": "הדפסה של המילה true בתוך המתודה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.methods.parameter-order",
+      "topicId": "java.methods",
+      "topicTitle": "פונקציות",
+      "revision": 1,
+      "prompt": "מה יחזיר subtract(9, 4) לפי ההגדרה?",
+      "explanation": "הארגומנט הראשון נכנס ל־a והשני ל־b, ולכן מחשבים 9 פחות 4.",
+      "code": {
+        "language": "java",
+        "text": "static int subtract(int a, int b) {\n    return a - b;\n}"
+      },
+      "options": [
+        {
+          "id": "b",
+          "text": "-5"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "a",
+          "text": "5"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.methods.void-call",
+      "topicId": "java.methods",
+      "topicTitle": "פונקציות",
+      "revision": 1,
+      "prompt": "מה נכון לגבי מתודה שמוגדרת void ומדפיסה הודעה?",
+      "explanation": "void מציין שאין ערך מוחזר. ההדפסה עדיין יכולה להתבצע כתופעת לוואי.",
+      "options": [
+        {
+          "id": "c",
+          "text": "אפשר לשייך את תוצאת הקריאה למשתנה boolean"
+        },
+        {
+          "id": "a",
+          "text": "אפשר לקרוא לה כפעולה, אבל אי אפשר לשמור ממנה ערך"
+        },
+        {
+          "id": "b",
+          "text": "הטקסט המודפס הופך אוטומטית לערך מוחזר"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.methods.early-return",
+      "topicId": "java.methods",
+      "topicTitle": "פונקציות",
+      "revision": 1,
+      "prompt": "מה תחזיר choose(false)?",
+      "explanation": "כאשר ready הוא false, לא נכנסים ל־if והביצוע מגיע ל־return השני.",
+      "code": {
+        "language": "java",
+        "text": "static int choose(boolean ready) {\n    if (ready) {\n        return 2;\n    }\n    return 7;\n}"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.beam-break",
+  "questions": [
+    {
+      "id": "robot.beam-break.already-detected",
+      "topicId": "robot.beam-break",
+      "topicTitle": "חיישן קרן ועצירת איסוף",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "פקודת איסוף מתחילה כשהקרן כבר חסומה. למה לבדוק את הקרן בתוך execute, בנוסף ל־isFinished?",
+      "explanation": "המתזמן קורא תחילה ל־execute. הבדיקה שם מונעת פלט רגעי כשהתנאי לסיום כבר מתקיים.",
+      "options": [
+        {
+          "id": "a",
+          "text": "כדי למנוע בקשת הנעה במחזור שבו execute נקראת לפני בדיקת הסיום"
+        },
+        {
+          "id": "b",
+          "text": "כדי שהבקר יקרא את הקרן רק אחרי שהגליל יסתובב"
+        },
+        {
+          "id": "c",
+          "text": "כדי לבטל את הצורך בביטול הפלט ב־end"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.beam-break.signal-inversion",
+      "topicId": "robot.beam-break",
+      "topicTitle": "חיישן קרן ועצירת איסוף",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "בחיישן של התרגיל קלט דיגיטלי false מציין חסימה. איזה ערך צריך לקבל השדה beamBroken באותו רגע?",
+      "explanation": "מימוש ה־IO הופך את ערך הקלט הגולמי. השדה beamBroken מתאר ישירות אם הקרן שבורה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "false"
+        },
+        {
+          "id": "c",
+          "text": "ערך המהירות הנוכחי"
+        },
+        {
+          "id": "a",
+          "text": "true"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.beam-break.test-without-output",
+      "topicId": "robot.beam-break",
+      "topicTitle": "חיישן קרן ועצירת איסוף",
+      "revision": 1,
+      "prompt": "איך בודקים תחילה את הקריאה מהקרן בלי להניע את הרולר?",
+      "explanation": "בדיקה ב־Disabled מבודדת את הקלט ומאפשרת לוודא ש־beamBroken משתנה כצפוי בלי פלט הנעה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "מנתקים את פרסום המדידות ומשנים את זמנה של הפקודה"
+        },
+        {
+          "id": "a",
+          "text": "משנים את קלט החיישן ובודקים בלוג במצב Disabled"
+        },
+        {
+          "id": "b",
+          "text": "מפעילים את פקודת האיסוף ומסתמכים על המהירות בלבד"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.beam-break.cancel-output",
+      "topicId": "robot.beam-break",
+      "topicTitle": "חיישן קרן ועצירת איסוף",
+      "revision": 1,
+      "prompt": "פקודת האיסוף נעצרת באמצע לפני שחפץ הגיע לחיישן. איפה דואגים לנקות פלט קודם?",
+      "explanation": "הביטול לא מחייב שהחיישן יופעל. end היא המקום לסגור את הפלט בשני מסלולי היציאה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ב־end(), שנקראת גם בביטול"
+        },
+        {
+          "id": "b",
+          "text": "ב־isFinished בלבד כאשר הקרן חסומה"
+        },
+        {
+          "id": "c",
+          "text": "בבנאי שיצר את הפקודה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.beam-break.isolate-channel",
+      "topicId": "robot.beam-break",
+      "topicTitle": "חיישן קרן ועצירת איסוף",
+      "revision": 1,
+      "prompt": "בחומרה יש חיישן אחד לרולר ואחד לגלגל התנופה. איך בודקים שהערוצים לא הוחלפו?",
+      "explanation": "שינוי נפרד מאפשר לקשר כל מקור לקו המתאים בלוג.",
+      "options": [
+        {
+          "id": "b",
+          "text": "מפעילים את שניהם יחד ומוודאים ששני הערכים השתנו"
+        },
+        {
+          "id": "c",
+          "text": "משנים את שם הערוץ בלי להסתכל בלוג"
+        },
+        {
+          "id": "a",
+          "text": "משנים רק חיישן אחד בכל פעם ובודקים איזו מדידה השתנתה"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.git-basics",
+  "questions": [
+    {
+      "id": "robot.git-basics.local-remote",
+      "topicId": "robot.git-basics",
+      "topicTitle": "Git ו־GitHub",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "יצרתם commit מקומי והרצתם git status. מי שעובד איתכם עדיין לא רואה את השינוי ב־GitHub. איזו פעולה חסרה?",
+      "explanation": "commit שומר גרסה במאגר המקומי. push מעביר את ה־commit למאגר המרוחק.",
+      "options": [
+        {
+          "id": "a",
+          "text": "git push"
+        },
+        {
+          "id": "b",
+          "text": "git status"
+        },
+        {
+          "id": "c",
+          "text": "git add"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.git-basics.staged-content",
+      "topicId": "robot.git-basics",
+      "topicTitle": "Git ו־GitHub",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "ערכתם שני קבצים וביצעתם git add רק עבור אחד מהם. אילו מהשינויים ייכנסו ל־commit רגיל?",
+      "explanation": "commit כולל את התוכן שנמצא באזור ההכנה. שינוי שטרם הוכן נשאר בעותק העבודה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "כל הקבצים שנערכו במאגר"
+        },
+        {
+          "id": "c",
+          "text": "רק הקובץ שלא נוסף עם git add"
+        },
+        {
+          "id": "a",
+          "text": "רק השינוי שנוסף עם git add"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.git-basics.compare-status",
+      "topicId": "robot.git-basics",
+      "topicTitle": "Git ו־GitHub",
+      "revision": 1,
+      "prompt": "איזו פקודה תעזור לבדוק מה השתנה לפני שמכינים commit?",
+      "explanation": "git status מסכמת אילו קבצים השתנו ואילו שינויים הוכנו ל־commit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "git status"
+        },
+        {
+          "id": "b",
+          "text": "git push"
+        },
+        {
+          "id": "c",
+          "text": "git clone"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.git-basics.meaningful-commit",
+      "topicId": "robot.git-basics",
+      "topicTitle": "Git ו־GitHub",
+      "revision": 1,
+      "prompt": "איזו הודעת commit תעזור להבין אחר כך מה נעשה?",
+      "explanation": "הודעה קצרה שמתארת את הפעולה מאפשרת למצוא את העדכון בהיסטוריה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Update"
+        },
+        {
+          "id": "c",
+          "text": "asdf"
+        },
+        {
+          "id": "a",
+          "text": "Add flywheel telemetry"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.git-basics.group-change",
+      "topicId": "robot.git-basics",
+      "topicTitle": "Git ו־GitHub",
+      "revision": 1,
+      "prompt": "תיקנתם בעיה במנוע ושיניתם תיעוד בנושא לא קשור. איך שומרים היסטוריה ברורה?",
+      "explanation": "הפרדת שינויים עצמאיים עוזרת להבין כל שינוי ולבדוק אותו בנפרד.",
+      "options": [
+        {
+          "id": "c",
+          "text": "דוחפים בלי ליצור commit"
+        },
+        {
+          "id": "a",
+          "text": "יוצרים commit ממוקד לכל שינוי"
+        },
+        {
+          "id": "b",
+          "text": "מאחדים הכול ב־commit שהודעתו סוף יום"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

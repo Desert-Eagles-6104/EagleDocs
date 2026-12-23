@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.sensor-io",
+  "questions": [
+    {
+      "id": "robot.sensor-io.swap-source",
+      "topicId": "robot.sensor-io",
+      "topicTitle": "הפרדת חיישן באמצעות IO",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "עברנו מהחיישן בחומרה לקלט מדומה. איזה שינוי מאפשר לקוד האיסוף לקרוא עדיין את אותו שדה beamBroken?",
+      "explanation": "מימושי ה־IO קוראים ממקורות שונים אך ממלאים אותו שדה. הלוגיקה משתמשת בחוזה המשותף.",
+      "options": [
+        {
+          "id": "c",
+          "text": "מסירים את אובייקט המדידות ומעבירים את החיישן לפקודה"
+        },
+        {
+          "id": "a",
+          "text": "מחליפים את מימוש ה־IO ושומרים על חוזה המדידה"
+        },
+        {
+          "id": "b",
+          "text": "כותבים פקודת איסוף חדשה לכל מקור"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.sensor-io.inputs-contract",
+      "topicId": "robot.sensor-io",
+      "topicTitle": "הפרדת חיישן באמצעות IO",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "המתודה updateInputs מחזירה void. איפה הלוגיקה מוצאת את המדידה אחרי הקריאה?",
+      "explanation": "המימוש מעדכן את האובייקט שקיבל. כך אפשר להעביר מדידות בנות שדה אחד או יותר בלי לשנות את חוזה הקריאה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "באובייקט המדידות שהועבר למתודה"
+        },
+        {
+          "id": "b",
+          "text": "בערך ההחזרה של המתודה"
+        },
+        {
+          "id": "c",
+          "text": "במזהה ה־CAN של מנוע הרולר"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.sensor-io.source-boundary",
+      "topicId": "robot.sensor-io",
+      "topicTitle": "הפרדת חיישן באמצעות IO",
+      "revision": 1,
+      "prompt": "באיזה חלק אמורה להימצא הקריאה הישירה לכניסה הדיגיטלית של החיישן?",
+      "explanation": "שכבת ה־IO מפרידה את גישת החומרה מההחלטה מה לעשות עם הקריאה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "במימוש IO של החומרה"
+        },
+        {
+          "id": "b",
+          "text": "בפקודת האיסוף בכל קריאה ל־execute"
+        },
+        {
+          "id": "c",
+          "text": "בתצוגת הגרף בלבד"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.sensor-io.sim-contract",
+      "topicId": "robot.sensor-io",
+      "topicTitle": "הפרדת חיישן באמצעות IO",
+      "revision": 1,
+      "prompt": "מה צריך לעשות מימוש ה־IO המדומה כשחפץ מגיע לנקודת הזיהוי?",
+      "explanation": "הלוגיקה קוראת את אותה מדידה משני המקורות. כך בדיקה בסימולציה מפעילה את אותם תנאים.",
+      "options": [
+        {
+          "id": "b",
+          "text": "לשנות את חתימת updateInputs רק בסימולציה"
+        },
+        {
+          "id": "c",
+          "text": "לשלוח מתח למנוע במקום לדווח מדידה"
+        },
+        {
+          "id": "a",
+          "text": "לעדכן beamBroken לפי אותה משמעות כמו בחומרה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.sensor-io.observed-fact",
+      "topicId": "robot.sensor-io",
+      "topicTitle": "הפרדת חיישן באמצעות IO",
+      "revision": 1,
+      "prompt": "מה החיישן בדוגמה אמור לדווח ללוגיקה?",
+      "explanation": "חיישן שבירת הקרן מספק מידע בינארי על חסימה. ההחלטה איך להגיב שייכת ללוגיקה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "לאיזו מהירות לשלוט במנוע"
+        },
+        {
+          "id": "a",
+          "text": "אם הקרן חסומה ברגע הקריאה"
+        },
+        {
+          "id": "b",
+          "text": "איזה סוג חפץ נמצא על הרולר"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

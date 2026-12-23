@@ -1,0 +1,122 @@
+{
+  "lessonId": "java.constructors",
+  "questions": [
+    {
+      "id": "java.constructors.constructor-name",
+      "topicId": "java.constructors",
+      "topicTitle": "בנאים ו־this",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "במחלקה Timer, איזו הכרזה מגדירה בנאי שמקבל זמן התחלתי?",
+      "explanation": "לבנאי שם זהה למחלקה וללא טיפוס החזרה, אפילו לא void.",
+      "options": [
+        {
+          "id": "b",
+          "text": "public void Timer(int seconds)"
+        },
+        {
+          "id": "c",
+          "text": "public int Timer(int seconds)"
+        },
+        {
+          "id": "a",
+          "text": "public Timer(int seconds)"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.constructors.shadowed-field",
+      "topicId": "java.constructors",
+      "topicTitle": "בנאים ו־this",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "לבנאי יש פרמטר בשם speed וגם לאובייקט יש שדה בשם speed. איזו שורה מעתיקה את הערך מהפרמטר לשדה?",
+      "explanation": "this.speed מציין את השדה של האובייקט הנבנה. speed ללא this מתייחס כאן לפרמטר המקומי.",
+      "options": [
+        {
+          "id": "c",
+          "text": "speed = this.speed;"
+        },
+        {
+          "id": "a",
+          "text": "this.speed = speed;"
+        },
+        {
+          "id": "b",
+          "text": "speed = speed;"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.constructors.initialization-time",
+      "topicId": "java.constructors",
+      "topicTitle": "בנאים ו־this",
+      "revision": 1,
+      "prompt": "מתי קוד הבנאי פועל?",
+      "explanation": "הבנאי הוא חלק מיצירת המופע ומשמש להכנת מצבו ההתחלתי.",
+      "options": [
+        {
+          "id": "c",
+          "text": "רק אחרי שקוראים לראשונה לשדה"
+        },
+        {
+          "id": "a",
+          "text": "כאשר מבצעים new ויוצרים את האובייקט"
+        },
+        {
+          "id": "b",
+          "text": "בכל קריאה לכל מתודה במופע"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.constructors.missing-arguments",
+      "topicId": "java.constructors",
+      "topicTitle": "בנאים ו־this",
+      "revision": 1,
+      "prompt": "למחלקה יש רק בנאי Timer(int seconds). איזה ביטוי ייצור טיימר עם זמן התחלתי 10?",
+      "explanation": "new עם הפרמטר המתאים בוחר בבנאי שמקבל int.",
+      "options": [
+        {
+          "id": "a",
+          "text": "new Timer(10)"
+        },
+        {
+          "id": "b",
+          "text": "new Timer()"
+        },
+        {
+          "id": "c",
+          "text": "Timer(10)"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.constructors.different-initial-state",
+      "topicId": "java.constructors",
+      "topicTitle": "בנאים ו־this",
+      "revision": 1,
+      "prompt": "יצרנו Timer a = new Timer(10) ו־Timer b = new Timer(20). מה זה מדגים?",
+      "explanation": "כל יצירה מפעילה בנאי עבור מופע חדש ופרמטרים משלה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "לכל ערך התחלתי חייבת להיות מחלקה נפרדת"
+        },
+        {
+          "id": "c",
+          "text": "ערך הבנאי השני מחליף את מצב המופע הראשון"
+        },
+        {
+          "id": "a",
+          "text": "אותה מחלקה יכולה ליצור מופעים עם מצבים התחלתיים שונים"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

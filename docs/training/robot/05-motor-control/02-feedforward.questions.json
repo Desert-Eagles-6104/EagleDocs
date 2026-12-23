@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.feedforward",
+  "questions": [
+    {
+      "id": "robot.feedforward.holding-speed",
+      "topicId": "robot.feedforward",
+      "topicTitle": "בקרה באמצעות Feedforward",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "הרולר כבר במהירות הרצויה, אבל יש חיכוך. למה מתח ה־Feedforward יכול להישאר חיובי?",
+      "explanation": "בסיס המתח מחושב מהתנועה המבוקשת. שגיאת מהירות אפס מאפסת את תרומת P, אבל עדיין נדרש מתח נגד החיכוך.",
+      "options": [
+        {
+          "id": "b",
+          "text": "כי P חייב לתת תיקון חיובי תמיד"
+        },
+        {
+          "id": "c",
+          "text": "כי היעד בהכרח ממשיך לעלות"
+        },
+        {
+          "id": "a",
+          "text": "כדי לספק את המתח המשוער שצריך לשמירה על התנועה גם כשהשגיאה אפס"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.feedforward.acceleration-term",
+      "topicId": "robot.feedforward",
+      "topicTitle": "בקרה באמצעות Feedforward",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "יעד המהירות הפסיק לעלות והיעד כעת קבוע. מה קורה לרכיב kA כאשר התאוצה המבוקשת מתאפסת?",
+      "explanation": "רכיב kA תלוי בתאוצה המבוקשת. רכיבים כמו kV עדיין יכולים לתת מתח עבור מהירות יעד קבועה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "כל רכיבי ה־Feedforward מתאפסים"
+        },
+        {
+          "id": "a",
+          "text": "רכיב kA מתאפס"
+        },
+        {
+          "id": "b",
+          "text": "רכיב kA גדל כי עדיין יש מהירות"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.feedforward.gravity-hold",
+      "topicId": "robot.feedforward",
+      "topicTitle": "בקרה באמצעות Feedforward",
+      "revision": 1,
+      "prompt": "זרוע או מעלית עומדת במקום ושומרת על הגובה נגד הכבידה. איזה רכיב נועד לתת בסיס מתח נגד הכבידה?",
+      "explanation": "kG מפצה על עומס הכבידה גם כשהמהירות והתאוצה המבוקשות אפס.",
+      "options": [
+        {
+          "id": "b",
+          "text": "kA"
+        },
+        {
+          "id": "c",
+          "text": "kV"
+        },
+        {
+          "id": "a",
+          "text": "kG"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.feedforward.target-v",
+      "topicId": "robot.feedforward",
+      "topicTitle": "בקרה באמצעות Feedforward",
+      "revision": 1,
+      "prompt": "kV הוא 0.6 וולט לכל סיבוב לשנייה. מה תוספת המתח מרכיב kV כאשר מעלים את יעד המהירות ב־2 סיבובים לשנייה?",
+      "explanation": "ההפרש ברכיב הוא המקדם כפול הפרש יעד המהירות, 0.6 כפול 2.",
+      "options": [
+        {
+          "id": "c",
+          "text": "3.3 וולט"
+        },
+        {
+          "id": "a",
+          "text": "1.2 וולט"
+        },
+        {
+          "id": "b",
+          "text": "0.6 וולט"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.feedforward.respond-to-disturbance",
+      "topicId": "robot.feedforward",
+      "topicTitle": "בקרה באמצעות Feedforward",
+      "revision": 1,
+      "prompt": "לרולר שתי שכבות בקרה. חפץ מאט אותו והיעד נשאר קבוע. איזה רכיב מגיב ישירות לשינוי במדידה?",
+      "explanation": "Feedback מחשב תיקון לפי מדידה. Feedforward מבסס את הפלט על ההערכה והתנועה המבוקשת.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Feedback"
+        },
+        {
+          "id": "b",
+          "text": "רכיב kV של Feedforward"
+        },
+        {
+          "id": "c",
+          "text": "רכיב kA של Feedforward כשהתאוצה המבוקשת אפס"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

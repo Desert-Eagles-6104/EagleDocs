@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.transmission-measurement",
+  "questions": [
+    {
+      "id": "robot.transmission-measurement.speed-ratio",
+      "topicId": "robot.transmission-measurement",
+      "topicTitle": "תמסורת ומדידה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "אם ציר המנוע עושה 4 סיבובים על כל סיבוב של השער, מה תהיה מהירות השער כאשר המנוע עושה 12 סיבובים לשנייה?",
+      "explanation": "מחלקים את מהירות ציר המנוע ביחס שבין המנוע למנגנון, 12 חלקי 4.",
+      "options": [
+        {
+          "id": "c",
+          "text": "48 סיבובים לשנייה"
+        },
+        {
+          "id": "a",
+          "text": "3 סיבובים לשנייה"
+        },
+        {
+          "id": "b",
+          "text": "12 סיבובים לשנייה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.transmission-measurement.zero-vs-scale",
+      "topicId": "robot.transmission-measurement",
+      "topicTitle": "תמסורת ומדידה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "המדידה גדלה בדיוק בכמות הנכונה בכל תנועה, אבל במקום הייחוס היא תמיד מציגה 0.2. איזה חלק צריך לתקן?",
+      "explanation": "תוספת קבועה לכל הקריאות מצביעה על ייחוס שגוי. היחס משפיע על גודל השינוי והכיוון משפיע על הסימן.",
+      "options": [
+        {
+          "id": "a",
+          "text": "את נקודת האפס"
+        },
+        {
+          "id": "b",
+          "text": "את יחס התמסורת"
+        },
+        {
+          "id": "c",
+          "text": "את סימן הכיוון"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.transmission-measurement.reverse-heading",
+      "topicId": "robot.transmission-measurement",
+      "topicTitle": "תמסורת ומדידה",
+      "revision": 1,
+      "prompt": "כשמניעים את המנגנון בכיוון שנבחר כחיובי, המדידה נעה באותה כמות אבל יורדת. מה בודקים?",
+      "explanation": "כמות שינוי נכונה בכיוון הפוך מצביעה על סימן הפוך.",
+      "options": [
+        {
+          "id": "b",
+          "text": "את נקודת האפס בלבד"
+        },
+        {
+          "id": "c",
+          "text": "את גודל הטווח המותר בלבד"
+        },
+        {
+          "id": "a",
+          "text": "את סימן כיוון המדידה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.transmission-measurement.set-current-zero",
+      "topicId": "robot.transmission-measurement",
+      "topicTitle": "תמסורת ומדידה",
+      "revision": 1,
+      "prompt": "מה משתנה כשקובעים את המיקום הנוכחי כאפס?",
+      "explanation": "קביעת אפס היא פעולה על הייחוס שממנו מודדים, לא בקשת תנועה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "הציר מסתובב עד לתחילת הטווח"
+        },
+        {
+          "id": "a",
+          "text": "ייחוס הקריאה משתנה בלי להזיז את המנגנון"
+        },
+        {
+          "id": "b",
+          "text": "יחס התמסורת משתנה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.transmission-measurement.increase-ratio",
+      "topicId": "robot.transmission-measurement",
+      "topicTitle": "תמסורת ומדידה",
+      "revision": 1,
+      "prompt": "באותה מהירות מנוע, מה קורה למהירות המנגנון אם יחס מנוע־למנגנון גדל מ־2 ל־4?",
+      "explanation": "יחס גבוה יותר פירושו יותר סיבובי מנוע לכל סיבוב של המנגנון.",
+      "options": [
+        {
+          "id": "a",
+          "text": "המהירות יורדת לחצי"
+        },
+        {
+          "id": "b",
+          "text": "המהירות מוכפלת"
+        },
+        {
+          "id": "c",
+          "text": "המהירות נשארת קבועה"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

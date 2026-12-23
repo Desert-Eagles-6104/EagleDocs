@@ -1,0 +1,122 @@
+{
+  "lessonId": "java.clean-code",
+  "questions": [
+    {
+      "id": "java.clean-code.descriptive-name",
+      "topicId": "java.clean-code",
+      "topicTitle": "כתיבת קוד מסודר",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מתודה מחזירה אם הבדיקה הסתיימה. איזה שם מתאר הכי טוב את השימוש בה בתוך if?",
+      "explanation": "השם isCheckComplete מנוסח כשאלה. completeCheck נשמע כמו הוראה לסיים את הבדיקה, ו־checkValue אינו מציין מה בודקים.",
+      "options": [
+        {
+          "id": "c",
+          "text": "checkValue"
+        },
+        {
+          "id": "a",
+          "text": "isCheckComplete"
+        },
+        {
+          "id": "b",
+          "text": "completeCheck"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.clean-code.shared-meaning",
+      "topicId": "java.clean-code",
+      "topicTitle": "כתיבת קוד מסודר",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "המספר 5 מופיע פעמיים. פעם אחת הוא מספר ניסיונות מרבי, ופעם שנייה הוא גודל קבוצה. איך כדאי לתת להם שמות?",
+      "explanation": "ערכים זהים לא בהכרח מייצגים אותו כלל. שמות נפרדים מבהירים את המשמעות ומאפשרים לשנות כלל אחד בלי לשנות את האחר.",
+      "options": [
+        {
+          "id": "a",
+          "text": "לתת קבוע נפרד לכל משמעות"
+        },
+        {
+          "id": "b",
+          "text": "להשתמש באותו קבוע בשני המקומות"
+        },
+        {
+          "id": "c",
+          "text": "לקרוא לשני הקבועים value"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.clean-code.camel-case",
+      "topicId": "java.clean-code",
+      "topicTitle": "כתיבת קוד מסודר",
+      "revision": 1,
+      "prompt": "איזה שם מתאים למשתנה שמייצג את מספר הניסיונות שנותרו?",
+      "explanation": "שם ברור מציין מה המשתנה מייצג. במשתני Java משתמשים ב־camelCase.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Remainingattempts"
+        },
+        {
+          "id": "c",
+          "text": "ra"
+        },
+        {
+          "id": "a",
+          "text": "remainingAttempts"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.clean-code.extract-repetition",
+      "topicId": "java.clean-code",
+      "topicTitle": "כתיבת קוד מסודר",
+      "revision": 1,
+      "prompt": "אותן שלוש שורות לחישוב מופיעות בכמה מקומות. מה מקל לתקן את החישוב בעתיד?",
+      "explanation": "מתודה אחת מרכזת את החישוב. תיקון אחד ישפיע על כל הקריאות.",
+      "options": [
+        {
+          "id": "c",
+          "text": "להחליף את השמות באותיות קצרות בכל עותק"
+        },
+        {
+          "id": "a",
+          "text": "להעביר את החישוב למתודה בעלת שם ברור ולקרוא לה"
+        },
+        {
+          "id": "b",
+          "text": "להוסיף תגובה זהה ליד כל עותק"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.clean-code.useful-comment",
+      "topicId": "java.clean-code",
+      "topicTitle": "כתיבת קוד מסודר",
+      "revision": 1,
+      "prompt": "הלולאה משתמשת בסף שנבחר אחרי בדיקות. איזו הערה מוסיפה מידע שימושי?",
+      "explanation": "הסיבה לבחירת הסף מוסיפה הקשר שהקוד לבדו אינו מראה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "למה נבחר הסף ואיזה מצב הוא אמור לכסות"
+        },
+        {
+          "id": "b",
+          "text": "שהתנאי בשורה הבאה משווה שני מספרים"
+        },
+        {
+          "id": "c",
+          "text": "העתק של אותה שורת קוד בתוך הערה"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

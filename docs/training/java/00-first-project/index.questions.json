@@ -1,0 +1,122 @@
+{
+  "lessonId": "java.first-project",
+  "questions": [
+    {
+      "id": "java.first-project.entry-point",
+      "topicId": "java.first-project",
+      "topicTitle": "פרויקט Java ראשון",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "יש בקובץ Main כמה מתודות. מאיזו מתודה ההרצה של התוכנית מתחילה?",
+      "explanation": "בהפעלת תוכנית Java נקודת הכניסה היא main. הסדר שבו כתבו מתודות בקובץ לא משנה את נקודת הכניסה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "מהמתודה הראשונה שמופיעה בקובץ"
+        },
+        {
+          "id": "a",
+          "text": "main"
+        },
+        {
+          "id": "b",
+          "text": "println"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.first-project.verify-run",
+      "topicId": "java.first-project",
+      "topicTitle": "פרויקט Java ראשון",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "שיניתם את ההודעה בקובץ, הרצתם, ואתם רואים שורות ישנות לצד החדשה. מה בודקים כדי לוודא שהשינוי רץ?",
+      "explanation": "פלט של הרצות קודמות עשוי להישאר בחלון. הפלט החדש מראה מה הריצה האחרונה הדפיסה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "את הפלט החדש מההרצה האחרונה"
+        },
+        {
+          "id": "b",
+          "text": "את שם התיקייה של הפרויקט"
+        },
+        {
+          "id": "c",
+          "text": "את השורה הראשונה שנשארה בטרמינל"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.first-project.edit-project",
+      "topicId": "java.first-project",
+      "topicTitle": "פרויקט Java ראשון",
+      "revision": 1,
+      "prompt": "פתחתם רק את קובץ Java וחסר הקישור Run מעל main. מה כדאי לפתוח בעורך?",
+      "explanation": "פתיחת תיקיית הפרויקט מאפשרת לתוספי Java לזהות את מבנה הפרויקט ואת הקובץ שאפשר להריץ.",
+      "options": [
+        {
+          "id": "b",
+          "text": "את חלון הטרמינל בלבד"
+        },
+        {
+          "id": "c",
+          "text": "קובץ Java נוסף באותה תיקייה"
+        },
+        {
+          "id": "a",
+          "text": "את כל תיקיית הפרויקט"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.first-project.change-message",
+      "topicId": "java.first-project",
+      "topicTitle": "פרויקט Java ראשון",
+      "revision": 1,
+      "prompt": "איזה חלק בשורה System.out.println(\"Ready\"); צריך לשנות כדי שיודפס Go?",
+      "explanation": "הערך שבמירכאות הוא הטקסט שהמתודה תדפיס.",
+      "options": [
+        {
+          "id": "c",
+          "text": "את המילה System"
+        },
+        {
+          "id": "a",
+          "text": "את הטקסט Ready שבמירכאות"
+        },
+        {
+          "id": "b",
+          "text": "את שם המתודה println"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.first-project.choose-action",
+      "topicId": "java.first-project",
+      "topicTitle": "פרויקט Java ראשון",
+      "revision": 1,
+      "prompt": "כדי לראות את ההודעה שהוספתם בפלט, מה עושים אחרי העריכה?",
+      "explanation": "שמירה והרצה יוצרות פלט חדש מהגרסה המעודכנת של הקוד.",
+      "options": [
+        {
+          "id": "a",
+          "text": "שומרים את הקובץ ומפעילים Run מעל main"
+        },
+        {
+          "id": "b",
+          "text": "משנים את שם תיקיית הפרויקט"
+        },
+        {
+          "id": "c",
+          "text": "פותחים מחדש את רשימת הקבצים בלי להריץ"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

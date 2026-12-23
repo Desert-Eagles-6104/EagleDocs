@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.current-limits",
+  "questions": [
+    {
+      "id": "robot.current-limits.two-measurements",
+      "topicId": "robot.current-limits",
+      "topicTitle": "מגבלות זרם",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "איזה זרם מסתכל על הכניסה לבקר מצד הסוללה, ואיזה מתייחס לצד המנוע?",
+      "explanation": "בקר המנוע מחבר שני צדדים שונים. גרפים של Supply ו־Stator עוזרים להבין איפה נמדד הזרם ומהי המגבלה שמשפיעה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Stator מצד הסוללה, Supply מצד המנוע"
+        },
+        {
+          "id": "c",
+          "text": "שניהם תמיד מתייחסים לאותה מדידה"
+        },
+        {
+          "id": "a",
+          "text": "Supply מצד הסוללה, Stator מצד המנוע"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.current-limits.limit-tradeoff",
+      "topicId": "robot.current-limits",
+      "topicTitle": "מגבלות זרם",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "אחרי שהורדנו מגבלת זרם, השיא קטן אבל ההאצה התארכה. לפי מה בוחרים אם הכיול מתאים?",
+      "explanation": "מגבלה משפיעה גם על העומס החשמלי וגם על היכולת להאיץ. בוחרים לפי שתי דרישות הניסוי ומוודאים זאת בנתונים.",
+      "options": [
+        {
+          "id": "c",
+          "text": "בוחרים תמיד את הריצה שהגיעה ראשונה בלי לבדוק זרם"
+        },
+        {
+          "id": "a",
+          "text": "משווים גם עמידה בדרישת הזרם וגם זמן הגעה ליעד"
+        },
+        {
+          "id": "b",
+          "text": "בוחרים תמיד במגבלה עם שיא הזרם הנמוך ביותר"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.current-limits.stator-shape",
+      "topicId": "robot.current-limits",
+      "topicTitle": "מגבלות זרם",
+      "revision": 1,
+      "prompt": "הקטנתם מגבלת Stator והשיא בצד המנוע קטן. איזה מדד נוסף יעזור להחליט אם הכוונון מספיק טוב?",
+      "explanation": "הפחתת שיא יכולה לבוא במחיר של האטת ההאצה. צריך להשוות לדרישה שהוגדרה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "מספר השורות בקובץ Constants"
+        },
+        {
+          "id": "c",
+          "text": "שם ה־Slot שמופיע בכרטיס"
+        },
+        {
+          "id": "a",
+          "text": "זמן האצה עד לטווח מהירות היעד"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.current-limits.shared-battery",
+      "topicId": "robot.current-limits",
+      "topicTitle": "מגבלות זרם",
+      "revision": 1,
+      "prompt": "למה צופים גם במתח הסוללה כאשר כמה מנועים עובדים יחד?",
+      "explanation": "הסוללה מזינה את המנגנונים יחד. מדידת המתח מלמדת על התגובה לעומס הכולל.",
+      "options": [
+        {
+          "id": "c",
+          "text": "ריבוי מנועים מחליף את חיישני הזרם במדידות מיקום"
+        },
+        {
+          "id": "a",
+          "text": "העומסים מצטברים ויכולים להעמיק את ירידת המתח"
+        },
+        {
+          "id": "b",
+          "text": "כל מנוע מקבל תמיד מתח נפרד שלא תלוי באחרים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.current-limits.independent-enables",
+      "topicId": "robot.current-limits",
+      "topicTitle": "מגבלות זרם",
+      "revision": 1,
+      "prompt": "הוגדר ערך SupplyCurrentLimit, אבל ההפעלה שלו אינה מאופשרת. מה צריך לבדוק לפני שמסיקים שהמגבלה פעלה?",
+      "explanation": "ערך מספרי לבדו אינו מפעיל את המגבלה. בוחנים את דגל ההפעלה ואת הזרם שנמדד.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ששדה Enable המתאים פעיל בזמן הניסוי"
+        },
+        {
+          "id": "b",
+          "text": "שהוגדר ל־Stator אותו ערך בדיוק"
+        },
+        {
+          "id": "c",
+          "text": "ששם המשתנה של המגבלה מופיע בלוג"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "lessonId": "java.generics",
+  "questions": [
+    {
+      "id": "java.generics.same-container",
+      "topicId": "java.generics",
+      "topicTitle": "טיפוסים גנריים",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "במחלקה Reading<T>, שדה המדידה הוא מטיפוס T. מה משתנה כשמשתמשים ב־Reading<String> במקום Reading<Double>?",
+      "explanation": "הטיפוס הגנרי מאפשר להשתמש באותו מימוש עם טיפוסים שונים ולבדוק את ההתאמה בזמן הקומפילציה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "הטיפוס שהקומפיילר מצפה לקבל ולמצוא בשדה"
+        },
+        {
+          "id": "b",
+          "text": "שם המחלקה שצריך לכתוב בקובץ המקור"
+        },
+        {
+          "id": "c",
+          "text": "מספר השדות במחלקה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.generics.number-bound",
+      "topicId": "java.generics",
+      "topicTitle": "טיפוסים גנריים",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה מאפשר הגבול T extends Number במחלקה גנרית?",
+      "explanation": "הגבול מבטיח שכל טיפוס חוקי תומך בחוזה של Number, גם אם הטיפוס המסוים הוא Integer או Double.",
+      "options": [
+        {
+          "id": "b",
+          "text": "להשתמש גם ב־String ללא בדיקה"
+        },
+        {
+          "id": "c",
+          "text": "להניח שלכל T יש בדיוק הטיפוס Double"
+        },
+        {
+          "id": "a",
+          "text": "להשתמש בפעולות של Number כמו doubleValue() על ערך T"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.generics.compile-time-mismatch",
+      "topicId": "java.generics",
+      "topicTitle": "טיפוסים גנריים",
+      "revision": 1,
+      "prompt": "Reading<String> מקבלת ערך מטיפוס T. מה יקרה אם נעביר לה ערך Double במקום String?",
+      "explanation": "בבחירת String למופע, הקריאות שמקבלות T צריכות לקבל String.",
+      "options": [
+        {
+          "id": "c",
+          "text": "טיפוס המופע ישתנה ל־Reading<Double>"
+        },
+        {
+          "id": "a",
+          "text": "הקומפיילר ידווח על אי התאמה"
+        },
+        {
+          "id": "b",
+          "text": "הערך יומר אוטומטית למחרוזת"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.generics.return-type",
+      "topicId": "java.generics",
+      "topicTitle": "טיפוסים גנריים",
+      "revision": 1,
+      "prompt": "במחלקה Box<T> הוגדרה מתודה T get(). מה הטיפוס המוחזר כשקוראים לה על Box<String>?",
+      "explanation": "T מוחלף בטיפוס שנבחר למופע. המתודה מחזירה את הערך שבתיבה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "String"
+        },
+        {
+          "id": "b",
+          "text": "Box<String>"
+        },
+        {
+          "id": "c",
+          "text": "double"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.generics.number-wrapper",
+      "topicId": "java.generics",
+      "topicTitle": "טיפוסים גנריים",
+      "revision": 1,
+      "prompt": "איזה טיפוס אפשר להציב במקום T בגבול T extends Number?",
+      "explanation": "Double הוא טיפוס מספרי שמקיים את הגבול Number.",
+      "options": [
+        {
+          "id": "b",
+          "text": "String"
+        },
+        {
+          "id": "c",
+          "text": "boolean"
+        },
+        {
+          "id": "a",
+          "text": "Double"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

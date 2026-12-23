@@ -1,0 +1,126 @@
+{
+  "lessonId": "java.lambdas",
+  "questions": [
+    {
+      "id": "java.lambdas.deferred-run",
+      "topicId": "java.lambdas",
+      "topicTitle": "ביטויי למבדה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "כמה פעמים Status יודפס?",
+      "explanation": "יצירת הלמבדה שומרת פעולה. רק הקריאה ל־run מפעילה את גוף הפעולה ומדפיסה.",
+      "code": {
+        "language": "java",
+        "text": "Runnable later = () -> System.out.println(\"Status\");\nSystem.out.println(\"Start\");\nlater.run();"
+      },
+      "options": [
+        {
+          "id": "c",
+          "text": "אפס פעמים"
+        },
+        {
+          "id": "a",
+          "text": "פעם אחת"
+        },
+        {
+          "id": "b",
+          "text": "פעמיים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.lambdas.callback-contract",
+      "topicId": "java.lambdas",
+      "topicTitle": "ביטויי למבדה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "צריך להעביר לדוח פעולה שמקבלת נתון אחד ומחזירה טקסט. מה צריך להתאים לטיפוס שהדוח מקבל?",
+      "explanation": "טיפוס הממשק הפונקציונלי קובע אילו פרמטרים הפעולה מקבלת ומה היא צריכה להחזיר.",
+      "options": [
+        {
+          "id": "a",
+          "text": "מספר הפרמטרים וסוג התוצאה של הפעולה"
+        },
+        {
+          "id": "b",
+          "text": "שם המשתנה שבו שומרים את הלמבדה"
+        },
+        {
+          "id": "c",
+          "text": "מספר השורות בגוף הלמבדה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.lambdas.run-again",
+      "topicId": "java.lambdas",
+      "topicTitle": "ביטויי למבדה",
+      "revision": 1,
+      "prompt": "אחרי הגדרת Runnable באמצעות למבדה, קוראים ל־run פעמיים. כמה פעמים גוף הלמבדה יתבצע?",
+      "explanation": "גוף הלמבדה מתבצע בכל קריאה ל־run. ההגדרה עצמה רק שומרת את הפעולה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "פעם אחת"
+        },
+        {
+          "id": "c",
+          "text": "שלוש פעמים כולל בזמן ההגדרה"
+        },
+        {
+          "id": "a",
+          "text": "פעמיים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.lambdas.returning-text",
+      "topicId": "java.lambdas",
+      "topicTitle": "ביטויי למבדה",
+      "revision": 1,
+      "prompt": "איזו למבדה מתאימה לפעולה שמקבלת String בשם name ומחזירה String?",
+      "explanation": "הפעולה דורשת פרמטר אחד ותוצאת String. הדפסה אינה מחזירה מחרוזת.",
+      "options": [
+        {
+          "id": "c",
+          "text": "name -> System.out.println(name)"
+        },
+        {
+          "id": "a",
+          "text": "name -> \"Hi \" + name"
+        },
+        {
+          "id": "b",
+          "text": "() -> \"Hi\""
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.lambdas.defer-selection",
+      "topicId": "java.lambdas",
+      "topicTitle": "ביטויי למבדה",
+      "revision": 1,
+      "prompt": "הדוח צריך להחליט מתי להפיק טקסט. מה נותנת לו למבדה שיודעת להחזיר את הטקסט?",
+      "explanation": "כשמעבירים פעולה אפשר לבחור מתי להפעיל אותה. ערך String מוכן מחזיק רק את התוצאה שכבר חושבה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "הדוח יכול להפעיל את הפעולה במועד הרצוי"
+        },
+        {
+          "id": "b",
+          "text": "הטקסט מחושב תמיד עוד לפני יצירת הלמבדה"
+        },
+        {
+          "id": "c",
+          "text": "מותר לדוח לקרוא את גוף הלמבדה רק פעם אחת"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

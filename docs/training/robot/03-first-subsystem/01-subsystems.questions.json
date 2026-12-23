@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.subsystems",
+  "questions": [
+    {
+      "id": "robot.subsystems.create-once",
+      "topicId": "robot.subsystems",
+      "topicTitle": "חיבור תת־מערכת",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "למה בנינו מופע TrainingFlywheel בבנאי RobotContainer ושמרנו אותו בשדה?",
+      "explanation": "השדה מחזיק מופע קיים. קוד שמפעיל אותו וקוד שמפרסם את מדידותיו מתייחסים לאותו מנגנון תוכנתי.",
+      "options": [
+        {
+          "id": "a",
+          "text": "כדי שקוד ההפעלה והלוגים ישתמשו באותה תת־מערכת"
+        },
+        {
+          "id": "b",
+          "text": "כדי שאפשר יהיה ליצור אותה מחדש בכל מחזור"
+        },
+        {
+          "id": "c",
+          "text": "כדי שלא יהיה צורך לשלוח אליה פקודות"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.subsystems.publish-existing",
+      "topicId": "robot.subsystems",
+      "topicTitle": "חיבור תת־מערכת",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "המופע נוצר בסימולציה, אבל הענף של גלגל התנופה חסר מהלוגים. איזו שורה כדאי לבדוק במסגרת התרגיל?",
+      "explanation": "היצירה לבדה אינה הקריאה לפרסום מדידות. המתודה של ה־container צריכה לקרוא לפרסום המדידות של המופע הקיים.",
+      "options": [
+        {
+          "id": "b",
+          "text": "יצירה נוספת של TrainingFlywheel בכל קריאת לוג"
+        },
+        {
+          "id": "c",
+          "text": "שינוי שם המשתנה של המתזמן"
+        },
+        {
+          "id": "a",
+          "text": "הקריאה trainingFlywheel.logTelemetry() ב־logTelemetry של RobotContainer"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.subsystems.mechanism-vs-code",
+      "topicId": "robot.subsystems",
+      "topicTitle": "חיבור תת־מערכת",
+      "revision": 1,
+      "prompt": "איך הייתם מתארים את TrainingFlywheel בפרק?",
+      "explanation": "המנגנון הוא החלק הפיזי. תת־המערכת היא הקוד שמפעיל אותו ומפרסם את מדידותיו.",
+      "options": [
+        {
+          "id": "c",
+          "text": "קובץ לוג שמתאר את ציר המנוע"
+        },
+        {
+          "id": "a",
+          "text": "תת־מערכת תוכנה שמנהלת את גלגל התנופה"
+        },
+        {
+          "id": "b",
+          "text": "גלגל התנופה המתכתי עצמו"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.subsystems.base-configuration",
+      "topicId": "robot.subsystems",
+      "topicTitle": "חיבור תת־מערכת",
+      "revision": 1,
+      "prompt": "מה עושה הקריאה super(TrainingFlywheel.createConfiguration()) בבנאי?",
+      "explanation": "התצורה קובעת איך הבסיס יכין את תת־המערכת. פקודות ומדידות מגיעות בהמשך.",
+      "options": [
+        {
+          "id": "a",
+          "text": "מעבירה למחלקת הבסיס את התצורה של המנגנון"
+        },
+        {
+          "id": "b",
+          "text": "קוראת ל־logTelemetry בפעם הראשונה"
+        },
+        {
+          "id": "c",
+          "text": "שולחת מיד יעד מהירות לגלגל"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.subsystems.inputs-before-enable",
+      "topicId": "robot.subsystems",
+      "topicTitle": "חיבור תת־מערכת",
+      "revision": 1,
+      "prompt": "ענף Inputs מופיע בסימולציה אבל המהירות אפס לפני שהמנגנון מופעל. מה זה אומר?",
+      "explanation": "קריאת מדידה באפס עדיין תוצאה תקינה. הופעת הנתון מראה שהפרסום מחובר.",
+      "options": [
+        {
+          "id": "b",
+          "text": "חייבים להוסיף שוב את יצירת תת־המערכת"
+        },
+        {
+          "id": "c",
+          "text": "לוגי Inputs צריכים להיות נסתרים כשהמהירות נמוכה"
+        },
+        {
+          "id": "a",
+          "text": "הלוגים זמינים, והמנגנון כרגע במנוחה"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "lessonId": "java.conditions",
+  "questions": [
+    {
+      "id": "java.conditions.first-match",
+      "topicId": "java.conditions",
+      "topicTitle": "תנאים",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה יודפס כאשר level הוא 12?",
+      "explanation": "התנאי הראשון כבר מתקיים. Java מדלגת על שאר הענפים באותה שרשרת if ו־else if.",
+      "code": {
+        "language": "java",
+        "text": "int level = 12;\nif (level >= 5) {\n    System.out.println(\"Ready\");\n} else if (level >= 10) {\n    System.out.println(\"Advanced\");\n}"
+      },
+      "options": [
+        {
+          "id": "c",
+          "text": "Ready ואז Advanced"
+        },
+        {
+          "id": "a",
+          "text": "Ready"
+        },
+        {
+          "id": "b",
+          "text": "Advanced"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.conditions.inclusive-boundary",
+      "topicId": "java.conditions",
+      "topicTitle": "תנאים",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "הודעה צריכה להופיע רק כשהמערכת מוכנה ויש לפחות 3 פריטים. איזה תנאי מתאים?",
+      "explanation": "&& דורש ששני התנאים יתקיימו, ו־>= כולל גם את המקרה שבו יש בדיוק 3 פריטים.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ready && items >= 3"
+        },
+        {
+          "id": "b",
+          "text": "ready || items >= 3"
+        },
+        {
+          "id": "c",
+          "text": "ready && items > 3"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.conditions.negation",
+      "topicId": "java.conditions",
+      "topicTitle": "תנאים",
+      "revision": 1,
+      "prompt": "כאשר blocked הוא false, איזה ערך יש לביטוי !blocked?",
+      "explanation": "הסימן ! הופך ערך בוליאני. לכן false הופך ל־true.",
+      "options": [
+        {
+          "id": "b",
+          "text": "false"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "a",
+          "text": "true"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.conditions.otherwise",
+      "topicId": "java.conditions",
+      "topicTitle": "תנאים",
+      "revision": 1,
+      "prompt": "מה יודפס בקטע הזה?",
+      "explanation": "2 אינו גדול ממש מ־2, ולכן התנאי שקרי וענף else רץ.",
+      "code": {
+        "language": "java",
+        "text": "int items = 2;\nif (items > 2) {\n    System.out.println(\"Go\");\n} else {\n    System.out.println(\"Wait\");\n}"
+      },
+      "options": [
+        {
+          "id": "c",
+          "text": "שום דבר"
+        },
+        {
+          "id": "a",
+          "text": "Wait"
+        },
+        {
+          "id": "b",
+          "text": "Go"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.conditions.alternative-rule",
+      "topicId": "java.conditions",
+      "topicTitle": "תנאים",
+      "revision": 1,
+      "prompt": "צריך להדליק חיווי אם אחד משני הכפתורים לחוץ, וגם אם שניהם לחוצים. איזה תנאי מתאים?",
+      "explanation": "הפעולה || מחזירה true אם לפחות אחד התנאים מתקיים.",
+      "options": [
+        {
+          "id": "a",
+          "text": "left || right"
+        },
+        {
+          "id": "b",
+          "text": "left && right"
+        },
+        {
+          "id": "c",
+          "text": "!left && !right"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

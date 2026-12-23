@@ -1,0 +1,122 @@
+{
+  "lessonId": "java.encapsulation",
+  "questions": [
+    {
+      "id": "java.encapsulation.guarded-setter",
+      "topicId": "java.encapsulation",
+      "topicTitle": "הרשאות וכימוס",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "המהירות חייבת להיות בין 0 ל־1. איזה שינוי מבטיח שקוד מחוץ למחלקה יעבור את בדיקת הטווח?",
+      "explanation": "כל עוד השדה ציבורי, הקוד הקורא יכול לדלג על הבדיקה ולכתוב ישירות. כימוס מרכז את הבדיקה בתוך המחלקה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "להשאיר את השדה public ולבדוק רק בבנאי"
+        },
+        {
+          "id": "a",
+          "text": "להגדיר שדה private ומתודת עדכון שבודקת את הערך"
+        },
+        {
+          "id": "b",
+          "text": "להשאיר את השדה public ולהוסיף מתודה עם בדיקה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.encapsulation.getter-access",
+      "topicId": "java.encapsulation",
+      "topicTitle": "הרשאות וכימוס",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "השדה speed מוגדר private והמתודה getSpeed מוגדרת public. מה יכול קוד במחלקה אחרת לעשות?",
+      "explanation": "private מגביל גישה לשדה עצמו. המחלקה יכולה לאפשר קריאה מבוקרת דרך מתודה ציבורית.",
+      "options": [
+        {
+          "id": "a",
+          "text": "לקרוא את הערך דרך getSpeed()"
+        },
+        {
+          "id": "b",
+          "text": "לכתוב לשדה speed ישירות"
+        },
+        {
+          "id": "c",
+          "text": "לקרוא את speed ישירות בלי מתודה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.encapsulation.reject-unchanged",
+      "topicId": "java.encapsulation",
+      "topicTitle": "הרשאות וכימוס",
+      "revision": 1,
+      "prompt": "מתודת עדכון דוחה ערך מחוץ לטווח לפני ההשמה. מה יקרה אחרי שהמהירות הייתה 0.4 וביקשנו 2?",
+      "explanation": "דחייה לפני ההשמה משאירה את הערך הקודם. הצמדה לקצה הטווח היא התנהגות אחרת.",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.4 יישאר הערך האחרון"
+        },
+        {
+          "id": "b",
+          "text": "הערך תמיד יהפוך ל־1"
+        },
+        {
+          "id": "c",
+          "text": "הערך יהפוך ל־2 ואז ישתנה מאוחר יותר"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.encapsulation.narrow-interface",
+      "topicId": "java.encapsulation",
+      "topicTitle": "הרשאות וכימוס",
+      "revision": 1,
+      "prompt": "קוד חיצוני צריך רק לקרוא את המהירות. מה מספיק לחשוף?",
+      "explanation": "אפשר לחשוף רק את הפעולות הנדרשות ולשמור שליטה בשינויים בתוך המחלקה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "גם מתודת שינוי ציבורית וגם שדה ציבורי"
+        },
+        {
+          "id": "c",
+          "text": "את כל שדות המחלקה"
+        },
+        {
+          "id": "a",
+          "text": "מתודת קריאה ציבורית"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.encapsulation.internal-access",
+      "topicId": "java.encapsulation",
+      "topicTitle": "הרשאות וכימוס",
+      "revision": 1,
+      "prompt": "האם מתודה בתוך Motor יכולה לעדכן שדה private של המנוע שעליו היא פועלת?",
+      "explanation": "private מגביל גישה מחוץ למחלקה. הקוד של המחלקה עצמה אחראי על העדכון.",
+      "options": [
+        {
+          "id": "c",
+          "text": "רק אם קוד חיצוני מעביר לה את השדה קודם"
+        },
+        {
+          "id": "a",
+          "text": "כן, המתודה מוגדרת באותה מחלקה"
+        },
+        {
+          "id": "b",
+          "text": "לא, private אוסר גישה גם מתוך המחלקה"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "lessonId": "java.objects-and-fields",
+  "questions": [
+    {
+      "id": "java.objects-and-fields.separate-instances",
+      "topicId": "java.objects-and-fields",
+      "topicTitle": "מחלקות, אובייקטים ושדות",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "במחלקה Counter הוגדר השדה int count = 0. מה יודפס בקטע?",
+      "explanation": "כל קריאה ל־new יוצרת אובייקט נפרד. ההשמה משנה את השדה באובייקט שאליו first מצביע.",
+      "code": {
+        "language": "java",
+        "text": "Counter first = new Counter();\nCounter second = new Counter();\nfirst.count = 4;\nSystem.out.println(second.count);"
+      },
+      "options": [
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "יש שגיאה כי לשני האובייקטים יש שדה עם אותו שם"
+        },
+        {
+          "id": "a",
+          "text": "0"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.objects-and-fields.receiver-field",
+      "topicId": "java.objects-and-fields",
+      "topicTitle": "מחלקות, אובייקטים ושדות",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "יש שני מופעים בשם left ו־right, ולכל אחד שדה speed. איך מעדכנים את המהירות של right בלבד?",
+      "explanation": "הביטוי לפני הנקודה קובע באיזה מופע ניגשים לשדה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "speed = 6;"
+        },
+        {
+          "id": "a",
+          "text": "right.speed = 6;"
+        },
+        {
+          "id": "b",
+          "text": "left.speed = 6;"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.objects-and-fields.class-and-object",
+      "topicId": "java.objects-and-fields",
+      "topicTitle": "מחלקות, אובייקטים ושדות",
+      "revision": 1,
+      "prompt": "מה ההבדל בין Counter לבין new Counter()?",
+      "explanation": "המחלקה מגדירה שדות והתנהגות. new יוצר אובייקט ממשי מהמחלקה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Counter הוא טיפוס, ו־new Counter() יוצר מופע שלו"
+        },
+        {
+          "id": "b",
+          "text": "שניהם מציינים את אותו מופע שנוצר פעם אחת"
+        },
+        {
+          "id": "c",
+          "text": "Counter הוא הערך השמור בשדה count"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.objects-and-fields.dot-access",
+      "topicId": "java.objects-and-fields",
+      "topicTitle": "מחלקות, אובייקטים ושדות",
+      "revision": 1,
+      "prompt": "איזה ביטוי קורא את השדה count של המופע second?",
+      "explanation": "בגישה לשדה של מופע, שם המופע מופיע לפני הנקודה ושם השדה אחריה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Counter.count"
+        },
+        {
+          "id": "c",
+          "text": "count.second"
+        },
+        {
+          "id": "a",
+          "text": "second.count"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.objects-and-fields.same-instance",
+      "topicId": "java.objects-and-fields",
+      "topicTitle": "מחלקות, אובייקטים ושדות",
+      "revision": 1,
+      "prompt": "כתבנו first.count = 4 ואז first.count = 6. מה קורה במופע first?",
+      "explanation": "שתי ההשמות מגיעות לאותו שדה באותו מופע. הערך השני מחליף את הראשון.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Java יוצרת מופע חדש אחרי ההשמה השנייה"
+        },
+        {
+          "id": "a",
+          "text": "השדה count מחזיק עכשיו 6"
+        },
+        {
+          "id": "b",
+          "text": "השדה count מחזיק עכשיו 10"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

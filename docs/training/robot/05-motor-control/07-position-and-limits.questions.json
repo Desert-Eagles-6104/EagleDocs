@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.position-limits",
+  "questions": [
+    {
+      "id": "robot.position-limits.homing-signal",
+      "topicId": "robot.position-limits",
+      "topicTitle": "בקרת מיקום ואיפוס מנגנון",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "פקודת האיפוס מבוטלת לפני שהשער נגע בחיישן הייחוס. מה נכון לגבי האפס החדש?",
+      "explanation": "רק זיהוי נקודת ייחוס מספק בסיס לאיפוס המדידה. הפסקה מוקדמת לא מוכיחה שהשער הגיע אליה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "קובעים את יעד המיקום הבא כאפס"
+        },
+        {
+          "id": "a",
+          "text": "לא מכריזים על אפס חדש כי נקודת הייחוס טרם זוהתה"
+        },
+        {
+          "id": "b",
+          "text": "קובעים את מקום העצירה כאפס בכל ביטול"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.position-limits.mechanism-units",
+      "topicId": "robot.position-limits",
+      "topicTitle": "בקרת מיקום ואיפוס מנגנון",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "בתצורת השער סף תוכנה הוגדר בסיבובי מנגנון. עם איזו מדידה משווים אותו?",
+      "explanation": "הסף והמדידה צריכים לתאר אותו ציר ואת אותן יחידות. מיקום השער הוא הערך שעליו הוגדרה המגבלה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "מיקום השער אחרי התמסורת ביחס לאפס שנקבע"
+        },
+        {
+          "id": "b",
+          "text": "סיבובי ציר המנוע לפני התמסורת"
+        },
+        {
+          "id": "c",
+          "text": "מהירות השער בסיבובים לשנייה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.position-limits.home-before-target",
+      "topicId": "robot.position-limits",
+      "topicTitle": "בקרת מיקום ואיפוס מנגנון",
+      "revision": 1,
+      "prompt": "למה צריך למצוא נקודת ייחוס לפני החזקת שער ביעד מיקום שנמדד מן האפס?",
+      "explanation": "האפס קובע מאיפה סופרים. יעד מספרי בלבד חסר את הקשר הפיזי הזה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "כדי שהמספר המבוקש יתאר זווית פיזית מוכרת"
+        },
+        {
+          "id": "b",
+          "text": "כדי לבטל את הצורך בחיישן מיקום במהלך ההחזקה"
+        },
+        {
+          "id": "c",
+          "text": "כדי שאפשר יהיה להחליף את סוג המנגנון ל־LINEAR"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.position-limits.move-away",
+      "topicId": "robot.position-limits",
+      "topicTitle": "בקרת מיקום ואיפוס מנגנון",
+      "revision": 1,
+      "prompt": "הגעתם לסף המיקום העליון. איזו תנועה אמורה מגבלת תוכנה תקינה להתיר?",
+      "explanation": "המגבלה חוסמת תנועה שמעמיקה את החריגה ועדיין מאפשרת לצאת ממנה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "תנועה נוספת מעבר לסף באותו כיוון"
+        },
+        {
+          "id": "c",
+          "text": "רק תנועה שנמדדת בציר המנוע במקום בציר השער"
+        },
+        {
+          "id": "a",
+          "text": "תנועה מהקצה בחזרה אל תוך הטווח"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.position-limits.compare-at-boundary",
+      "topicId": "robot.position-limits",
+      "topicTitle": "בקרת מיקום ואיפוס מנגנון",
+      "revision": 1,
+      "prompt": "כדי לאבחן אם עצירה התרחשה בגלל מגבלה ולא בגלל סיום רגיל של הפקודה, מה בודקים יחד?",
+      "explanation": "השוואה בין המדידה לסף ובדיקת הבקשה או הפלט מראות אם ואיפה המגבלה התערבה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "רק מיקום היעד בלי קריאת חיישן"
+        },
+        {
+          "id": "a",
+          "text": "מדידת מיקום, הסף ומצב הפקודה או הפלט"
+        },
+        {
+          "id": "b",
+          "text": "רק שם הפקודה ב־Java"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

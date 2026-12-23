@@ -51,6 +51,75 @@
       ],
       "correctOption": "initialize",
       "explanation": "initialize נקראת בכל התחלה שאושרה. הבנאי כבר רץ ביצירת המופע, ו־execute עשויה לרוץ במחזורים רבים."
+    },
+    {
+      "id": "robot.roller-commands.continuous-request",
+      "topicId": "robot.commands",
+      "topicTitle": "פקודות ברובוט",
+      "revision": 1,
+      "prompt": "איזו מתודה מתאימה לפעולה שהפקודה צריכה לבקש שוב בכל מחזור שבו היא פעילה?",
+      "explanation": "execute נקראת לאורך הפעולה. initialize נקראת בתחילת ריצה, ו־isFinished קובעת אם לסיים.",
+      "options": [
+        {
+          "id": "c",
+          "text": "isFinished()"
+        },
+        {
+          "id": "a",
+          "text": "execute()"
+        },
+        {
+          "id": "b",
+          "text": "initialize()"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.roller-commands.time-finish",
+      "topicId": "robot.commands",
+      "topicTitle": "פקודות ברובוט",
+      "revision": 1,
+      "prompt": "פקודה צריכה לאסוף למשך שנייה ואז לסיים באופן טבעי. איפה בודקים אם הזמן עבר?",
+      "explanation": "isFinished מחזירה למתזמן האם הגיע זמן הסיום. end נקראת אחרי שהפקודה כבר יוצאת מפעולה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "isFinished()"
+        },
+        {
+          "id": "b",
+          "text": "בבנאי של תת־המערכת"
+        },
+        {
+          "id": "c",
+          "text": "רק ב־end()"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.roller-commands.current-supplier",
+      "topicId": "robot.commands",
+      "topicTitle": "פקודות ברובוט",
+      "revision": 1,
+      "prompt": "ירד ערך הבקשה שה־supplier מחזיר בזמן שהפקודה פעילה. מה יקרה אם execute קוראת לו בכל מחזור?",
+      "explanation": "קריאה חוזרת ל־supplier מאפשרת לחשב או לקרוא ערך עדכני במקום להשתמש בעותק קבוע.",
+      "options": [
+        {
+          "id": "b",
+          "text": "הערך מהבנאי יישאר קבוע עד יצירת המנוע מחדש"
+        },
+        {
+          "id": "c",
+          "text": "המתזמן יסיים את הפקודה רק כי הערך השתנה"
+        },
+        {
+          "id": "a",
+          "text": "הפקודה תשתמש בערך החדש במחזור הבא"
+        }
+      ],
+      "correctOption": "a"
     }
   ]
 }

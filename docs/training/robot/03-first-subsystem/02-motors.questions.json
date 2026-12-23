@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.motor-output",
+  "questions": [
+    {
+      "id": "robot.motor-output.output-vs-speed",
+      "topicId": "robot.motor-output",
+      "topicTitle": "הפעלת מנוע",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה משמעות 0.15 בקריאה trainingFlywheel.setPercentOutput(0.15, false)?",
+      "explanation": "המתודה מקבלת פלט יחסי. את מהירות הסיבוב בפועל מודדים בנפרד.",
+      "options": [
+        {
+          "id": "c",
+          "text": "מדידה של 0.15 וולט"
+        },
+        {
+          "id": "a",
+          "text": "בקשה ל־15% פלט"
+        },
+        {
+          "id": "b",
+          "text": "יעד מהירות של 0.15 סיבובים לשנייה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.motor-output.coast-decay",
+      "topicId": "robot.motor-output",
+      "topicTitle": "הפעלת מנוע",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "אחרי ביטול הפלט במודל Coast המהירות לא ירדה מיד לאפס. מה מסביר את זה?",
+      "explanation": "ביטול בקשת ההנעה אינו מוחק מיד את התנועה שכבר קיימת. ב־Coast הגלגל יכול להמשיך ולהאט.",
+      "options": [
+        {
+          "id": "a",
+          "text": "גלגל התנופה עדיין מסתובב ומאט בהדרגה"
+        },
+        {
+          "id": "b",
+          "text": "המתודה setPercentOutput מגדירה יעד מהירות חיובי"
+        },
+        {
+          "id": "c",
+          "text": "המדידה חייבת להישאר קבועה בכל מצב Coast"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.motor-output.negative-output",
+      "topicId": "robot.motor-output",
+      "topicTitle": "הפעלת מנוע",
+      "revision": 1,
+      "prompt": "מה ההבדל בין בקשת פלט 0.15 לבקשה ‎-0.15 בתצורה זהה?",
+      "explanation": "בדוגמת הפלט היחסי, גודל הערך קובע את גודל הבקשה והסימן את הכיוון.",
+      "options": [
+        {
+          "id": "b",
+          "text": "הערך השלילי מציין שהמנוע כבוי"
+        },
+        {
+          "id": "c",
+          "text": "הערך השלילי נהפך אוטומטית ליעד מיקום"
+        },
+        {
+          "id": "a",
+          "text": "אותו גודל פלט מבוקש, בכיוונים הפוכים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.motor-output.software-limits",
+      "topicId": "robot.motor-output",
+      "topicTitle": "הפעלת מנוע",
+      "revision": 1,
+      "prompt": "מה משמעות false בפרמטר השני של setPercentOutput בתרגיל?",
+      "explanation": "השיעור משתמש ב־false כדי לא לבקש עקיפה של מגבלות התוכנה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "למנוע עדכון לוגים כל עוד המנוע פועל"
+        },
+        {
+          "id": "a",
+          "text": "להשאיר את מגבלות התוכנה בתוקף"
+        },
+        {
+          "id": "b",
+          "text": "להפוך את כיוון הסיבוב"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.motor-output.read-speed",
+      "topicId": "robot.motor-output",
+      "topicTitle": "הפעלת מנוע",
+      "revision": 1,
+      "prompt": "המתח עלה בגרף והמהירות עדיין נמוכה בתחילת ההפעלה. מהו הסבר אפשרי?",
+      "explanation": "פלט ההנעה גורם לתאוצה. הגרף של המהירות מאפשר לראות כיצד המנגנון מגיב לאורך הזמן.",
+      "options": [
+        {
+          "id": "a",
+          "text": "הגלגל צריך זמן להאיץ בעקבות הפלט"
+        },
+        {
+          "id": "b",
+          "text": "מתח ומהירות חייבים לעלות מיד באותה יחידה"
+        },
+        {
+          "id": "c",
+          "text": "אם מתח מופיע, קו המהירות מיותר"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

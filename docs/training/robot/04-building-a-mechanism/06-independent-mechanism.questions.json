@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.mechanism-project",
+  "questions": [
+    {
+      "id": "robot.mechanism-project.prove-cancel",
+      "topicId": "robot.mechanism-project",
+      "topicTitle": "בניית מנגנון עצמאי",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "בונים את TrainingFeeder. איך בודקים שהפסקה של מנה לפני הסיום אכן מכבה את ההנעה?",
+      "explanation": "השלמה רגילה וביטול באמצע הם שני תרחישים. בדיקת הביטול צריכה להראות גם שהפקודה הסתיימה וגם שפלט ההנעה פסק.",
+      "options": [
+        {
+          "id": "b",
+          "text": "מחכים שהמנה תיגמר בדרך הרגילה בלבד"
+        },
+        {
+          "id": "c",
+          "text": "משנים את שם הכרטיס כך שיהיה כתוב עליו עצירה"
+        },
+        {
+          "id": "a",
+          "text": "מבטלים בזמן הריצה ומשווים את מצב הפקודה לפלט המנוע שנרשם"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.mechanism-project.inspect-before-tuning",
+      "topicId": "robot.mechanism-project",
+      "topicTitle": "בניית מנגנון עצמאי",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "פקודת ההזנה נראית פעילה, אבל הערכים בגרף אינם משתנים. מה בודקים לפני שינוי ערכי הפלט?",
+      "explanation": "בדיקה של המופע והלוגים עוזרת לאתר אם התקלה בחיבור, בתצפית או בהפעלה לפני שמשנים את ההתנהגות.",
+      "options": [
+        {
+          "id": "c",
+          "text": "משנים במקביל את זמני ההפעלה ואת כל הלוגים"
+        },
+        {
+          "id": "a",
+          "text": "שהבדיקה קוראת למופע הנכון ושהגרף מחובר למדידה של ההרצה הנוכחית"
+        },
+        {
+          "id": "b",
+          "text": "מעלים מיד את כל בקשות הפלט"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.mechanism-project.reuse-capabilities",
+      "topicId": "robot.mechanism-project",
+      "topicTitle": "בניית מנגנון עצמאי",
+      "revision": 1,
+      "prompt": "לפני שמוסיפים שיטת מדידה חדשה למסוע, מה כדאי לבדוק?",
+      "explanation": "השיעור מבקש להשתמש ביכולות הקיימות כאשר הן מתאימות, ואז להוסיף רק מה שחסר.",
+      "options": [
+        {
+          "id": "a",
+          "text": "אם מחלקת הבסיס של DELib כבר מספקת את המדידה הנדרשת"
+        },
+        {
+          "id": "b",
+          "text": "אם קיימת פקודה נוספת עם שם דומה"
+        },
+        {
+          "id": "c",
+          "text": "אם אפשר לוותר על המדידה בזמן הבדיקה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.mechanism-project.debug-in-stages",
+      "topicId": "robot.mechanism-project",
+      "topicTitle": "בניית מנגנון עצמאי",
+      "revision": 1,
+      "prompt": "למה מתחילים בבדיקת נתוני המסוע לפני שילוב הפקודות לרצף?",
+      "explanation": "בדיקה מדורגת עוזרת לזהות באיזו שכבה הופיעה התקלה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "פקודה מורכבת יכולה להחליף חיבור חיישן חסר"
+        },
+        {
+          "id": "c",
+          "text": "רצף פקודות לא יכול לפעול אם קוראים לוגים"
+        },
+        {
+          "id": "a",
+          "text": "אפשר לבדוק את החיבור והמדידה לפני הוספת מקור תקלה נוסף"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.mechanism-project.verify-handoff",
+      "topicId": "robot.mechanism-project",
+      "topicTitle": "בניית מנגנון עצמאי",
+      "revision": 1,
+      "prompt": "מה יעזור לחבר צוות אחר לבדוק את המנגנון שכתבתם?",
+      "explanation": "מסירה שניתנת לשחזור כוללת איך בודקים ומה צריך לראות בהרצה תקינה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "רשימת שמות קבצים בלי להסביר מה מפעילים"
+        },
+        {
+          "id": "a",
+          "text": "דרך ברורה להריץ, תרחיש בדיקה ותוצאות צפויות"
+        },
+        {
+          "id": "b",
+          "text": "הודעה כללית שהקוד עובד"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

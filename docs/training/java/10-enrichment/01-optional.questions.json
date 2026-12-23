@@ -1,0 +1,124 @@
+{
+  "lessonId": "java.optional",
+  "questions": [
+    {
+      "id": "java.optional.fallback",
+      "topicId": "java.optional",
+      "topicTitle": "ערך שעשוי להיות חסר",
+      "revision": 1,
+      "prompt": "מה הערך של label בקטע הבא?",
+      "explanation": "orElse מחזירה את הערך שבתוך ה־Optional כאשר יש כזה, ובמקרה ריק היא מחזירה את ברירת המחדל.",
+      "code": {
+        "language": "java",
+        "text": "Optional<String> target = Optional.empty();\nString label = target.orElse(\"No target\");"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "No target"
+        },
+        {
+          "id": "b",
+          "text": "מחרוזת ריקה"
+        },
+        {
+          "id": "c",
+          "text": "Optional.empty"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.optional.existing-value",
+      "topicId": "java.optional",
+      "topicTitle": "ערך שעשוי להיות חסר",
+      "revision": 1,
+      "prompt": "אם נמצא הערך Cone, מה יחזיר target.orElse(\"No target\")?",
+      "explanation": "ברירת המחדל משמשת רק בהיעדר ערך. כאשר נמצא Cone, זה הטקסט שהקריאה מחזירה.",
+      "options": [
+        {
+          "id": "b",
+          "text": "No target"
+        },
+        {
+          "id": "c",
+          "text": "שני הטקסטים אחד אחרי השני"
+        },
+        {
+          "id": "a",
+          "text": "Cone"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.optional.absent-result",
+      "topicId": "java.optional",
+      "topicTitle": "ערך שעשוי להיות חסר",
+      "revision": 1,
+      "prompt": "איך מייצגים שלא נמצא יעד כשסוג ההחזרה הוא Optional<String>?",
+      "explanation": "Optional.empty מייצג היעדר ערך. מחרוזת ברירת מחדל היא ערך תקין בתוך Optional.",
+      "options": [
+        {
+          "id": "b",
+          "text": "Optional.of(\"No target\")"
+        },
+        {
+          "id": "c",
+          "text": "\"No target\""
+        },
+        {
+          "id": "a",
+          "text": "Optional.empty()"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.optional.present-action",
+      "topicId": "java.optional",
+      "topicTitle": "ערך שעשוי להיות חסר",
+      "revision": 1,
+      "prompt": "רוצים להדפיס רק כשנמצא יעד. איזה שימוש מתאים?",
+      "explanation": "ifPresent מפעילה את הפעולה רק כאשר יש ערך.",
+      "options": [
+        {
+          "id": "c",
+          "text": "הדפסת Optional מבלי לבדוק"
+        },
+        {
+          "id": "a",
+          "text": "ifPresent עם פעולת הדפסה"
+        },
+        {
+          "id": "b",
+          "text": "orElse עם טקסט ריק ואז הדפסה תמיד"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.optional.wrapper-type",
+      "topicId": "java.optional",
+      "topicTitle": "ערך שעשוי להיות חסר",
+      "revision": 1,
+      "prompt": "ב־Optional<String> מה מתאר String?",
+      "explanation": "הפרמטר הגנרי מתאר מה יכול להישמר אם הערך קיים.",
+      "options": [
+        {
+          "id": "a",
+          "text": "את הטיפוס של הערך שעשוי להיות בתוך Optional"
+        },
+        {
+          "id": "b",
+          "text": "את המשתנה שחייב להיות קיים בכל מקרה"
+        },
+        {
+          "id": "c",
+          "text": "את סוג ההודעה כשאין ערך"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

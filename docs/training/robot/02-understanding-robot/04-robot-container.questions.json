@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.robot-container",
+  "questions": [
+    {
+      "id": "robot.robot-container.same-container",
+      "topicId": "robot.robot-container",
+      "topicTitle": "RobotContainer וטלמטריה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "שני חלקים של הקוד קוראים ל־RobotContainer.getInstance() באותה הרצה. מה הם מקבלים?",
+      "explanation": "בקריאה הראשונה נוצר המופע ונשמר. קריאות מאוחרות מחזירות את אותו מופע.",
+      "options": [
+        {
+          "id": "c",
+          "text": "בקר מנוע חדש בכל קריאה"
+        },
+        {
+          "id": "a",
+          "text": "גישה לאותו אובייקט RobotContainer"
+        },
+        {
+          "id": "b",
+          "text": "שני אובייקטים נפרדים עם אותם שדות"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-container.recorded-telemetry",
+      "topicId": "robot.robot-container",
+      "topicTitle": "RobotContainer וטלמטריה",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "קיבלתם קובץ wpilog שנשמר בסימולציה של אתמול. מה צריך כדי לבחון בו תנועה בזמן מסוים?",
+      "explanation": "קובץ הלוג מכיל סדרות מדידה מההרצה הקודמת. אפשר לעיין בהן בלי שהסימולציה עדיין פועלת.",
+      "options": [
+        {
+          "id": "a",
+          "text": "לפתוח את קובץ הלוג ב־AdvantageScope ולהשתמש בציר הזמן"
+        },
+        {
+          "id": "b",
+          "text": "להפעיל את הרובוט מחדש כדי לשחזר את המדידות בקובץ"
+        },
+        {
+          "id": "c",
+          "text": "לשנות קבוע קוד כדי לאפשר פתיחת לוג ישן"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-container.container-vs-robot",
+      "topicId": "robot.robot-container",
+      "topicTitle": "RobotContainer וטלמטריה",
+      "revision": 1,
+      "prompt": "מה התפקיד של RobotContainer ביחס לתתי־המערכות?",
+      "explanation": "ה־container מחזיק את המופעים והחיבורים. Robot קוראת לפעולות הדרושות במחזור החיים שלה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "להחליף את Robot בכל מצבי ההפעלה"
+        },
+        {
+          "id": "a",
+          "text": "ליצור ולחבר את המופעים ותשתיות הרובוט"
+        },
+        {
+          "id": "b",
+          "text": "להריץ בעצמו את נקודת הכניסה של Java"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-container.telemetry-route",
+      "topicId": "robot.robot-container",
+      "topicTitle": "RobotContainer וטלמטריה",
+      "revision": 1,
+      "prompt": "למה קוראים מתוך logTelemetry למתודת הפרסום של תת־מערכת מסוימת?",
+      "explanation": "פרסום טלמטריה הוא קריאה מפורשת לקוד שיודע אילו מדידות לרשום.",
+      "options": [
+        {
+          "id": "a",
+          "text": "כדי לחשוף את הנתונים שלה בכוונה כחלק מהלוגים"
+        },
+        {
+          "id": "b",
+          "text": "כדי להפעיל את המנוע בלי פקודה"
+        },
+        {
+          "id": "c",
+          "text": "כדי לבחור באופן אוטומטי את קובץ הלוג מהדיסק"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-container.live-versus-recorded",
+      "topicId": "robot.robot-container",
+      "topicTitle": "RobotContainer וטלמטריה",
+      "revision": 1,
+      "prompt": "צריך להשוות נתון בזמן שהסימולציה פועלת. במה שונה עבודה זו מפתיחת קובץ לוג?",
+      "explanation": "חיבור חי מציג נתונים שנשלחים עכשיו. קובץ לוג מציג נתונים שכבר נשמרו.",
+      "options": [
+        {
+          "id": "b",
+          "text": "קובץ מוקלט מקבל אוטומטית את נתוני ההרצה החדשה"
+        },
+        {
+          "id": "c",
+          "text": "חיבור חי מציג רק נתונים מהפעלה קודמת"
+        },
+        {
+          "id": "a",
+          "text": "מתחברים להרצה הנוכחית ורואים נתונים מתעדכנים"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

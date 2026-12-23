@@ -1,0 +1,122 @@
+{
+  "lessonId": "java.inheritance",
+  "questions": [
+    {
+      "id": "java.inheritance.constructor-super",
+      "topicId": "java.inheritance",
+      "topicTitle": "הורשה ב־Java",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "המחלקה הבת יורשת ממחלקה שהבנאי היחיד שלה מקבל String. מה נדרש בבנאי הבת?",
+      "explanation": "super מעבירה את הנתון לבנאי מחלקת הבסיס כחלק מבניית אותו אובייקט.",
+      "options": [
+        {
+          "id": "a",
+          "text": "לקרוא ל־super עם ערך String מתאים"
+        },
+        {
+          "id": "b",
+          "text": "לקרוא ל־this כדי ליצור אובייקט בסיס נפרד"
+        },
+        {
+          "id": "c",
+          "text": "להכריז שוב על כל שדות מחלקת הבסיס"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.inheritance.private-member",
+      "topicId": "java.inheritance",
+      "topicTitle": "הורשה ב־Java",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "שדה הוגדר private במחלקת הבסיס. איך מחלקה יורשת יכולה לקרוא אותו כשהבסיס מספק מתודה ציבורית מתאימה?",
+      "explanation": "שדה private אינו נגיש ישירות מקוד המחלקה היורשת. המתודה הציבורית היא דרך הגישה שהבסיס חשף.",
+      "options": [
+        {
+          "id": "b",
+          "text": "לגשת לשדה דרך super בכל מקרה"
+        },
+        {
+          "id": "c",
+          "text": "לגשת לשדה דרך this כי המחלקה יורשת"
+        },
+        {
+          "id": "a",
+          "text": "לקרוא למתודה הציבורית של הבסיס"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.inheritance.inheritance-test",
+      "topicId": "java.inheritance",
+      "topicTitle": "הורשה ב־Java",
+      "revision": 1,
+      "prompt": "איזו דוגמה מתאימה לקשר הורשה?",
+      "explanation": "הורשה מתאימה לקשר של סוג כללי וסוג מסוים. כשהאחד מחזיק את האחר, הרכבה מתאימה יותר.",
+      "options": [
+        {
+          "id": "b",
+          "text": "מכונית מחזיקה מנוע"
+        },
+        {
+          "id": "c",
+          "text": "תיק מחזיק ספר"
+        },
+        {
+          "id": "a",
+          "text": "כלב הוא סוג של חיה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.inheritance.replace-behavior",
+      "topicId": "java.inheritance",
+      "topicTitle": "הורשה ב־Java",
+      "revision": 1,
+      "prompt": "מה צריך לשמור כדי לדרוס מתודה קיימת שמקבלת int?",
+      "explanation": "דריסה מחליפה מימוש של אותה פעולה. שינוי רשימת הפרמטרים יכול להגדיר פעולה אחרת.",
+      "options": [
+        {
+          "id": "c",
+          "text": "שם חדש בכל מימוש"
+        },
+        {
+          "id": "a",
+          "text": "חתימה תואמת למתודה הקיימת"
+        },
+        {
+          "id": "b",
+          "text": "רק שם זהה, אפילו עם מספר שונה של פרמטרים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.inheritance.call-parent-method",
+      "topicId": "java.inheritance",
+      "topicTitle": "הורשה ב־Java",
+      "revision": 1,
+      "prompt": "מחלקה בת רוצה להשתמש קודם במימוש ההורה ואז להוסיף התנהגות. מה מאפשר זאת?",
+      "explanation": "קריאה דרך super פונה במפורש למימוש של מחלקת הבסיס.",
+      "options": [
+        {
+          "id": "a",
+          "text": "קריאה ל־super.method() מתוך המימוש במחלקה הבת"
+        },
+        {
+          "id": "b",
+          "text": "יצירת מחלקת בסיס חדשה בכל קריאה"
+        },
+        {
+          "id": "c",
+          "text": "החלפת כל המתודות במחלקת הבסיס"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

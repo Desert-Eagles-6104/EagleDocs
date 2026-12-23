@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.controller-input",
+  "questions": [
+    {
+      "id": "robot.controller-input.hold-release",
+      "topicId": "robot.controller-input",
+      "topicTitle": "חיבור פקודה לכפתור",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "בתרגיל חיברנו את הפקודה לכפתור באמצעות whileTrue. מה קורה לפקודה פעילה כשמשחררים את הכפתור?",
+      "explanation": "whileTrue מתזמנת את הפקודה בתחילת הלחיצה ומבטלת אותה בשחרור. התנהגות שמתחלפת בכל לחיצה משתמשת בחיבור אחר.",
+      "options": [
+        {
+          "id": "a",
+          "text": "הפקודה מתבטלת"
+        },
+        {
+          "id": "b",
+          "text": "הפקודה ממשיכה עד הלחיצה הבאה"
+        },
+        {
+          "id": "c",
+          "text": "נוצר מופע חדש של המנוע"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.controller-input.supplier-read",
+      "topicId": "robot.controller-input",
+      "topicTitle": "חיבור פקודה לכפתור",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה נותן ה־DoubleSupplier לפקודת האחוזים בזמן הפעולה?",
+      "explanation": "ה־supplier הוא פעולה שמחזירה ערך לפי בקשה. הוא מפריד בין הדרך לבחור את הפלט לדרך לשלוח אותו.",
+      "options": [
+        {
+          "id": "b",
+          "text": "מדידת מהירות מהבקר בלי קריאת מדידה"
+        },
+        {
+          "id": "c",
+          "text": "הוראה להתחיל פעולה רק כשהכפתור משוחרר"
+        },
+        {
+          "id": "a",
+          "text": "ערך פלט בכל פעם שהפקודה קוראת לו"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.controller-input.toggle-release",
+      "topicId": "robot.controller-input",
+      "topicTitle": "חיבור פקודה לכפתור",
+      "revision": 1,
+      "prompt": "ב־toggleOnTrue לחצנו פעם אחת ושחררנו כשהפקודה עדיין פעילה. מה קורה בשחרור?",
+      "explanation": "המעבר במצב מתרחש בתחילת לחיצה. הלחיצה הבאה תוכל לבטל פקודה שעדיין פעילה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "השחרור מתזמן מופע חדש"
+        },
+        {
+          "id": "a",
+          "text": "השחרור לא משנה את מצב הפקודה"
+        },
+        {
+          "id": "b",
+          "text": "השחרור מבטל אותה כמו whileTrue"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.controller-input.sole-output",
+      "topicId": "robot.controller-input",
+      "topicTitle": "חיבור פקודה לכפתור",
+      "revision": 1,
+      "prompt": "למה מסירים את בקשת הפלט הישנה מ־teleopPeriodic כשמחברים כפתור?",
+      "explanation": "אם הקריאה הישנה נשארת, היא עדיין יכולה לבקש פלט במקביל לשליטת הפקודה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "כדי שהפקודה תהיה מקור ההפעלה של המנוע בניסוי"
+        },
+        {
+          "id": "b",
+          "text": "כדי שהמנוע לא יופיע יותר בלוגים"
+        },
+        {
+          "id": "c",
+          "text": "כדי לחסום את מתודת teleopPeriodic כולה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.controller-input.observe-release",
+      "topicId": "robot.controller-input",
+      "topicTitle": "חיבור פקודה לכפתור",
+      "revision": 1,
+      "prompt": "אחרי שחרור הכפתור קו בקשת הפלט ירד לאפס, והמהירות יורדת בהדרגה. מה ראינו?",
+      "explanation": "הגרף של בקשת הפלט מתאר את הבקרה. גרף המהירות מתאר את תגובת הגלגל.",
+      "options": [
+        {
+          "id": "b",
+          "text": "הכפתור לא התקבל כי המדידה לא התאפסה באותו רגע"
+        },
+        {
+          "id": "c",
+          "text": "הבקשה עדיין פעילה כי המהירות נותרה חיובית"
+        },
+        {
+          "id": "a",
+          "text": "הפקודה ביטלה את ההנעה כשהגלגל עדיין היה בתנועה"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

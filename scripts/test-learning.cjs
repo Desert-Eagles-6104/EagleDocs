@@ -21,8 +21,14 @@ function load(name) {
   return exports;
 }
 
-const { arrangeQuestions, evaluate, practice, practiceGroups } =
-  load("questions");
+const {
+  arrangeQuestions,
+  evaluate,
+  lessonQuestions,
+  practice,
+  practiceChapters,
+  practiceGroups,
+} = load("questions");
 const { checkpoint, learningProgress } = load("progress");
 const { reviewQueue, updateReview } = load("review");
 const { summarize } = load("knowledge");
@@ -30,7 +36,7 @@ const { transitionAccount } = load("accountState");
 const { rewards } = load("rewards");
 const { createPreview } = load("preview");
 const { githubPhotoUrl } = load("account");
-const root = path.join(__dirname, "..");
+const repository = path.join(__dirname, "..");
 const java = {
   source: "@site/docs/training/java/01-variables/index.mdx",
   permalink: "/variables/",
@@ -42,6 +48,24 @@ const robot = {
   permalink: "/commands/",
   title: "Commands",
 };
+// Keep these domain-test samples independent of new lessons in the site catalog.
+const temporaryDirectory = path.resolve(os.tmpdir());
+const root = fs.mkdtempSync(
+  path.join(temporaryDirectory, "eagledocs-fixtures-"),
+);
+test.after(() => {
+  if (path.dirname(root) === temporaryDirectory) {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+for (const { source } of [java, robot]) {
+  const relative = source
+    .replace(/^@site\//, "")
+    .replace(/\.mdx$/, ".questions.json");
+  const destination = path.join(root, relative);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(path.join(repository, relative), destination);
+}
 const {
   lessons: [lesson, advanced],
 } = discover(root, [java, robot]);
@@ -114,6 +138,43 @@ test("focused practice groups topics by course and combines matching lessons wit
     lesson.questions.length + 1,
   );
   assert.equal(groups.get("robot").has(first.topicId), false);
+  const anotherChapter = {
+    ...extraLesson,
+    chapter: { id: "other", title: "Other" },
+  };
+  const chapters = practiceChapters([
+    lesson,
+    advanced,
+    anotherChapter,
+    { ...lesson, questions: [] },
+  ]);
+  assert.deepEqual(
+    [...chapters.get("java").keys()],
+    [lesson.chapter.id, "other"],
+  );
+  assert.deepEqual(chapters.get("java").get(lesson.chapter.id).lessons, [
+    lesson,
+  ]);
+  assert.deepEqual(chapters.get("robot").get(advanced.chapter.id).lessons, [
+    advanced,
+  ]);
+});
+
+test("lesson quizzes include optional practice and reserve space for every checkpoint", () => {
+  assert.equal(
+    lessonQuestions(lesson.questions).length,
+    lesson.questions.length,
+  );
+  const extras = Array.from({ length: 12 }, (_, index) => ({
+    ...optional,
+    id: `extra.${index}`,
+  }));
+  const selected = lessonQuestions([...extras, first, second], () => 0);
+  assert.equal(selected.length, 10);
+  assert.deepEqual(
+    selected.filter((question) => question.checkpointVersion),
+    [first, second],
+  );
 });
 
 test("progress lists exclude setup, reference and overview pages", () => {
@@ -246,7 +307,7 @@ test("evaluates stable answer IDs, including after option reordering", () => {
       first.topicId,
       () => 0,
     ).length,
-    3,
+    lesson.questions.length,
   );
 });
 
@@ -321,7 +382,10 @@ test("review only draws from exposed lessons and bounds a backlog", () => {
     reviewQueue(questions, state, now)
       .map(({ id }) => id)
       .sort(),
-    [second.id, optional.id].sort(),
+    lesson.questions
+      .filter(({ id }) => id !== first.id)
+      .map(({ id }) => id)
+      .sort(),
   );
   assert.equal(reviewQueue(questions, state, wrong.nextReview)[0].id, first.id);
   assert.equal(

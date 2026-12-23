@@ -1,0 +1,126 @@
+{
+  "lessonId": "java.polymorphism",
+  "questions": [
+    {
+      "id": "java.polymorphism.dynamic-method",
+      "topicId": "java.polymorphism",
+      "topicTitle": "פולימורפיזם ב־Java",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "Animal מגדירה speak, ו־Dog דורסת אותה. מה קובע איזה מימוש ירוץ בקריאה הבאה?",
+      "explanation": "טיפוס המשתנה מאפשר לקומפיילר לבדוק שקיימת המתודה speak. המימוש נקבע לפי האובייקט בפועל.",
+      "code": {
+        "language": "java",
+        "text": "Animal pet = new Dog();\npet.speak();"
+      },
+      "options": [
+        {
+          "id": "b",
+          "text": "סוג המשתנה הוא Animal ולכן תמיד ירוץ המימוש של Animal"
+        },
+        {
+          "id": "c",
+          "text": "ירוצו שני המימושים לפי הסדר"
+        },
+        {
+          "id": "a",
+          "text": "האובייקט הוא Dog ולכן ירוץ המימוש של Dog"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.polymorphism.method-availability",
+      "topicId": "java.polymorphism",
+      "topicTitle": "פולימורפיזם ב־Java",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "יש מתודה fetch רק ב־Dog, והמשתנה שמצביע לכלב מוגדר מטיפוס Animal. מה יקרה בקריאה ישירה ל־pet.fetch()?",
+      "explanation": "הקומפיילר בודק אילו מתודות מותר לקרוא לפי טיפוס המשתנה. בחירת מימוש בזמן הריצה מגיעה רק לאחר שהקריאה חוקית.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Java תבחר מתודה אחרת מ־Animal"
+        },
+        {
+          "id": "a",
+          "text": "שגיאת קומפילציה כי Animal אינו מצהיר על fetch"
+        },
+        {
+          "id": "b",
+          "text": "המימוש של Dog ירוץ כי זהו האובייקט בפועל"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.polymorphism.mixed-list",
+      "topicId": "java.polymorphism",
+      "topicTitle": "פולימורפיזם ב־Java",
+      "revision": 1,
+      "prompt": "יש כמה אובייקטים שונים שכולם יורשים מ־Animal. מה מאפשר מערך מטיפוס Animal[]?",
+      "explanation": "הטיפוס המשותף מאפשר לכתוב קוד אחד עבור הממשק המשותף, וכל מופע מבצע את המימוש שלו.",
+      "options": [
+        {
+          "id": "c",
+          "text": "לקרוא בלי בדיקה לכל פעולה מיוחדת של מחלקת בת"
+        },
+        {
+          "id": "a",
+          "text": "לשמור את כולם ולקרוא לכל אחד פעולה שמוגדרת ב־Animal"
+        },
+        {
+          "id": "b",
+          "text": "לשמור רק אובייקטים שנוצרו בדיוק כמחלקת Animal"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.polymorphism.replace-object",
+      "topicId": "java.polymorphism",
+      "topicTitle": "פולימורפיזם ב־Java",
+      "revision": 1,
+      "prompt": "Animal pet מצביע לכלב, ואחר כך משייכים לו חתול שגם הוא Animal. מה קובע מה יעשה speak בקריאה הבאה?",
+      "explanation": "בחירת המימוש בזמן ריצה מתייחסת לאובייקט שמוחזק כרגע במשתנה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "מימוש האובייקט החדש, החתול"
+        },
+        {
+          "id": "b",
+          "text": "המימוש של הכלב כי הוגדר קודם"
+        },
+        {
+          "id": "c",
+          "text": "שם המשתנה pet"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.polymorphism.same-caller",
+      "topicId": "java.polymorphism",
+      "topicTitle": "פולימורפיזם ב־Java",
+      "revision": 1,
+      "prompt": "מה מאפשר לפונקציה אחת שמתאימה ל־Animal לעבוד גם עם טיפוסי בת עתידיים?",
+      "explanation": "הקוד הקורא נשען על הפעולות המשותפות. ההחלטה איך לבצע אותן נמצאת אצל המופעים.",
+      "options": [
+        {
+          "id": "b",
+          "text": "שהיא מזהה כל מחלקת בת בשם מראש"
+        },
+        {
+          "id": "c",
+          "text": "שהיא מחזיקה אובייקט נפרד מכל מחלקה קיימת"
+        },
+        {
+          "id": "a",
+          "text": "שהיא מבקשת רק פעולות שמוגדרות בטיפוס Animal"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

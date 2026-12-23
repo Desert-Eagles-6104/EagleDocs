@@ -1,0 +1,138 @@
+{
+  "lessonId": "java.operations",
+  "questions": [
+    {
+      "id": "java.operations.int-division",
+      "topicId": "java.operations",
+      "topicTitle": "פעולות וחישובים",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה הערך של average לאחר ההשמה?",
+      "explanation": "החישוב 7 / 2 מתבצע בין שני ערכי int, ולכן מתקבל 3. רק אחר כך הוא מומר ל־double ונשמר כ־3.0.",
+      "code": {
+        "language": "java",
+        "text": "double average = 7 / 2;"
+      },
+      "options": [
+        {
+          "id": "c",
+          "text": "4.0"
+        },
+        {
+          "id": "a",
+          "text": "3.0"
+        },
+        {
+          "id": "b",
+          "text": "3.5"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.operations.update-order",
+      "topicId": "java.operations",
+      "topicTitle": "פעולות וחישובים",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מה הערך הסופי של points?",
+      "explanation": "בשורה הראשונה של העדכון מוסיפים 2 לערך 5 ומקבלים 7. אחר כך מכפילים את הערך החדש ב־2.",
+      "code": {
+        "language": "java",
+        "text": "int points = 5;\npoints += 2;\npoints = points * 2;"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "11"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.operations.precedence",
+      "topicId": "java.operations",
+      "topicTitle": "פעולות וחישובים",
+      "revision": 1,
+      "prompt": "מהו הערך של total?",
+      "explanation": "הסוגריים מחייבים לבצע את החיבור לפני הכפל.",
+      "code": {
+        "language": "java",
+        "text": "int total = (2 + 3) * 4;"
+      },
+      "options": [
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "24"
+        },
+        {
+          "id": "a",
+          "text": "20"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.operations.one-double",
+      "topicId": "java.operations",
+      "topicTitle": "פעולות וחישובים",
+      "revision": 1,
+      "prompt": "מה צריך לשנות כדי ש־7 חלקי 2 ייתן 3.5?",
+      "explanation": "אם אחד מאיברי החילוק הוא double, החישוב עצמו מתבצע כפעולה עשרונית.",
+      "options": [
+        {
+          "id": "c",
+          "text": "לשמור את 7 / 2 במשתנה double בלי לשנות את הביטוי"
+        },
+        {
+          "id": "a",
+          "text": "לכתוב 7 / 2.0"
+        },
+        {
+          "id": "b",
+          "text": "להקיף את 7 / 2 בסוגריים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.operations.increment-and-decrement",
+      "topicId": "java.operations",
+      "topicTitle": "פעולות וחישובים",
+      "revision": 1,
+      "prompt": "מה הערך של count אחרי שלוש השורות?",
+      "explanation": "הפעולה ++ מוסיפה 1. אחר כך מפחיתים 2 מהתוצאה 8 ומקבלים 6.",
+      "code": {
+        "language": "java",
+        "text": "int count = 7;\ncount++;\ncount -= 2;"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.mechanism-config",
+  "questions": [
+    {
+      "id": "robot.mechanism-config.config-vs-action",
+      "topicId": "robot.mechanism-config",
+      "topicTitle": "תצורה לתת־מערכת",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "מזהה המנוע של הרולר השתנה. איפה מתקנים אותו לפי מבנה הפרק?",
+      "explanation": "הגדרות החומרה מרוכזות בתצורה. הפקודות מבקשות פעולה מתת־המערכת בלי להחזיק עותקים של מזהה הבקר.",
+      "options": [
+        {
+          "id": "a",
+          "text": "בתצורת הרולר בתוך Constants"
+        },
+        {
+          "id": "b",
+          "text": "בכל פקודה שקוראת לתת־המערכת"
+        },
+        {
+          "id": "c",
+          "text": "בתנאי הסיום של פקודת האיסוף"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.mechanism-config.existing-base",
+      "topicId": "robot.mechanism-config",
+      "topicTitle": "תצורה לתת־מערכת",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "תת־המערכת של הרולר יורשת מהבסיס של DELib. איך היא מוסרת לו את ההגדרות?",
+      "explanation": "הבנאי מקבל את התצורה פעם אחת. בסיס הספרייה משתמש בה כדי להקים את המנוע ואת ההתנהגות המשותפת.",
+      "options": [
+        {
+          "id": "b",
+          "text": "מעדכנת את CONFIG מחדש בתוך כל פקודה"
+        },
+        {
+          "id": "c",
+          "text": "יוצרת אובייקט תת־מערכת נוסף עבור כל פעולה"
+        },
+        {
+          "id": "a",
+          "text": "מעבירה את CONFIG לבנאי הבסיס עם super"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.mechanism-config.angular-type",
+      "topicId": "robot.mechanism-config",
+      "topicTitle": "תצורה לתת־מערכת",
+      "revision": 1,
+      "prompt": "למה לרולר מתאים סוג מנגנון ANGULAR?",
+      "explanation": "בחירת סוג המנגנון מתייחסת לסוג התנועה שלו. רולר נע סביב ציר.",
+      "options": [
+        {
+          "id": "c",
+          "text": "הפקודות מחזירות ערך בוליאני"
+        },
+        {
+          "id": "a",
+          "text": "התנועה הנמדדת היא סיבוב"
+        },
+        {
+          "id": "b",
+          "text": "המנוע מחובר באמצעות CAN"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.mechanism-config.assemble-once",
+      "topicId": "robot.mechanism-config",
+      "topicTitle": "תצורה לתת־מערכת",
+      "revision": 1,
+      "prompt": "איפה מחברים לתוכנית את המופע של תת־מערכת הרולר אחרי כתיבת המחלקה?",
+      "explanation": "ה־container משמש נקודת החיבור למופעים הקיימים, שפקודות ובדיקות יכולות להשתמש בהם.",
+      "options": [
+        {
+          "id": "a",
+          "text": "יוצרים ושומרים אותו ב־RobotContainer"
+        },
+        {
+          "id": "b",
+          "text": "יוצרים אותו מחדש בתוך כל Binding"
+        },
+        {
+          "id": "c",
+          "text": "מחברים אותו דרך קובץ הלוג של AdvantageScope"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.mechanism-config.config-clue",
+      "topicId": "robot.mechanism-config",
+      "topicTitle": "תצורה לתת־מערכת",
+      "revision": 1,
+      "prompt": "התוכנה פונה למזהה מנוע אחר מזה שהגדרתם לחומרה. איזה סוג מידע עליכם לבדוק ראשון?",
+      "explanation": "תצורת המנוע קובעת לאיזה בקר לשלוח בקשות. שם המתודה או תנאי הסיום אינם משנים את הכתובת.",
+      "options": [
+        {
+          "id": "b",
+          "text": "סף הסיום של הפקודה"
+        },
+        {
+          "id": "c",
+          "text": "שם המתודה שמפרסמת את המדידות"
+        },
+        {
+          "id": "a",
+          "text": "תצורת המנוע בתוך CONFIG"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

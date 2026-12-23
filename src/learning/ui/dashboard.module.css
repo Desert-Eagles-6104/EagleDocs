@@ -293,10 +293,31 @@
   gap: 0.8rem;
 }
 
-.topic-groups h4 {
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.82rem;
-  margin-block: 0 0.3rem;
+.topic-filters {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+}
+
+.topic-filters label {
+  display: grid;
+  font-size: 0.85rem;
+  gap: 0.2rem;
+  min-inline-size: 0;
+}
+
+.topic-filters select {
+  background: var(--learning-card);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.5rem;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  min-inline-size: 0;
+  padding: 0.5rem;
+}
+
+.topic-filters select:disabled {
+  opacity: 0.65;
 }
 
 .topic-button {

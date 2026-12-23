@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.robot-lifecycle",
+  "questions": [
+    {
+      "id": "robot.robot-lifecycle.main-and-robot",
+      "topicId": "robot.robot-lifecycle",
+      "topicTitle": "הרצת קוד הרובוט",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "למה העבודה המחזורית היא ב־Robot ולא ב־main של הפרויקט?",
+      "explanation": "נקודת הכניסה מתחילה את ההרצה. תשתית הרובוט מנהלת את המחזורים ואת הקריאות למתודות במחלקת Robot.",
+      "options": [
+        {
+          "id": "c",
+          "text": "Robot משמשת רק כספרייה של קבועים"
+        },
+        {
+          "id": "a",
+          "text": "main מפעילה את תשתית הרובוט, והיא קוראת למתודות של Robot לאורך ההרצה"
+        },
+        {
+          "id": "b",
+          "text": "main מופעלת מחדש בכל מחזור ומפעילה את Robot ידנית"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-lifecycle.one-time-vs-repeated",
+      "topicId": "robot.robot-lifecycle",
+      "topicTitle": "הרצת קוד הרובוט",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "צריך להכין ערך התחלתי פעם אחת בתחילת ההרצה ולקרוא מדידה חדשה שוב ושוב. איך מחלקים את העבודה?",
+      "explanation": "האתחול מכין מצב התחלתי. הקריאה המחזורית מקבלת ערך מעודכן כשהקלט משתנה בזמן הריצה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "את האתחול עושים בהתחלה ואת קריאת המדידה במתודה מחזורית"
+        },
+        {
+          "id": "b",
+          "text": "קוראים מדידה אחת באתחול ומניחים שהיא עדכנית לאורך הריצה"
+        },
+        {
+          "id": "c",
+          "text": "מאתחלים מחדש את הערך בכל קריאת מדידה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-lifecycle.entry-role",
+      "topicId": "robot.robot-lifecycle",
+      "topicTitle": "הרצת קוד הרובוט",
+      "revision": 1,
+      "prompt": "מה האחריות של Main בתבנית שנלמדה?",
+      "explanation": "Main היא נקודת כניסה. העבודה לאורך הריצה נמצאת במחלקת Robot ובשכבות שהיא מפעילה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "להכריע בין שתי פקודות שמתחרות על מנגנון"
+        },
+        {
+          "id": "a",
+          "text": "להתחיל את התוכנית דרך תשתית הרובוט"
+        },
+        {
+          "id": "b",
+          "text": "למדוד את המהירות בכל מחזור"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-lifecycle.measure-many-times",
+      "topicId": "robot.robot-lifecycle",
+      "topicTitle": "הרצת קוד הרובוט",
+      "revision": 1,
+      "prompt": "למה קריאה שנתנה פעם אחת מהירות אפס אינה מספיקה לבדיקת גלגל שמתחיל לזוז?",
+      "explanation": "המדידה מתארת רגע מסוים. קריאות חוזרות מראות את השינוי לאורך הריצה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "המהירות משתנה וצריך למדוד שוב בכל מחזור רלוונטי"
+        },
+        {
+          "id": "b",
+          "text": "התשתית מחליפה את כל המשתנים למספרים אקראיים"
+        },
+        {
+          "id": "c",
+          "text": "Main מתבצעת שוב בכל פעם שמהירות משתנה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-lifecycle.choose-stage",
+      "topicId": "robot.robot-lifecycle",
+      "topicTitle": "הרצת קוד הרובוט",
+      "revision": 1,
+      "prompt": "באיתור תקלה רואים שהקוד הגיע לנקודת הכניסה, אבל חסרה העבודה המחזורית. באיזה חלק קוראים קודם כדי להבין את מהלך הריצה?",
+      "explanation": "Robot.java מחברת את נקודת הכניסה לעבודה שמתבצעת במחזורים.",
+      "options": [
+        {
+          "id": "b",
+          "text": "את שמות כל קובצי התמונה"
+        },
+        {
+          "id": "c",
+          "text": "את הקובץ שמגדיר את גודל גלגל התנופה בלבד"
+        },
+        {
+          "id": "a",
+          "text": "את מתודות מחזור החיים ב־Robot.java"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

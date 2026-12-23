@@ -1,0 +1,122 @@
+{
+  "lessonId": "java.composition",
+  "questions": [
+    {
+      "id": "java.composition.retained-value",
+      "topicId": "java.composition",
+      "topicTitle": "הרכבת רובוט ומנוע ב־Java",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "בדוגמת Motor בפרק, ביקשנו פלט 0.5 ואז פלט 3. מה הערך שיישאר לאחר הבקשה השנייה?",
+      "explanation": "במימוש שבתרגיל ערך מחוץ לטווח נדחה. הבקשה 3 אינה מעדכנת את השדה, ולכן נשאר הערך האחרון התקין.",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.5"
+        },
+        {
+          "id": "b",
+          "text": "1.0"
+        },
+        {
+          "id": "c",
+          "text": "3.0"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.composition.delegate-work",
+      "topicId": "java.composition",
+      "topicTitle": "הרכבת רובוט ומנוע ב־Java",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "במימוש שנבנה, איך Robot יכולה לשנות את פלט המנוע שהיא מחזיקה?",
+      "explanation": "Robot משתמשת במתודות של המנוע הקיים. Motor שומרת את המצב ומבצעת את בדיקות הערך.",
+      "options": [
+        {
+          "id": "b",
+          "text": "לכתוב ישירות לשדה הפרטי של Motor"
+        },
+        {
+          "id": "c",
+          "text": "ליצור Motor חדש בכל פעם שמגיעה בקשה"
+        },
+        {
+          "id": "a",
+          "text": "לקרוא למתודה המתאימה במופע Motor שכבר נוצר"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.composition.has-a",
+      "topicId": "java.composition",
+      "topicTitle": "הרכבת רובוט ומנוע ב־Java",
+      "revision": 1,
+      "prompt": "מה מתאר נכון את הקשר כאשר ל־Robot יש שדה מטיפוס Motor?",
+      "explanation": "שדה שמחזיק אובייקט אחר מבטא קשר של הרכבה.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Robot מחזיקה מנוע ומשתמשת בו"
+        },
+        {
+          "id": "b",
+          "text": "Robot היא תת־סוג של Motor מעצם הגדרת השדה"
+        },
+        {
+          "id": "c",
+          "text": "Motor מחזיקה אוטומטית את כל הרובוטים"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.composition.motor-creation",
+      "topicId": "java.composition",
+      "topicTitle": "הרכבת רובוט ומנוע ב־Java",
+      "revision": 1,
+      "prompt": "איפה נוח ליצור את המנוע של Robot כאשר כל רובוט צריך מנוע פרטי משלו?",
+      "explanation": "יצירה בבנאי נותנת לכל מופע את המנוע שהוא ישתמש בו לאורך חייו.",
+      "options": [
+        {
+          "id": "b",
+          "text": "בתוך getSpeed בכל קריאה"
+        },
+        {
+          "id": "c",
+          "text": "פעם אחת בקוד חיצוני שלא מעביר אותו לרובוט"
+        },
+        {
+          "id": "a",
+          "text": "בבנאי Robot, ולהחזיק אותו בשדה"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "java.composition.delegate-stop",
+      "topicId": "java.composition",
+      "topicTitle": "הרכבת רובוט ומנוע ב־Java",
+      "revision": 1,
+      "prompt": "Robot מקבלת בקשת עצירה והמנוע כבר מספק stop. איפה נכון לבצע את איפוס מצב המנוע?",
+      "explanation": "המחלקה שמחזיקה במצב המנוע מבצעת את העדכון. Robot מתאמת את הפעולה.",
+      "options": [
+        {
+          "id": "c",
+          "text": "ביצירת Robot חדשה בכל עצירה"
+        },
+        {
+          "id": "a",
+          "text": "ב־Motor.stop שאליה Robot קוראת"
+        },
+        {
+          "id": "b",
+          "text": "בגישה ישירה משתי מחלקות לשדה הפרטי"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}

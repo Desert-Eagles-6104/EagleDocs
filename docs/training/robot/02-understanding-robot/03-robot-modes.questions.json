@@ -1,0 +1,122 @@
+{
+  "lessonId": "robot.robot-modes",
+  "questions": [
+    {
+      "id": "robot.robot-modes.mode-switch",
+      "topicId": "robot.robot-modes",
+      "topicTitle": "מצבי הרובוט",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "הרובוט עובר ל־Teleop ונשאר במצב הזה לכמה מחזורים. מה צפוי לקרות?",
+      "explanation": "Init מטפלת בכניסה למצב. Periodic היא העבודה שחוזרת כל עוד נשארים במצב.",
+      "options": [
+        {
+          "id": "b",
+          "text": "שתיהן ייקראו רק פעם אחת"
+        },
+        {
+          "id": "c",
+          "text": "teleopPeriodic תיקרא פעם אחת, ו־teleopInit בכל מחזור"
+        },
+        {
+          "id": "a",
+          "text": "teleopInit תיקרא פעם אחת בכניסה, ו־teleopPeriodic תיקרא בכל מחזור במצב"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-modes.shared-periodic",
+      "topicId": "robot.robot-modes",
+      "topicTitle": "מצבי הרובוט",
+      "revision": 1,
+      "checkpointVersion": 1,
+      "prompt": "איזו מתודה מתאימה לעבודה שרוצים לבצע גם ב־Disabled וגם ב־Test?",
+      "explanation": "robotPeriodic נקראת במחזורי הרובוט בכל המצבים. שתי המתודות האחרות משויכות למצב מסוים.",
+      "options": [
+        {
+          "id": "c",
+          "text": "disabledInit()"
+        },
+        {
+          "id": "a",
+          "text": "robotPeriodic()"
+        },
+        {
+          "id": "b",
+          "text": "testPeriodic()"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-modes.test-entry",
+      "topicId": "robot.robot-modes",
+      "topicTitle": "מצבי הרובוט",
+      "revision": 1,
+      "prompt": "איזו מתודה מתאימה להדפסה חד־פעמית בעת כניסה ל־Test?",
+      "explanation": "testInit נקראת בכניסה למצב. שתי האחרות נקראות במחזורים ולכן ידפיסו שוב.",
+      "options": [
+        {
+          "id": "b",
+          "text": "testPeriodic()"
+        },
+        {
+          "id": "c",
+          "text": "robotPeriodic()"
+        },
+        {
+          "id": "a",
+          "text": "testInit()"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-modes.different-mode",
+      "topicId": "robot.robot-modes",
+      "topicTitle": "מצבי הרובוט",
+      "revision": 1,
+      "prompt": "עברנו מ־Disabled ל־Teleop. מה קורה לעבודה שמוגדרת רק ב־disabledPeriodic?",
+      "explanation": "לכל מצב יש מתודת Periodic נפרדת. robotPeriodic משותפת למצבים.",
+      "options": [
+        {
+          "id": "c",
+          "text": "היא מחליפה את robotPeriodic"
+        },
+        {
+          "id": "a",
+          "text": "היא מפסיקה לרוץ עד שייכנסו שוב ל־Disabled"
+        },
+        {
+          "id": "b",
+          "text": "היא ממשיכה לרוץ במקביל גם ב־Teleop"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "robot.robot-modes.scheduler-loop",
+      "topicId": "robot.robot-modes",
+      "topicTitle": "מצבי הרובוט",
+      "revision": 1,
+      "prompt": "למה קריאת run של המתזמן נמצאת בעבודה המחזורית?",
+      "explanation": "המתזמן משתמש במחזורים כדי לקדם עבודה פעילה ולהפעיל את עדכוני תתי־המערכות.",
+      "options": [
+        {
+          "id": "a",
+          "text": "כדי שפקודות ותתי־מערכות יקבלו עדכון בכל מחזור"
+        },
+        {
+          "id": "b",
+          "text": "כדי ליצור את המתזמן מחדש בכל מחזור"
+        },
+        {
+          "id": "c",
+          "text": "כדי שהפקודה תוכל לפעול רק ברגע השחרור של כפתור"
+        }
+      ],
+      "correctOption": "a"
+    }
+  ]
+}
