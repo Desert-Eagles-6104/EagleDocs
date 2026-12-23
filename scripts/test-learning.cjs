@@ -36,6 +36,47 @@ const { transitionAccount } = load("accountState");
 const { rewards } = load("rewards");
 const { createPreview } = load("preview");
 const { githubPhotoUrl } = load("account");
+const { createReadCache } = load("readCache");
+
+test("personal reads share pending and recent results, including missing data", async () => {
+  const cache = createReadCache(60_000);
+  let reads = 0;
+  async function load() {
+    reads++;
+    return null;
+  }
+  const pending = cache.read(load);
+  assert.equal(cache.read(load), pending);
+  assert.equal(await pending, null);
+  assert.equal(await cache.read(load), null);
+  assert.equal(reads, 1);
+});
+
+test("expired reads and failed reads can be fetched again", async () => {
+  const cache = createReadCache(0);
+  await assert.rejects(
+    cache.read(async () => {
+      throw new Error("offline");
+    }),
+    /offline/,
+  );
+  assert.equal(await cache.read(async () => "reconnected"), "reconnected");
+  assert.equal(await cache.read(async () => "refreshed"), "refreshed");
+});
+
+test("a pending read cannot replace a successful write or revive invalidated data", async () => {
+  const cache = createReadCache(60_000);
+  const stale = cache.read(async () => "old");
+  cache.set("written");
+  assert.equal(await stale, "old");
+  assert.equal(await cache.read(async () => "unused"), "written");
+  cache.invalidate();
+  const pending = cache.read(async () => "before save");
+  cache.invalidate();
+  assert.equal(await pending, "before save");
+  assert.equal(await cache.read(async () => "after save"), "after save");
+});
+
 const repository = path.join(__dirname, "..");
 const java = {
   source: "@site/docs/training/java/01-variables/index.mdx",

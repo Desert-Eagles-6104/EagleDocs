@@ -6,11 +6,14 @@ const {
   connectFirestoreEmulator,
   deleteDoc,
   doc,
+  getCountFromServer,
   getDocFromServer,
   getDocsFromServer,
   getFirestore,
+  query,
   serverTimestamp,
   setDoc,
+  where,
 } = require("firebase/firestore");
 
 // Use Firebase's emulator-only mock ID tokens. The project and address are local.
@@ -44,6 +47,10 @@ const pet = `${profile}/preferences/pets`;
 const read = (db, target) => getDocFromServer(doc(db, target));
 const write = (db, target, data) => setDoc(doc(db, target), data);
 const list = (db, target) => getDocsFromServer(collection(db, target));
+const reviewCount = (db) =>
+  getCountFromServer(
+    query(collection(db, `${profile}/sessions`), where("mode", "==", "review")),
+  );
 const denied = (operation) =>
   assert.rejects(operation, { code: "permission-denied" });
 const api = `http://${host}:${port}/v1/projects/${projectId}/databases/(default)/documents`;
@@ -115,6 +122,12 @@ test("private evidence is owner-writeable, consent is explicit, and revocation c
     answered: 5,
     recordedAt: serverTimestamp(),
   });
+  await write(student, `${profile}/sessions/bbbbbbbbbbbbbbbbbbbb`, {
+    mode: "lesson",
+    answered: 3,
+    recordedAt: serverTimestamp(),
+  });
+  assert.equal((await reviewCount(student)).data().count, 1);
   assert.equal((await read(student, question)).data().correct, 1);
   await denied(read(guest, profile));
   await denied(read(guest, question));
@@ -149,7 +162,8 @@ test("private evidence is owner-writeable, consent is explicit, and revocation c
   await write(student, sharing, { enabled: true });
   assert.equal((await read(mentor, sharing)).data().enabled, true);
   assert.equal((await list(mentor, `${profile}/reviews`)).size, 1);
-  assert.equal((await list(mentor, `${profile}/sessions`)).size, 1);
+  assert.equal((await list(mentor, `${profile}/sessions`)).size, 2);
+  assert.equal((await reviewCount(mentor)).data().count, 1);
   await denied(list(guest, `${profile}/reviews`));
   await denied(list(outsider, `${profile}/reviews`));
   await denied(read(mentor, pet));
@@ -158,6 +172,7 @@ test("private evidence is owner-writeable, consent is explicit, and revocation c
   await deleteDoc(doc(student, sharing));
   await denied(read(mentor, question));
   await denied(list(mentor, `${profile}/sessions`));
+  await denied(reviewCount(mentor));
   await write(student, sharing, { enabled: true });
   await seed(`${team}/mentor`, { role: "student" });
   await denied(read(mentor, question));

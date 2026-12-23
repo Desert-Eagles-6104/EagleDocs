@@ -3,6 +3,7 @@ import {
   connectFirestoreEmulator,
   deleteDoc,
   doc,
+  getCountFromServer,
   getDocFromServer,
   getDocsFromServer,
   initializeFirestore,
@@ -16,15 +17,29 @@ import {
 import {
   desertEagles,
   type Account,
+  type Evidence,
   type FirebaseConfig,
   type LearningService,
   type TeamMembership,
 } from "./account";
 import { connectAuth } from "./firebaseAuth";
+import { createReadCache } from "./readCache";
 import { updateReview, type Review } from "./review";
 import { pets, type Pet } from "./rewards";
 
 let service: LearningService | undefined;
+
+function personalCache(uid: string) {
+  const maxAge = 60_000;
+  return {
+    uid,
+    membership: createReadCache<TeamMembership | null>(30_000),
+    evidence: createReadCache<Evidence>(maxAge),
+    pet: createReadCache<Pet>(maxAge),
+    sharing: createReadCache<boolean>(maxAge),
+    profile: createReadCache<void>(maxAge),
+  };
+}
 
 export function connect(config: FirebaseConfig): LearningService {
   if (service) return service;
@@ -40,7 +55,10 @@ export function connect(config: FirebaseConfig): LearningService {
   const sessions = (uid: string) => collection(user(uid), "sessions");
   const reviews = (uid: string) => collection(user(uid), "reviews");
   const members = collection(db, "teams", desertEagles.id, "members");
-  const pendingMembership = new Map<string, Promise<TeamMembership | null>>();
+  let cache: ReturnType<typeof personalCache> | undefined;
+  accountAccess.observe((account) => {
+    if (cache?.uid !== account?.uid) cache = undefined;
+  });
   const name = (account: Account) =>
     account.name.trim().slice(0, 100) || "חבר/ת EagleDocs";
 
@@ -49,13 +67,32 @@ export function connect(config: FirebaseConfig): LearningService {
       throw new Error("Learning account changed");
   }
 
-  async function membership(account: Account): Promise<TeamMembership | null> {
+  function readsFor(account: Account) {
     assertAccount(account);
-    const existing = pendingMembership.get(account.uid);
-    if (existing) return existing;
-    const result = getDocFromServer(doc(members, account.uid))
-      .then((member) => {
-        assertAccount(account);
+    if (cache?.uid !== account.uid) cache = personalCache(account.uid);
+    return cache;
+  }
+
+  async function read<T>(
+    account: Account,
+    select: (
+      current: ReturnType<typeof personalCache>,
+    ) => ReturnType<typeof createReadCache<T>>,
+    load: () => Promise<T>,
+  ): Promise<T> {
+    const current = readsFor(account);
+    const result = await select(current).read(load);
+    if (readsFor(account) !== current)
+      throw new Error("Learning account changed");
+    return result;
+  }
+
+  function membership(account: Account): Promise<TeamMembership | null> {
+    return read(
+      account,
+      (current) => current.membership,
+      async () => {
+        const member = await getDocFromServer(doc(members, account.uid));
         const role = member.data()?.role;
         return role === "student" || role === "mentor"
           ? {
@@ -64,16 +101,14 @@ export function connect(config: FirebaseConfig): LearningService {
               role,
             }
           : null;
-      })
-      .finally(() => pendingMembership.delete(account.uid));
-    pendingMembership.set(account.uid, result);
-    return result;
+      },
+    );
   }
 
   async function evidence(uid: string) {
     const [questionDocs, reviewSessions] = await Promise.all([
       getDocsFromServer(reviews(uid)),
-      getDocsFromServer(query(sessions(uid), where("mode", "==", "review"))),
+      getCountFromServer(query(sessions(uid), where("mode", "==", "review"))),
     ]);
     return {
       reviews: new Map(
@@ -82,18 +117,37 @@ export function connect(config: FirebaseConfig): LearningService {
           snapshot.data() as Review,
         ]),
       ),
-      reviewSessions: reviewSessions.size,
+      reviewSessions: reviewSessions.data().count,
     };
   }
 
-  async function petPreference(account: Account): Promise<Pet> {
-    assertAccount(account);
-    const doc = await getDocFromServer(preference(account.uid));
-    assertAccount(account);
-    const pet = doc.data()?.pet;
-    return typeof pet === "string" && Object.hasOwn(pets, pet)
-      ? (pet as Pet)
-      : "hidden";
+  function petPreference(account: Account): Promise<Pet> {
+    return read(
+      account,
+      (current) => current.pet,
+      async () => {
+        const snapshot = await getDocFromServer(preference(account.uid));
+        const pet = snapshot.data()?.pet;
+        return typeof pet === "string" && Object.hasOwn(pets, pet)
+          ? (pet as Pet)
+          : "hidden";
+      },
+    );
+  }
+
+  function ensureProfile(account: Account): Promise<void> {
+    return read(
+      account,
+      (current) => current.profile,
+      async () => {
+        const profile = await getDocFromServer(user(account.uid));
+        assertAccount(account);
+        const displayName = name(account);
+        if (profile.data()?.displayName !== displayName) {
+          await setDoc(user(account.uid), { displayName });
+        }
+      },
+    );
   }
 
   service = {
@@ -101,22 +155,28 @@ export function connect(config: FirebaseConfig): LearningService {
     membership,
     petPreference,
     async personal(account) {
-      assertAccount(account);
-      const [activity, team, sharing, pet, profile] = await Promise.all([
-        evidence(account.uid),
+      const [activity, team, sharing, pet] = await Promise.all([
+        read(
+          account,
+          (current) => current.evidence,
+          () => evidence(account.uid),
+        ),
         membership(account),
-        getDocFromServer(consent(account.uid)),
+        read(
+          account,
+          (current) => current.sharing,
+          async () =>
+            (await getDocFromServer(consent(account.uid))).data()?.enabled ===
+            true,
+        ),
         petPreference(account),
-        getDocFromServer(user(account.uid)),
+        ensureProfile(account),
       ]);
       assertAccount(account);
-      if (profile.data()?.displayName !== name(account)) {
-        await setDoc(user(account.uid), { displayName: name(account) });
-      }
       return {
         ...activity,
         role: team?.role ?? null,
-        sharing: sharing.data()?.enabled === true,
+        sharing,
         pet,
       };
     },
@@ -125,7 +185,7 @@ export function connect(config: FirebaseConfig): LearningService {
       return doc(sessions(account.uid)).id;
     },
     async save(account, id, mode, answers) {
-      assertAccount(account);
+      const current = readsFor(account);
       const receipt = doc(sessions(account.uid), id);
       const records = answers.map(({ question }) =>
         doc(reviews(account.uid), question.id),
@@ -133,11 +193,12 @@ export function connect(config: FirebaseConfig): LearningService {
       const now = Date.now();
       await runTransaction(db, async (transaction) => {
         assertAccount(account);
-        if ((await transaction.get(receipt)).exists()) return;
-        const previous = await Promise.all(
-          records.map((record) => transaction.get(record)),
-        );
+        const [saved, ...previous] = await Promise.all([
+          transaction.get(receipt),
+          ...records.map((record) => transaction.get(record)),
+        ]);
         assertAccount(account);
+        if (saved.exists()) return;
         answers.forEach((answer, i) => {
           const old = previous[i].data() as Review | undefined;
           const next = updateReview(old, answer, now);
@@ -153,15 +214,18 @@ export function connect(config: FirebaseConfig): LearningService {
           recordedAt: serverTimestamp(),
         });
       });
+      current.evidence.invalidate();
     },
     async share(account, enabled) {
-      assertAccount(account);
+      const current = readsFor(account);
       if (enabled) await setDoc(consent(account.uid), { enabled: true });
       else await deleteDoc(consent(account.uid));
+      current.sharing.set(enabled);
     },
     async selectPet(account, pet) {
-      assertAccount(account);
+      const current = readsFor(account);
       await setDoc(preference(account.uid), { pet });
+      current.pet.set(pet);
     },
     async students(account) {
       assertAccount(account);

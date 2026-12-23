@@ -1,5 +1,5 @@
 /* global HTMLElement */
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { PersonalData } from "../account";
 import { useCatalog } from "../catalog";
 import {
@@ -21,16 +21,20 @@ import dashboard from "./dashboard.module.css";
 
 function PracticeArea({ session }: { session: SignedIn | null }) {
   const { lessons } = useCatalog();
-  const questions = lessons.flatMap((lesson) => lesson.questions);
+  const questions = useMemo(
+    () => lessons.flatMap((lesson) => lesson.questions),
+    [lessons],
+  );
   const practiceArea = useRef<HTMLElement>(null);
-  const courses = practiceChapters(lessons);
+  const courses = useMemo(() => practiceChapters(lessons), [lessons]);
   const [course, setCourse] = useState("");
   const [chapterId, setChapterId] = useState("");
   const chapters = courses.get(course);
   const chapter = chapters?.get(chapterId);
-  const topics = chapter
-    ? practiceGroups(chapter.lessons).get(course)
-    : undefined;
+  const topics = useMemo(
+    () => (chapter ? practiceGroups(chapter.lessons).get(course) : undefined),
+    [chapter, course],
+  );
   const [active, setActive] = useState<{
     id?: string;
     mode: Mode;
@@ -77,7 +81,6 @@ function PracticeArea({ session }: { session: SignedIn | null }) {
         await session.service.selectPet(session.account, action.pet);
       else await session.service.share(session.account, action.sharing);
       setData((current) => current && { ...current, ...action });
-      setReload((value) => value + 1);
     } catch {
       setActionError("לא הצלחנו לשמור את ההגדרה. אפשר לנסות שוב.");
     } finally {

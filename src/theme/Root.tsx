@@ -1,28 +1,29 @@
-import React, {useEffect} from 'react';
+/* global document, Element, HTMLElement, MutationObserver */
+import React, { useEffect, type ReactNode } from "react";
 
-export default function Root({children}) {
+const doc = ".theme-doc-markdown";
+const rtlText = `${doc} :is(h1, h2, h3, h4, h5, h6, p, li)`;
+
+function fixDirection(element: Element) {
+  if (element instanceof HTMLElement) {
+    element.removeAttribute("dir");
+    element.style.removeProperty("text-align");
+  }
+}
+
+export default function Root({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const fixDirection = () => {
-      document
-        .querySelectorAll<HTMLElement>(
-            '.theme-doc-markdown h1, ' +
-            '.theme-doc-markdown h2, ' +
-            '.theme-doc-markdown h3, ' +
-            '.theme-doc-markdown h4, ' +
-            '.theme-doc-markdown h5, ' +
-            '.theme-doc-markdown h6, ' +
-            '.theme-doc-markdown p, ' +
-            '.theme-doc-markdown li'
-        )
-        .forEach((el) => {
-            el.removeAttribute('dir');
-            el.style.removeProperty('text-align');
+    document.querySelectorAll(rtlText).forEach(fixDirection);
+
+    const observer = new MutationObserver((mutations) => {
+      for (const { addedNodes } of mutations) {
+        addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return;
+          if (node.matches(rtlText)) fixDirection(node);
+          node.querySelectorAll(rtlText).forEach(fixDirection);
         });
-    };
-
-    fixDirection();
-
-    const observer = new MutationObserver(fixDirection);
+      }
+    });
     observer.observe(document.body, {
       childList: true,
       subtree: true,
