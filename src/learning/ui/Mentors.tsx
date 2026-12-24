@@ -7,6 +7,7 @@ import { learningProgress } from "../progress";
 import type { Lesson } from "../questions";
 import { AccountScope, type SignedIn } from "./AccountScope";
 import { LearningEvidence } from "./LearningEvidence";
+import { JoinRequests } from "./JoinRequests";
 import {
   BarChart,
   DataTable,
@@ -184,6 +185,7 @@ function MentorsOnly({ account, service }: SignedIn) {
       )}
       {students && (
         <>
+          <JoinRequests account={account} service={service} onApproved={refresh} />
           <p className={styles.muted}>
             הדוח מתבסס על תשובות שתועדו בשאלונים. ההתקדמות וההצעות לחזרה נגזרות
             מהן. יכולת תכנות מעשית נבדקת בנפרד.

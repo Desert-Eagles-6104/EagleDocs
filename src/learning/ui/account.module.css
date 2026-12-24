@@ -73,3 +73,23 @@
 .notice p {
   margin: 0;
 }
+
+.notice form,
+.join-name {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.notice form button {
+  justify-self: start;
+}
+
+.join-name input {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.45rem;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  min-inline-size: 0;
+  padding: 0.4rem;
+}

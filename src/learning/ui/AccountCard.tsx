@@ -3,6 +3,7 @@ import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import type { Account, LearningDataService, TeamMembership } from "../account";
 import { LearningIcon } from "./DashboardVisuals";
+import { JoinTeam } from "./JoinTeam";
 import styles from "./account.module.css";
 
 type Profile = TeamMembership | null | "loading" | "unavailable";
@@ -63,6 +64,25 @@ function AccountCardContent({
 }: AccountCardProps) {
   const profile = useMembership(session?.account, session?.service);
   const mentorsUrl = useBaseUrl("/mentors/");
+  const adminUrl = useBaseUrl("/admin/");
+  const [isAdmin, setAdmin] = useState(false);
+  const account = session?.account;
+  const admin = session?.service.admin;
+  useEffect(() => {
+    if (!account || !admin) return;
+    let active = true;
+    void admin.allowed(account).then(
+      (allowed) => {
+        if (active) setAdmin(allowed);
+      },
+      () => {
+        if (active) setAdmin(false);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [account, admin]);
   const isMentor = typeof profile === "object" && profile?.role === "mentor";
   return (
     <section className={styles.card} aria-label="חשבון למידה">
@@ -85,7 +105,7 @@ function AccountCardContent({
             </div>
           </div>
         </div>
-        {(isMentor || children) && (
+        {(isMentor || isAdmin || children) && (
           <div className={styles.actions}>
             {isMentor && (
               <Link
@@ -95,11 +115,20 @@ function AccountCardContent({
                 לוח מנטורים
               </Link>
             )}
+            {isAdmin && (
+              <Link
+                className="button button--secondary button--sm"
+                to={adminUrl}
+              >
+                ניהול משתמשים
+              </Link>
+            )}
             {children}
           </div>
         )}
       </div>
       {notice && <div className={styles.notice}>{notice}</div>}
+      {session && profile === null && <JoinTeam {...session} />}
     </section>
   );
 }

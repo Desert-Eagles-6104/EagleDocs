@@ -250,6 +250,7 @@ test("preview shows private progress and updates the mentor report when sharing 
     now,
   );
   assert.deepEqual(await service.membership(student), {
+    teamId: "desert-eagles-6104",
     teamName: "Desert Eagles",
     teamNumber: 6104,
     role: "student",

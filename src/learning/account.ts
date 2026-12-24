@@ -1,6 +1,7 @@
 import type { Answer, Mode } from "./questions";
 import type { Reviews } from "./review";
 import type { Pet } from "./rewards";
+import type { AdminService } from "./admin";
 
 export interface FirebaseConfig {
   apiKey: string;
@@ -8,6 +9,7 @@ export interface FirebaseConfig {
   projectId: string;
   appId: string;
   emulator: boolean;
+  adminEnabled?: boolean;
 }
 
 export interface Account {
@@ -43,6 +45,7 @@ export function githubPhotoUrl(
 export type TeamRole = "student" | "mentor";
 
 export interface TeamMembership {
+  teamId: string;
   teamName: string;
   teamNumber: number;
   role: TeamRole;
@@ -71,7 +74,14 @@ export interface Student {
   evidence: Evidence | null;
 }
 
+export interface JoinRequest {
+  uid: string;
+  name: string;
+  githubId?: string;
+}
+
 export interface LearningDataService {
+  admin?: AdminService;
   membership(account: Account): Promise<TeamMembership | null>;
   personal(account: Account): Promise<PersonalData>;
   petPreference(account: Account): Promise<Pet>;
@@ -85,6 +95,11 @@ export interface LearningDataService {
   share(account: Account, enabled: boolean): Promise<void>;
   selectPet(account: Account, pet: Pet): Promise<void>;
   students(account: Account): Promise<Student[]>;
+  joinRequested(account: Account): Promise<boolean>;
+  requestJoin(account: Account, displayName: string): Promise<void>;
+  cancelJoin(account: Account): Promise<void>;
+  joinRequests(account: Account): Promise<JoinRequest[]>;
+  approveJoin(account: Account, request: JoinRequest): Promise<void>;
 }
 
 export interface LearningService extends LearningDataService {

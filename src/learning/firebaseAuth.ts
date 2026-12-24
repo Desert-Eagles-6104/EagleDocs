@@ -24,8 +24,13 @@ let connection: AccountAccess | undefined;
 
 export function connectAuth(config: FirebaseConfig): AccountAccess {
   if (connection) return connection;
-  const { emulator, ...options } = config;
-  const auth = getAuth(initializeApp(options, "eagledocs-learning"));
+  const { apiKey, authDomain, projectId, appId, emulator } = config;
+  const auth = getAuth(
+    initializeApp(
+      { apiKey, authDomain, projectId, appId },
+      "eagledocs-learning",
+    ),
+  );
   auth.languageCode = "he";
   if (emulator) connectAuthEmulator(auth, "http://127.0.0.1:9099");
 

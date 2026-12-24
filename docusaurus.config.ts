@@ -13,7 +13,7 @@ const firebaseOptions = {
   appId: process.env.EAGLEDOCS_FIREBASE_APP_ID,
 };
 const firebase = learningEnabled && Object.values(firebaseOptions).every(Boolean)
-  ? { ...firebaseOptions, emulator: process.env.EAGLEDOCS_FIREBASE_EMULATOR === '1' }
+  ? { ...firebaseOptions, emulator: process.env.EAGLEDOCS_FIREBASE_EMULATOR === '1', adminEnabled: process.env.EAGLEDOCS_ADMIN === '1' }
   : null;
 
 const config: Config = {
@@ -114,7 +114,7 @@ const config: Config = {
         },
 
         blog: false,
-        pages: learningEnabled ? {} : { exclude: ['learning/**', 'mentors/**'] },
+        pages: learningEnabled ? {} : { exclude: ['learning/**', 'mentors/**', 'admin/**'] },
 
         theme: {
           customCss: './src/css/custom.css',

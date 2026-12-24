@@ -2,25 +2,44 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() {
-      return request.auth != null;
+      return request.auth != null && !blocked(request.auth.uid);
+    }
+    function blocked(uid) {
+      return exists(/databases/$(database)/documents/blockedAccounts/$(uid));
     }
     function owner(uid) {
       return signedIn() && request.auth.uid == uid;
     }
-    function memberPath(uid) {
-      return /databases/$(database)/documents/teams/desert-eagles-6104/members/$(uid);
+    function assignmentPath(uid) {
+      return /databases/$(database)/documents/teamAssignments/$(uid);
+    }
+    function teamFor(uid) {
+      return exists(assignmentPath(uid))
+        ? get(assignmentPath(uid)).data.teamId : 'desert-eagles-6104';
+    }
+    function memberPath(team, uid) {
+      return /databases/$(database)/documents/teams/$(team)/members/$(uid);
     }
     function consentPath(uid) {
       return /databases/$(database)/documents/users/$(uid)/sharing/team;
     }
-    function student(uid) {
-      return get(memberPath(uid)).data.role == 'student';
+    function joinPath(uid) {
+      return /databases/$(database)/documents/teams/desert-eagles-6104/joinRequests/$(uid);
     }
-    function mentor() {
-      return signedIn() && get(memberPath(request.auth.uid)).data.role == 'mentor';
+    function student(team, uid) {
+      return get(memberPath(team, uid)).data.role == 'student';
+    }
+    function mentor(team) {
+      return signedIn() && teamFor(request.auth.uid) == team
+        && get(memberPath(team, request.auth.uid)).data.role == 'mentor';
+    }
+    function studentOfMentor(uid) {
+      let team = teamFor(uid);
+      return mentor(team) && student(team, uid);
     }
     function sharedWithMentor(uid) {
-      return mentor() && student(uid) && get(consentPath(uid)).data.enabled == true;
+      return signedIn() && studentOfMentor(uid) && !blocked(uid)
+        && get(consentPath(uid)).data.enabled == true;
     }
     function fields(data, keys) {
       return data.keys().hasAll(keys) && data.keys().hasOnly(keys);
@@ -52,8 +71,8 @@ service cloud.firestore {
         && label(request.resource.data.displayName);
 
       match /sharing/team {
-        allow get: if owner(uid) || (mentor() && student(uid));
-        allow create, update: if owner(uid) && student(uid)
+        allow get: if owner(uid) || (signedIn() && studentOfMentor(uid));
+        allow create, update: if owner(uid) && student(teamFor(uid), uid)
           && fields(request.resource.data, ['enabled'])
           && request.resource.data.enabled == true;
         allow delete: if owner(uid);
@@ -80,9 +99,36 @@ service cloud.firestore {
           && request.resource.data.pet in ['hidden', 'companion', 'dinosaur', 'aquarium'];
       }
     }
-    match /teams/desert-eagles-6104/members/{uid} {
-      allow get: if owner(uid) || mentor();
-      allow list: if mentor();
+    match /teamAssignments/{uid} {
+      allow get: if owner(uid);
+    }
+    match /teams/{team} {
+      allow get: if signedIn();
+    }
+    match /teams/{team}/members/{uid} {
+      allow get: if owner(uid) || mentor(team);
+      allow list: if mentor(team);
+      allow create: if team == 'desert-eagles-6104' && mentor(team)
+        && teamFor(uid) == team && !blocked(uid)
+        && fields(request.resource.data, ['role', 'displayName'])
+        && request.resource.data.role == 'student'
+        && request.resource.data.displayName == get(joinPath(uid)).data.displayName
+        && !existsAfter(joinPath(uid));
+    }
+    match /teams/desert-eagles-6104/joinRequests/{uid} {
+      allow get: if owner(uid) || mentor('desert-eagles-6104');
+      allow list: if mentor('desert-eagles-6104');
+      allow create: if owner(uid) && teamFor(uid) == 'desert-eagles-6104'
+        && !exists(memberPath('desert-eagles-6104', uid))
+        && fields(request.resource.data, ['displayName', 'githubId', 'requestedAt'])
+        && label(request.resource.data.displayName)
+        && request.resource.data.githubId is string
+        && request.resource.data.githubId.matches('[0-9]+')
+        && request.resource.data.githubId in request.auth.token.firebase.identities['github.com']
+        && request.resource.data.requestedAt == request.time;
+      allow delete: if owner(uid) || (mentor('desert-eagles-6104')
+        && !exists(memberPath('desert-eagles-6104', uid))
+        && getAfter(memberPath('desert-eagles-6104', uid)).data.role == 'student');
     }
   }
 }

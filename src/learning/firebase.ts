@@ -23,6 +23,7 @@ import {
   type TeamMembership,
 } from "./account";
 import { connectAuth } from "./firebaseAuth";
+import { createAdminClient } from "./adminClient";
 import { createReadCache } from "./readCache";
 import { updateReview, type Review } from "./review";
 import { pets, type Pet } from "./rewards";
@@ -54,7 +55,8 @@ export function connect(config: FirebaseConfig): LearningService {
   const preference = (uid: string) => doc(user(uid), "preferences", "pets");
   const sessions = (uid: string) => collection(user(uid), "sessions");
   const reviews = (uid: string) => collection(user(uid), "reviews");
-  const members = collection(db, "teams", desertEagles.id, "members");
+  const members = (team: string) => collection(db, "teams", team, "members");
+  const requests = collection(db, "teams", desertEagles.id, "joinRequests");
   let cache: ReturnType<typeof personalCache> | undefined;
   accountAccess.observe((account) => {
     if (cache?.uid !== account?.uid) cache = undefined;
@@ -92,15 +94,35 @@ export function connect(config: FirebaseConfig): LearningService {
       account,
       (current) => current.membership,
       async () => {
-        const member = await getDocFromServer(doc(members, account.uid));
+        const assignment = await getDocFromServer(
+          doc(db, "teamAssignments", account.uid),
+        );
+        const teamId = assignment.data()?.teamId ?? desertEagles.id;
+        const member = await getDocFromServer(
+          doc(members(teamId), account.uid),
+        );
         const role = member.data()?.role;
-        return role === "student" || role === "mentor"
-          ? {
-              teamName: desertEagles.teamName,
-              teamNumber: desertEagles.teamNumber,
-              role,
-            }
-          : null;
+        if (role !== "student" && role !== "mentor") return null;
+        if (teamId === desertEagles.id)
+          return {
+            teamId,
+            teamName: desertEagles.teamName,
+            teamNumber: desertEagles.teamNumber,
+            role,
+          };
+        const team = (await getDocFromServer(doc(db, "teams", teamId))).data();
+        if (
+          !team ||
+          typeof team.displayName !== "string" ||
+          typeof team.teamNumber !== "number"
+        )
+          throw new Error("Team details unavailable");
+        return {
+          teamId,
+          teamName: team.displayName,
+          teamNumber: team.teamNumber,
+          role,
+        };
       },
     );
   }
@@ -152,6 +174,7 @@ export function connect(config: FirebaseConfig): LearningService {
 
   service = {
     ...accountAccess,
+    admin: config.adminEnabled ? createAdminClient(auth) : undefined,
     membership,
     petPreference,
     async personal(account) {
@@ -227,10 +250,71 @@ export function connect(config: FirebaseConfig): LearningService {
       await setDoc(preference(account.uid), { pet });
       current.pet.set(pet);
     },
+    async joinRequested(account) {
+      const current = readsFor(account);
+      const snapshot = await getDocFromServer(doc(requests, account.uid));
+      assertAccount(account);
+      // Check membership again the next time a pending applicant opens the menu.
+      if (snapshot.exists()) current.membership.invalidate();
+      return snapshot.exists();
+    },
+    async requestJoin(account, displayName) {
+      const current = readsFor(account);
+      const githubId = auth.currentUser?.providerData.find(
+        (provider) => provider.providerId === "github.com",
+      )?.uid;
+      if (!githubId) throw new Error("GitHub account required");
+      await setDoc(doc(requests, account.uid), {
+        displayName: displayName.trim(),
+        githubId,
+        requestedAt: serverTimestamp(),
+      });
+      current.membership.invalidate();
+    },
+    async cancelJoin(account) {
+      assertAccount(account);
+      await deleteDoc(doc(requests, account.uid));
+    },
+    async joinRequests(account) {
+      assertAccount(account);
+      if ((await membership(account))?.teamId !== desertEagles.id) return [];
+      const snapshot = await getDocsFromServer(requests);
+      assertAccount(account);
+      return snapshot.docs.map((item) => ({
+        uid: item.id,
+        name: item.data().displayName as string,
+        githubId: item.data().githubId as string,
+      }));
+    },
+    async approveJoin(account, request) {
+      assertAccount(account);
+      const pending = doc(requests, request.uid);
+      await runTransaction(db, async (transaction) => {
+        const snapshot = await transaction.get(pending);
+        assertAccount(account);
+        const latest = snapshot.data();
+        if (
+          latest?.displayName !== request.name ||
+          latest.githubId !== request.githubId
+        ) {
+          throw new Error("Join request changed");
+        }
+        transaction.set(doc(members(desertEagles.id), request.uid), {
+          role: "student",
+          displayName: request.name,
+        });
+        transaction.delete(pending);
+      });
+    },
     async students(account) {
       assertAccount(account);
+      const current = await membership(account);
+      if (!current || current.role !== "mentor")
+        throw Object.assign(new Error("Mentor access required"), {
+          code: "permission-denied",
+        });
       const roster = await getDocsFromServer(
-        query(members, where("role", "==", "student")),
+        query(members(current.teamId), where("role", "==", "student")),
       );
       const students = await Promise.all(
         roster.docs.map(async (member) => {

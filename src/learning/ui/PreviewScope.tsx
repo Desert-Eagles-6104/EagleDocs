@@ -20,7 +20,7 @@ export default function PreviewScope({ children, showAccount }: ScopeProps) {
     lessons.flatMap(({ questions }) => questions),
     Date.now(),
   );
-  const { service, student, mentor } = preview;
+  const { service, applicant, availableAccounts } = preview;
   const session = current ? { account: current, service } : null;
   return (
     <>
@@ -37,15 +37,20 @@ export default function PreviewScope({ children, showAccount }: ScopeProps) {
               onChange={(event) => {
                 const uid = event.target.value;
                 choosePreviewAccount(
-                  [student, mentor].find(
+                  availableAccounts().find(
                     (candidate) => candidate.uid === uid,
                   ) ?? null,
                 );
               }}
             >
               <option value="">אורח</option>
-              <option value={student.uid}>{student.name}</option>
-              <option value={mentor.uid}>{mentor.name}</option>
+              {availableAccounts().map((account) => (
+                <option key={account.uid} value={account.uid}>
+                  {account.uid === applicant.uid
+                    ? "חשבון הדגמה להצטרפות"
+                    : account.name}
+                </option>
+              ))}
             </select>
           </label>
         </AccountCard>
